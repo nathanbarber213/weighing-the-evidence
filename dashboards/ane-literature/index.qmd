@@ -28,7 +28,7 @@ viewof camp = Inputs.radio(["Traditional", "Mainstream critical", "Alternative s
 viewof minStrength = Inputs.range([1, 5], {step: 1, value: 1, label: "Show parallels rated at least"})
 TYPES = [...new Set(par.flatMap(d => d.types.split("|")))].sort()
 viewof types = Inputs.checkbox(TYPES, {label: "Kinds of parallel", value: TYPES})
-viewof showRev = Inputs.toggle({label: "Mark where scholars argue the biblical text came first", value: false})
+viewof dirMode = Inputs.radio(["Most scholars' view", "Where some argue the Bible came first"], {label: "Arrows show", value: "Most scholars' view"})
 ```
 
 ```{ojs}
@@ -55,7 +55,7 @@ html`<div class="stat-tiles">
 
 ### Map of connections
 
-Older texts on the left, biblical texts on the right, each column in date order (the right column follows the dating camp chosen above). Thicker, darker lines are stronger parallels; dashed lines mean that, under the chosen dates, the biblical text is not clearly the later one. An arrowhead shows the direction of influence most scholars accept; a line with no arrowhead means most scholars see a shared tradition rather than borrowing either way. Turn on the switch above to mark, in orange, the parallels where published scholars have argued that the biblical text or its tradition came first. Click a line to open it in the side-by-side comparison below.
+Older texts on the left, biblical texts on the right, each column in date order (the right column follows the dating camp chosen above). Thicker, darker lines are stronger parallels; dashed lines mean that, under the chosen dates, the biblical text is not clearly the later one. With "Arrows show" set to most scholars' view, an arrowhead shows the direction of influence most scholars accept, and a line with no arrowhead means most see a shared tradition rather than borrowing either way. Switch it to "Where some argue the Bible came first" to see, in orange with the arrow pointing back to the older text, the four parallels where published scholars have argued that the biblical text or its tradition is the earlier one. In none of the 20 is that the majority view. Click a line to open it in the side-by-side comparison below.
 
 ```{ojs}
 {
@@ -69,6 +69,7 @@ Older texts on the left, biblical texts on the right, each column in date order 
   const svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).style("font", "12px var(--bs-body-font-family, sans-serif)").style("max-width", "100%");
   svg.append("text").attr("x", xL).attr("y", 14).attr("text-anchor", "end").attr("font-weight", 700).text("Ancient Near East");
   svg.append("text").attr("x", xR).attr("y", 14).attr("font-weight", 700).text(`Hebrew Bible · ${camp}`);
+  const rev = dirMode !== "Most scholars' view";
   const defs = svg.append("defs");
   const arrow = (id, col, rev, size = 12) => defs.append("marker").attr("id", id).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5)
     .attr("markerUnits", "userSpaceOnUse").attr("markerWidth", size).attr("markerHeight", size).attr("orient", rev ? "auto-start-reverse" : "auto")
@@ -82,11 +83,12 @@ Older texts on the left, biblical texts on the right, each column in date order 
       return `M${xL + 8},${y1} C${m},${y1} ${m},${y2} ${xR - 8},${y2}`; })
     .attr("stroke", d => strColor(d.strength)).attr("stroke-width", d => 1 + d.strength * 1.3)
     .attr("stroke-dasharray", d => orderOf(d.id) === "Ancient Near East text first" ? null : "5 4")
-    .attr("marker-end", d => d.main_view.startsWith("older_to_bible") ? `url(#ane-arr-${d.strength})` : null)
-    .attr("marker-start", d => showRev && d.bible_first_argued ? "url(#ane-arr-rev)" : null)
-    .attr("opacity", 0.9).style("cursor", "pointer")
+    .attr("marker-end", d => rev ? null : d.main_view.startsWith("older_to_bible") ? `url(#ane-arr-${d.strength})` : null)
+    .attr("marker-start", d => rev && d.bible_first_argued ? "url(#ane-arr-rev)" : null)
+    .attr("stroke", d => rev && d.bible_first_argued ? "#eb6834" : strColor(d.strength))
+    .attr("opacity", d => rev && !d.bible_first_argued ? 0.15 : 0.9).style("cursor", "pointer")
     .on("mouseover", function () { d3.select(this).attr("opacity", 1).attr("stroke", "#eb6834"); })
-    .on("mouseout", function (e, d) { d3.select(this).attr("opacity", 0.9).attr("stroke", strColor(d.strength)); })
+    .on("mouseout", function (e, d) { d3.select(this).attr("opacity", rev && !d.bible_first_argued ? 0.15 : 0.9).attr("stroke", rev && d.bible_first_argued ? "#eb6834" : strColor(d.strength)); })
     .on("click", (e, d) => { viewof pick.value = d.id; viewof pick.dispatchEvent(new Event("input", {bubbles: true}));
       document.getElementById("side-by-side")?.scrollIntoView({behavior: "smooth"}); })
     .append("title").text(d => `${d.title}\n${d.strength} · ${d.strength_label}\nMajority view: ${d.main_view_label}\n${orderOf(d.id) ?? ""}\nClick to compare`);
@@ -112,7 +114,7 @@ html`<div class="ve-legend">
 <div class="ve-legend">
   <span class="ve-key"><svg width="30" height="12"><line x1="0" x2="22" y1="6" y2="6" stroke="#2a5fa8" stroke-width="3"/><path d="M20,1 L30,6 L20,11 z" fill="#2a5fa8"/></svg>Most scholars: older text or tradition → Bible</span>
   <span class="ve-key"><svg width="30" height="12"><line x1="0" x2="30" y1="6" y2="6" stroke="#2a5fa8" stroke-width="3"/></svg>Most scholars: shared tradition, no borrowing</span>
-  <span class="ve-key"><svg width="30" height="12"><path d="M10,1 L0,6 L10,11 z" fill="#eb6834"/><line x1="8" x2="30" y1="6" y2="6" stroke="#2a5fa8" stroke-width="3"/></svg>Some scholars: the biblical text came first</span>
+  <span class="ve-key"><svg width="30" height="12"><path d="M10,1 L0,6 L10,11 z" fill="#eb6834"/><line x1="8" x2="30" y1="6" y2="6" stroke="#eb6834" stroke-width="3"/></svg>Some scholars: the biblical text came first (second "Arrows show" option)</span>
 </div>
 <div class="ve-legend">${Object.entries(LANGCOL).map(([k, c]) => html`<span class="ve-key"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="${c}"/></svg>${k}</span>`)}</div>`
 ```
