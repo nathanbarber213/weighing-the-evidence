@@ -18,7 +18,7 @@ jobs:
     uses: ./.github/workflows/etl.yml
     with:
       dashboard: socialism
-      command: python pipelines/socialism/pipeline.py
+      command: python pipelines/socialism/pipeline.py && (python pipelines/socialism/margin_fetch.py || echo "margin text skipped")
   publish:
     needs: refresh
     if: needs.refresh.outputs.changed == 'true'

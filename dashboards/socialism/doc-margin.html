@@ -1,0 +1,52 @@
+<style>
+#doc-margin{position:absolute;left:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s;box-sizing:border-box;
+  padding:0 22px 0 14px;font-family:"Times New Roman",Georgia,serif;color:#8d8a83;-webkit-mask-image:none}
+#doc-margin.on{opacity:.55}
+#doc-margin .dm{margin:0 0 22px;font-size:11.5px;line-height:1.42;text-align:justify;hyphens:auto}
+#doc-margin .dm h6{font:700 10.5px/1.3 "Times New Roman",Georgia,serif;letter-spacing:.06em;text-transform:uppercase;margin:0 0 3px;color:#77746d}
+#doc-margin .dm i{display:block;margin-bottom:3px}
+#doc-margin .dm.eo h6{text-align:center}
+#doc-margin .dm .act{font-weight:700}
+#doc-margin .dm.big{font-size:13.5px}
+body.quarto-dark #doc-margin{color:#8b8f96}body.quarto-dark #doc-margin .dm h6{color:#a1a5ac}
+@media (max-width:1100px){#doc-margin{display:none}}
+@media print{#doc-margin{display:none}}
+</style>
+<div id="doc-margin" aria-hidden="true"></div>
+<script>
+(() => {
+  const src = document.getElementById("margin-docs");
+  if (!src) return;
+  const DOCS = JSON.parse(src.textContent);
+  const box = document.getElementById("doc-margin");
+  document.body.appendChild(box);
+  const esc = s => String(s).replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+  // a fixed shuffle so the margin looks random but doesn't change on every refit
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const order = DOCS.map((d, i) => [rnd(), i]).sort((a, b) => a[0] - b[0]).map(x => DOCS[x[1]]);
+  const block = d => {
+    const big = rnd() < 0.18 ? " big" : "";
+    if (d.kind === "eo") return `<div class="dm eo${big}"><h6>${esc(d.head)}</h6><i>${esc(d.title)}</i>${esc(d.text)}</div>`;
+    if (d.kind === "law") return `<div class="dm${big}"><h6>${esc(d.head)}</h6><i>${esc(d.title)}</i>${esc(d.text)}</div>`;
+    return `<div class="dm${big}"><h6>${esc(d.head)}</h6><span class="act">ACTION:</span> ${esc(d.action || "Final rule.")} <i>${esc(d.title)}</i><span class="act">SUMMARY:</span> ${esc(d.text)}</div>`;
+  };
+  let last = null;
+  function layout() {
+    const main = document.querySelector("main"), head = document.querySelector("header");
+    const r = main.getBoundingClientRect();
+    const gutter = r.left + scrollX, top = (head ? head.offsetHeight : 60) + 16, height = r.bottom + scrollY - top;
+    if (last && Math.abs(last.g - gutter) < 4 && Math.abs(last.h - height) / last.h < 0.08) return;
+    last = {g: gutter, h: height};
+    box.style.display = gutter < 190 ? "none" : "";
+    Object.assign(box.style, {top: top + "px", width: gutter + "px", height: height + "px"});
+    box.innerHTML = ""; seed = 7;
+    let k = 0;
+    while (box.scrollHeight <= height + 40 && k < 400) { box.insertAdjacentHTML("beforeend", block(order[k % order.length])); k++; }
+    box.classList.add("on");
+  }
+  let pend; const refit = () => { clearTimeout(pend); pend = setTimeout(layout, 700); };
+  addEventListener("resize", refit); addEventListener("load", refit);
+  new ResizeObserver(refit).observe(document.querySelector("main") || document.body);
+  refit();
+})();
+</script>

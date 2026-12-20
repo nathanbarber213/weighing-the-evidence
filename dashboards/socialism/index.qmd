@@ -1,5 +1,6 @@
 ---
 title: "Toward Government or Markets?"
+include-after-body: doc-margin.html
 subtitle: "Scoring what presidents actually do against a definition of socialism"
 description: "A rubric for scoring how far a government action moves the economy toward government or toward markets, applied to random samples of actions from six administrations, with Reagan, FDR and Britain's Attlee government as optional benchmarks."
 categories: [Politics]
@@ -17,6 +18,33 @@ from IPython.display import Markdown
 ojs_define(actions=load("actions.csv"), by_adm=load("by_administration.csv"),
            by_type=load("by_action_type.csv"), by_cong=load("by_congress_control.csv"))
 Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+# Margin text: real passages from the sampled orders and rules (data/margin.json, fetched by
+# pipelines/socialism/margin_fetch.py), plus each sampled action's title with its standard opening clause.
+import json, re
+from pathlib import Path
+import pandas as pd
+_a = pd.read_csv("data/actions.csv")
+_m = _a[_a.group == "Modern"]
+_docs = json.loads(Path("data/margin.json").read_text()) if Path("data/margin.json").exists() else []
+_have = {d["head"] for d in _docs}
+for _, r in _m[_m.type == "Executive order"].iterrows():
+    n = re.search(r"EO (\d+): (.*)", r.action)
+    if n and f"Executive Order {n[1]}" not in _have:
+        _docs.append({"kind": "eo", "head": f"Executive Order {n[1]}", "title": n[2],
+                      "text": "By the authority vested in me as President by the Constitution and the laws of the United States of America, it is hereby ordered as follows:"})
+for _, r in _m[_m.type == "Law"].iterrows():
+    n = re.search(r"Pub\. L\. ([\d-]+): (.*)", r.action)
+    if n:
+        _docs.append({"kind": "law", "head": f"Public Law {n[1]}", "title": n[2],
+                      "text": "Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,"})
+if not any(d["kind"] == "rule" for d in _docs):
+    for _, r in _m[_m.type == "Significant rule"].iterrows():
+        _docs.append({"kind": "rule", "head": "Final rule", "title": r.action, "action": "Final rule.", "text": str(r.what_it_does)})
+print("\n```{=html}\n<script type=\"application/json\" id=\"margin-docs\">" + json.dumps(_docs).replace("</", "<\\/") + "</script>\n```\n")
 ```
 
 ## Dashboard
