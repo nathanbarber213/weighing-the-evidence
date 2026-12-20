@@ -28,7 +28,7 @@ ok    ds140/tin.xlsx  51,699 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/as
 ok    ds140/molybdenum.xlsx  46,066 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-molybdenum-2022.xlsx
 ok    ds140/platinum-group-metals.xlsx  43,672 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-platinum-2022.xlsx
 ok    ds140/chromium.xlsx  99,051 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-chromium-2022.xlsx
-ok    mcs/mcs2026/MCS2026_Commodities_Data.csv  3,189,010 B  <- https://www.sciencebase.gov/catalog/file/get/69837e43b66b01367d7ec7c7?f=__disk__d3%2Fac%2F84%2Fd3ac8466552946c5e8caa2c2c6338d9e1aff655d
+FAIL  sciencebase mcs2026: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 FAIL  sciencebase mcs2026_salient: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 ok    mcs/mcs2025_world/MCS2025_World_Data.csv  134,507 B  <- https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__92%2Ff6%2F90%2F92f690853b1b1dc6a8000c1da24a7bbfd9f670d0
 ok    mcs/mcs2022/mcs2022-lithi_salient.csv  360 B  <- https://www.sciencebase.gov/catalog/file/get/61ead34ad34e8b818ad9f3d3?f=__disk__c6%2Fb4%2F14%2Fc6b4142074cde41a87e0bca98ec80d83a45e5278
@@ -131,8 +131,7 @@ ok    mcs/mcs2024/mcs2024-tanta_salient.csv  398 B  <- https://www.sciencebase.g
 ok    mcs/mcs2024/mcs2024-tanta_world.csv  1,988 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d8b4d34e36a39045b52d?f=__disk__61%2F14%2Fe8%2F6114e8c0c33d973465b758cc4e5db60db29743d8
 ok    mcs/mcs2024/mcs2024-feste_salient.csv  819 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7dfd34e36a39045b4da?f=__disk__24%2Ff4%2F68%2F24f468a2e62480e4bfb411c5c72c0a6a09a152a9
 ok    mcs/mcs2024/mcs2024-feste_world.csv  3,403 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7dfd34e36a39045b4da?f=__disk__d7%2Fbe%2Fc3%2Fd7bec3c70f9ace633c0961c4a908c39a5222ee5b
-ok    mcs/mcs2024/mcs2024-feore_salient.csv  574 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7d4d34e36a39045b4d6?f=__disk__87%2Fe5%2Fd2%2F87e5d2fede51db849bf53a334149fb81c4a6cd3a
-ok    mcs/mcs2024/mcs2024-feore_world.csv  7,114 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7d4d34e36a39045b4d6?f=__disk__d1%2F17%2Fad%2Fd117ad96cb30e6a3b41203f0199f7b13e434eb04
+FAIL  mcs2024 IRON ORE: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 ok    mcs/mcs2024/mcs2024-cemen_salient.csv  618 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d767d34e36a39045b4a6?f=__disk__4b%2F50%2Fae%2F4b50aec6dd4aa78386f709b9d2125f77237e5383
 ok    mcs/mcs2024/mcs2024-cemen_world.csv  2,258 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d767d34e36a39045b4a6?f=__disk__8b%2F77%2F80%2F8b77800bfccdfcec236018a1aad741b58bcfc252
 ok    mcs/mcs2024/mcs2024-zinc_salient.csv  685 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d8f6d34e36a39045b54a?f=__disk__5d%2Ff1%2F66%2F5df166294b309945d1e04e46ff99f8eb6da9cde0

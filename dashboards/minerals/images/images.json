@@ -151,5 +151,113 @@
   "license": "Public domain",
   "license_url": "",
   "page": "https://commons.wikimedia.org/wiki/File:Portland_Cement_Bags.jpg"
+ },
+ "cobalt": {
+  "file": "cobalt.jpg",
+  "label": "Cobalt",
+  "title": "Kobalt_electrolytic_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Kobalt_electrolytic_and_1cm3_cube.jpg"
+ },
+ "nickel": {
+  "file": "nickel.jpg",
+  "label": "Nickel",
+  "title": "Nickel_electrolytic_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Nickel_electrolytic_and_1cm3_cube.jpg"
+ },
+ "manganese": {
+  "file": "manganese.jpg",
+  "label": "Manganese",
+  "title": "Manganese_electrolytic_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Manganese_electrolytic_and_1cm3_cube.jpg"
+ },
+ "vanadium": {
+  "file": "vanadium.jpg",
+  "label": "Vanadium",
+  "title": "Vanadium_crystal_bar_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (pse-mendelejew.de).",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Vanadium_crystal_bar_and_1cm3_cube.jpg"
+ },
+ "tungsten": {
+  "file": "tungsten.jpg",
+  "label": "Tungsten",
+  "title": "Wolfram_evaporated_crystals_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Wolfram_evaporated_crystals_and_1cm3_cube.jpg"
+ },
+ "niobium": {
+  "file": "niobium.jpg",
+  "label": "Niobium",
+  "title": "Niobium_crystals_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Niobium_crystals_and_1cm3_cube.jpg"
+ },
+ "helium": {
+  "file": "helium.jpg",
+  "label": "Helium",
+  "title": "Helium_discharge_tube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "GFDL 1.2",
+  "license_url": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+  "page": "https://commons.wikimedia.org/wiki/File:Helium_discharge_tube.jpg"
+ },
+ "zirconium": {
+  "file": "zirconium.jpg",
+  "label": "Zirconium",
+  "title": "Zirconium_crystal_bar_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (pse-mendelejew.de).",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Zirconium_crystal_bar_and_1cm3_cube.jpg"
+ },
+ "tantalum": {
+  "file": "tantalum.jpg",
+  "label": "Tantalum",
+  "title": "Tantalum_single_crystal_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Tantalum_single_crystal_and_1cm3_cube.jpg"
+ },
+ "molybdenum": {
+  "file": "molybdenum.jpg",
+  "label": "Molybdenum",
+  "title": "Molybdenum_crystaline_fragment_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Molybdenum_crystaline_fragment_and_1cm3_cube.jpg"
+ },
+ "chromium": {
+  "file": "chromium.jpg",
+  "label": "Chromium",
+  "title": "Chromium_crystals_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Chromium_crystals_and_1cm3_cube.jpg"
+ },
+ "zinc": {
+  "file": "zinc.jpg",
+  "label": "Zinc",
+  "title": "Zinc_fragment_sublimed_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "FAL",
+  "license_url": "http://artlibre.org/licence/lal/en",
+  "page": "https://commons.wikimedia.org/wiki/File:Zinc_fragment_sublimed_and_1cm3_cube.jpg"
  }
 }
