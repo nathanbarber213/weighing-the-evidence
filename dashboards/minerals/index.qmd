@@ -237,7 +237,7 @@ import json
 from pathlib import Path
 p = Path("images/images.json")
 imgs = json.loads(p.read_text()) if p.exists() else {}
-Markdown("The mineral photos in the margin come from Wikimedia Commons, shown at half opacity:\n\n" + "\n".join(
+Markdown("The mineral photos in the margin come from Wikimedia Commons, shown slightly faded over a drawn crystal-lattice background:\n\n" + "\n".join(
     f"- **{v['label']}:** [{v['title']}]({v['page']}) by {v['artist']}, [{v['license']}]({v['license_url']})" if v.get("license_url") else
     f"- **{v['label']}:** [{v['title']}]({v['page']}) by {v['artist']}, {v['license']}"
     for v in imgs.values()) if imgs else "*Images are downloaded on the next pipeline run.*")
