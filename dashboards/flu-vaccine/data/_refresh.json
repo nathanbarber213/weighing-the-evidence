@@ -1,8 +1,8 @@
 {
- "refreshed_at": "2026-12-20T14:21:50Z",
+ "refreshed_at": "2026-12-20T14:26:46Z",
  "sources": [
   "CDC US Flu VE Network and published interim estimates (sources/seasons.csv)",
   "CDC FluView weighted ILI via Delphi Epidata API"
  ],
- "note": "Weekly flu activity couldn't be downloaded on this run; showing the last saved data."
+ "note": ""
 }
