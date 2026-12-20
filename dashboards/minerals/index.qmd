@@ -244,5 +244,5 @@ Markdown("The mineral photos in the margin come from Wikimedia Commons, shown at
 ```
 
 ::: {.callout-warning appearance="simple"}
-This dashboard is for education and discussion, not investment advice. For trading the related funds, see [ETF Trading Tools](../etf/index.qmd).
+This dashboard is for education and discussion, not investment advice. For trading the related funds, see [Copper, Uranium and Lithium ETF Tools](../etf/index.qmd).
 :::

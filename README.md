@@ -26,7 +26,7 @@ dashboards/<name>/
 | Dashboard | Pipeline | When it runs | Needs |
 |---|---|---|---|
 | Raw Materials of New Energy | `pipelines/minerals/run.sh`: `fetch.py` downloads USGS historical statistics (DS140), USGS Mineral Commodity Summaries releases, World Bank monthly metal prices and BLS CPI into `pipelines/minerals/raw/`; `pipeline.py` splices and deflates them and computes the group indexes | 8th of each month, and when `pipelines/minerals/` changes | Optional secret `FRED_API_KEY` adds the IMF uranium price |
-| ETF Trading Tools | `pipelines/etf/run.sh`: Yahoo Finance prices, FRED and EIA demand data, volatility and driver models, trade planner | Weekdays 22:40 UTC (after the US close), and when `pipelines/etf/` changes | Secrets `FRED_API_KEY`, `EIA_API_KEY` |
+| Copper, Uranium and Lithium ETF Tools | `pipelines/etf/run.sh`: Yahoo Finance prices, FRED and EIA demand data, volatility and driver models, trade planner | Weekdays 22:40 UTC (after the US close), and when `pipelines/etf/` changes | Secrets `FRED_API_KEY`, `EIA_API_KEY` |
 | Flu vaccine | `pipelines/flu/pipeline.py`: VE estimates from `sources/seasons.csv`, weekly flu activity from CDC FluView, season-by-season burden from CDC's past-seasons CSV (falls back to `sources/burden.csv`) | Mondays, October–May, and when `pipelines/flu/` changes | — |
 | Socialism | `pipelines/socialism/pipeline.py`: recomputes scores and summaries from `sources/actions.csv` | When `pipelines/socialism/` changes | — |
 | Christian denominations | `pipelines/christian-denominations/pipeline.py`: checks the hand-kept scores, fills in every year 1950–2024, computes the three broad factors and the axis correlations | When `pipelines/christian-denominations/` changes | — |

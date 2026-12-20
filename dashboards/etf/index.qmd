@@ -1,5 +1,6 @@
 ---
-title: "ETF Trading Tools"
+title: "Copper, Uranium and Lithium ETF Tools"
+subtitle: "Trade planning, volatility and drivers for 12 energy-metal funds: copper miners and copper (COPX, COPA, ICOP, CPER), uranium (URA, URNM), lithium and battery metals (LIT, LITP), rare earths (REMX), energy-transition and diversified miners (SETM, PICK) and grid infrastructure (GRID)"
 description: "Volatility forecasts, driver sensitivities and a trade planner for 12 copper, lithium, uranium and grid ETFs, plus a test of whether public demand data predicts their returns."
 categories: [Finance]
 date: 2026-12-20

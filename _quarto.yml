@@ -20,7 +20,7 @@ website:
           - text: "---"
           - text: Raw Materials of New Energy
             href: dashboards/minerals/index.qmd
-          - text: ETF Trading Tools
+          - text: Copper, Uranium and Lithium ETF Tools
             href: dashboards/etf/index.qmd
           - text: Flu Vaccine Efficacy
             href: dashboards/flu-vaccine/index.qmd
