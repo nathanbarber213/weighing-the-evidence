@@ -30,13 +30,16 @@ import pandas as pd
 _a = pd.read_csv("data/actions.csv")
 _m = _a[_a.group == "Modern"]
 _docs = json.loads(Path("data/margin.json").read_text()) if Path("data/margin.json").exists() else []
+_docs = [{k: v.replace("``", "\u201c").replace("''", "\u201d") if isinstance(v, str) else v for k, v in d.items()} for d in _docs]
 _have = {d["head"] for d in _docs}
-for _, r in _m[_m.type == "Executive order"].iterrows():
+_real = bool(_docs)
+for _, r in ([] if _real else _m[_m.type == "Executive order"].iterrows()):
     n = re.search(r"EO (\d+): (.*)", r.action)
     if n and f"Executive Order {n[1]}" not in _have:
         _docs.append({"kind": "eo", "head": f"Executive Order {n[1]}", "title": n[2],
                       "text": "By the authority vested in me as President by the Constitution and the laws of the United States of America, it is hereby ordered as follows:"})
-for _, r in _m[_m.type == "Law"].iterrows():
+_laws = _m[_m.type == "Law"]
+for _, r in (_laws.sample(min(len(_laws), 14), random_state=1) if _real else _laws).iterrows():
     n = re.search(r"Pub\. L\. ([\d-]+): (.*)", r.action)
     if n:
         _docs.append({"kind": "law", "head": f"Public Law {n[1]}", "title": n[2],
