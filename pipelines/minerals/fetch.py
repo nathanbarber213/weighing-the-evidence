@@ -18,6 +18,10 @@ DS140 = ["lithium", "cobalt", "nickel", "graphite", "manganese", "vanadium", "be
          "helium", "hafnium", "zirconium", "rare-earths", "copper", "aluminum", "silver", "silicon", "tellurium",
          "gallium", "germanium", "indium", "tantalum", "iron-and-steel", "iron-ore", "cement", "zinc", "tin",
          "molybdenum", "platinum-group-metals", "chromium"]
+MCS_LABELS = ["LITHIUM", "COBALT", "NICKEL", "GRAPHITE (NATURAL)", "MANGANESE", "VANADIUM", "BERYLLIUM", "TUNGSTEN",
+              "NIOBIUM (COLUMBIUM)", "HELIUM", "ZIRCONIUM AND HAFNIUM", "RARE EARTHS", "COPPER", "ALUMINUM", "SILVER",
+              "SILICON", "TELLURIUM", "GALLIUM", "GERMANIUM", "INDIUM", "TANTALUM", "IRON AND STEEL", "IRON ORE", "CEMENT",
+              "ZINC", "TIN", "MOLYBDENUM", "CHROMIUM"]
 SCIENCEBASE = {"mcs2026": "69837e43b66b01367d7ec7c7", "mcs2026_salient": "69837ec8b66b01367d7ec7d9",
                "mcs2025_world": "6798fd34d34ea8c18376e8ee"}
 FRED = ["PCOPPUSDM", "PALUMUSDM", "PNICKUSDM", "PZINCUSDM", "PTINUSDM", "PLEADUSDM", "PIORECRUSDM", "PURANUSDM",
@@ -40,7 +44,8 @@ def get(url, dest, **kw):
     log.append(f"FAIL  {dest.relative_to(RAW)}  {err}  <- {url.split('api_key=')[0]}")
 
 def main():
-    for m in DS140:
+    only = set(sys.argv[1:])
+    for m in ([] if "mcs-only" in only else DS140):
         # the usgs.gov media page links to the workbook on S3
         dest = RAW / "ds140" / f"{m}.xlsx"
         try:
@@ -66,6 +71,24 @@ def main():
                     get(f.get("downloadUri") or f.get("url"), RAW / "mcs" / tag / name)
         except Exception as e:
             log.append(f"FAIL  sciencebase {tag}: {e!r}"[:200])
+    # per-mineral MCS 2022 and 2024 releases (salient statistics and world production) bridge the years
+    # between the end of each DS140 workbook and the latest summaries
+    for year in (2022, 2024):
+        for label in MCS_LABELS:
+            title = f"Mineral Commodity Summaries {year} - {label} Data Release"
+            try:
+                j = requests.get("https://www.sciencebase.gov/catalog/items", headers=UA, timeout=60,
+                                 params={"q": title, "format": "json", "fields": "title,files", "max": 5}).json()
+                hit = next((it for it in j.get("items", []) if it.get("title", "").strip().lower() == title.lower()), None)
+                if not hit:
+                    log.append(f"FAIL  mcs{year} {label}: not found"); continue
+                for f in hit.get("files", []):
+                    if f.get("name", "").lower().endswith(".csv"):
+                        get(f.get("downloadUri") or f.get("url"), RAW / "mcs" / f"mcs{year}" / f["name"])
+            except Exception as e:
+                log.append(f"FAIL  mcs{year} {label}: {e!r}"[:200])
+            time.sleep(0.3)
+
     key = os.environ.get("FRED_API_KEY")
     if key:
         for s in FRED:
