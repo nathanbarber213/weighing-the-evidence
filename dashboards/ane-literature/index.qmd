@@ -1,0 +1,246 @@
+---
+title: "Echoes of the Ancient Near East"
+subtitle: "How older Mesopotamian, Egyptian and Canaanite texts compare with the Hebrew Bible"
+description: "Dates, shared structures, wording and motifs linking about thirty ancient Near Eastern and biblical texts, with each scholarly camp's dating and the case for and against each parallel."
+categories: [Theology]
+date: 2026-12-20
+---
+
+::: {.callout-note appearance="simple"}
+**Question this explores:** Where do Mesopotamian, Egyptian and Canaanite texts resemble parts of the Hebrew Bible, how close are the resemblances, and does which text came first depend on how the biblical books are dated?
+:::
+
+```{python}
+import sys; sys.path.insert(0, "../..")
+from site_helpers import load, refreshed
+from IPython.display import Markdown
+ojs_define(texts=load("texts.csv"), dat=load("datings.csv"), par=load("parallels.csv"),
+           el=load("elements.csv"), ord=load("order.csv"))
+Markdown(refreshed())
+```
+
+## Dashboard
+
+```{ojs}
+viewof camp = Inputs.radio(["Traditional", "Mainstream critical", "Alternative scholarly"], {label: "Date the biblical texts by", value: "Mainstream critical"})
+viewof minStrength = Inputs.range([1, 5], {step: 1, value: 1, label: "Show parallels rated at least"})
+TYPES = [...new Set(par.flatMap(d => d.types.split("|")))].sort()
+viewof types = Inputs.checkbox(TYPES, {label: "Kinds of parallel", value: TYPES})
+```
+
+```{ojs}
+yr = v => v == null ? "" : v < 0 ? `${-v} BCE` : `${v} CE`
+STR = ({1: "Common theme", 2: "Shared motif", 3: "Close parallel", 4: "Specific correspondence", 5: "Likely direct use"})
+strColor = d3.scaleOrdinal([1, 2, 3, 4, 5], ["#cfd8e3", "#9fb7d6", "#5e8fcb", "#2a5fa8", "#123a73"])
+CAMPCOL = ({"Traditional": "#a8321c", "Mainstream critical": "#2a78d6", "Alternative scholarly": "#e8a33d"})
+LANGCOL = ({"Sumerian": "#7a3fb0", "Akkadian": "#1b9e77", "Egyptian": "#c9a227", "Ugaritic": "#d95f02", "Hittite / Akkadian": "#66a61e"})
+textById = new Map(texts.map(d => [d.id, d]))
+shownPar = par.filter(d => d.strength >= minStrength && d.types.split("|").some(t => types.includes(t)))
+bibFrom = id => (dat.find(d => d.text_id === id && d.camp === camp) ?? dat.find(d => d.text_id === id && d.camp === "Mainstream critical")).from_year
+orderOf = (pid) => (ord.find(o => o.parallel_id === pid && o.camp === camp) ?? {}).order
+```
+
+```{ojs}
+html`<div class="stat-tiles">
+  <div class="stat-tile"><div class="label">Texts compared</div><div class="value">${texts.length}</div><div class="note">${texts.filter(d => d.corpus !== "Hebrew Bible").length} ancient Near Eastern, ${texts.filter(d => d.corpus === "Hebrew Bible").length} biblical</div></div>
+  <div class="stat-tile"><div class="label">Parallels shown</div><div class="value">${shownPar.length} of ${par.length}</div><div class="note">With the filters above</div></div>
+  <div class="stat-tile"><div class="label">Rated 4 or 5</div><div class="value">${par.filter(d => d.strength >= 4).length}</div><div class="note">Specific correspondence or likely direct use</div></div>
+  <div class="stat-tile"><div class="label">Older text first, under "${camp}" dates</div><div class="value">${shownPar.filter(d => orderOf(d.id) === "Ancient Near East text first").length} of ${shownPar.length}</div><div class="note">The others overlap or put the biblical text first</div></div>
+</div>`
+```
+
+### Map of connections
+
+Older texts on the left, biblical texts on the right, each column in date order (the right column follows the dating camp chosen above). Thicker, darker lines are stronger parallels; dashed lines mean that, under the chosen dates, the biblical text is not clearly the later one. Click a line to open it in the side-by-side comparison below.
+
+```{ojs}
+{
+  const W = Math.min(width, 900), rowH = 26;
+  const ane = texts.filter(d => d.corpus !== "Hebrew Bible").sort((a, b) => a.earliest - b.earliest);
+  const bib = texts.filter(d => d.corpus === "Hebrew Bible").sort((a, b) => bibFrom(a.id) - bibFrom(b.id));
+  const H = Math.max(ane.length, bib.length) * rowH + 40;
+  const xL = 230, xR = W - 230;
+  const yL = new Map(ane.map((d, i) => [d.id, 30 + i * rowH * (Math.max(ane.length, bib.length) / ane.length)]));
+  const yR = new Map(bib.map((d, i) => [d.id, 30 + i * rowH * (Math.max(ane.length, bib.length) / bib.length)]));
+  const svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).style("font", "12px var(--bs-body-font-family, sans-serif)").style("max-width", "100%");
+  svg.append("text").attr("x", xL).attr("y", 14).attr("text-anchor", "end").attr("font-weight", 700).text("Ancient Near East");
+  svg.append("text").attr("x", xR).attr("y", 14).attr("font-weight", 700).text(`Hebrew Bible (${camp} dates)`);
+  const tip = svg.append("title");
+  const linkG = svg.append("g").attr("fill", "none");
+  linkG.selectAll("path").data(shownPar.slice().sort((a, b) => a.strength - b.strength)).join("path")
+    .attr("d", d => { const y1 = yL.get(d.ane_text), y2 = yR.get(d.bible_text), m = (xL + xR) / 2;
+      return `M${xL + 8},${y1} C${m},${y1} ${m},${y2} ${xR - 8},${y2}`; })
+    .attr("stroke", d => strColor(d.strength)).attr("stroke-width", d => 1 + d.strength * 1.3)
+    .attr("stroke-dasharray", d => orderOf(d.id) === "Ancient Near East text first" ? null : "5 4")
+    .attr("opacity", 0.9).style("cursor", "pointer")
+    .on("mouseover", function () { d3.select(this).attr("opacity", 1).attr("stroke", "#eb6834"); })
+    .on("mouseout", function (e, d) { d3.select(this).attr("opacity", 0.9).attr("stroke", strColor(d.strength)); })
+    .on("click", (e, d) => { viewof pick.value = d.id; viewof pick.dispatchEvent(new Event("input", {bubbles: true}));
+      document.getElementById("side-by-side")?.scrollIntoView({behavior: "smooth"}); })
+    .append("title").text(d => `${d.title}\n${d.strength} · ${d.strength_label}\n${orderOf(d.id) ?? ""}\nClick to compare`);
+  const node = (g, d, x, y, anchor, label) => {
+    const n = g.append("g").attr("transform", `translate(${x},${y})`);
+    n.append("circle").attr("r", 5).attr("fill", d.corpus === "Hebrew Bible" ? CAMPCOL[camp] : LANGCOL[d.language] ?? "#888");
+    n.append("text").attr("x", anchor === "end" ? -10 : 10).attr("dy", "0.32em").attr("text-anchor", anchor).text(label)
+      .append("title").text(`${d.title}\n${d.summary}`);
+  };
+  const g = svg.append("g");
+  const short = t => { t = t.split(" (")[0]; return t.length > 26 ? t.slice(0, 25) + "…" : t; };
+  ane.forEach(d => node(g, d, xL, yL.get(d.id), "end", `${short(d.title)} · ${yr(d.earliest)}`));
+  bib.forEach(d => node(g, d, xR, yR.get(d.id), "start", `${yr(bibFrom(d.id))} · ${short(d.title)}`));
+  return svg.node();
+}
+```
+
+```{ojs}
+html`<div class="ve-legend">
+  ${[1,2,3,4,5].map(s => html`<span class="ve-key"><svg width="26" height="12"><line x1="0" x2="26" y1="6" y2="6" stroke="${strColor(s)}" stroke-width="${1 + s * 1.3}"/></svg>${s} ${STR[s]}</span>`)}
+  <span class="ve-key"><svg width="26" height="12"><line x1="0" x2="26" y1="6" y2="6" stroke="#52514e" stroke-width="2" stroke-dasharray="5 4"/></svg>Not clearly older text first</span>
+</div>
+<div class="ve-legend">${Object.entries(LANGCOL).map(([k, c]) => html`<span class="ve-key"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="${c}"/></svg>${k}</span>`)}</div>`
+```
+
+### Timeline of dates
+
+Each bar runs from the earliest to the latest date proposed. Older texts show their likely date of composition (colored by language) and their oldest surviving copy (grey). Biblical texts show one bar per dating camp. The dashed line marks when the older text in the selected parallel is known to have existed.
+
+```{ojs}
+{
+  const ane = texts.filter(d => d.corpus !== "Hebrew Bible").sort((a, b) => a.earliest - b.earliest);
+  const bib = texts.filter(d => d.corpus === "Hebrew Bible").sort((a, b) => bibFrom(a.id) - bibFrom(b.id));
+  const order = [...ane, ...bib].map(d => d.title);
+  const rows = dat.filter(d => d.camp !== "Still copied").map(d => ({...d, t: textById.get(d.text_id)}))
+    .map(d => ({...d, title: d.t.title, corpus: d.t.corpus, language: d.t.language,
+      kind: d.t.corpus === "Hebrew Bible" ? d.camp : d.camp === "Oldest manuscript" ? "Oldest copy" : "Composition"}));
+  const sel = par.find(d => d.id === pick);
+  const lane = {"Traditional": -6, "Mainstream critical": 0, "Alternative scholarly": 6, "Composition": -3, "Oldest copy": 4};
+  const color = d => d.corpus === "Hebrew Bible" ? CAMPCOL[d.kind] : d.kind === "Oldest copy" ? "#a9a8a0" : (LANGCOL[d.language] ?? "#888");
+  const marks = Object.entries(lane).map(([k, dy]) => Plot.ruleY(rows.filter(d => d.kind === k),
+    {y: "title", x1: d => d.from_year === d.to_year ? d.from_year - 8 : d.from_year, x2: d => d.from_year === d.to_year ? d.to_year + 8 : d.to_year,
+     dy, stroke: color, strokeWidth: 5, strokeLinecap: "round", strokeOpacity: d => d.t.corpus === "Hebrew Bible" && d.camp !== camp ? 0.45 : 1}));
+  return Plot.plot({
+    width: Math.min(width, 1000), height: order.length * 24 + 60, marginLeft: 290, marginRight: 20,
+    x: {domain: [-2400, -100], grid: true, label: null, tickFormat: yr},
+    y: {domain: order, label: null, tickFormat: t => t.length > 42 ? t.slice(0, 41) + "…" : t},
+    marks: [
+      Plot.ruleY([bib[0].title], {dy: -12, stroke: "#52514e", strokeWidth: 0.5}),
+      ...marks,
+      sel ? Plot.ruleX([sel.ane_by], {stroke: "#eb6834", strokeDasharray: "4 3"}) : null,
+      sel ? Plot.text([sel], {x: "ane_by", y: () => order[0], text: d => `${textById.get(d.ane_text).title.split(" (")[0]} exists by ${yr(d.ane_by)}`, dy: -8, dx: 4, textAnchor: "start", fill: "#eb6834", fontSize: 11}) : null,
+      Plot.tip(rows, Plot.pointer({y: "title", x: d => (d.from_year + d.to_year) / 2, title: d => `${d.title}\n${d.camp}: ${yr(d.from_year)}${d.from_year !== d.to_year ? " – " + yr(d.to_year) : ""}\n${d.basis}`}))
+    ]
+  });
+}
+```
+
+```{ojs}
+html`<div class="ve-legend">
+  ${Object.entries(CAMPCOL).map(([k, c]) => html`<span class="ve-key"><svg width="22" height="10"><line x1="2" x2="20" y1="5" y2="5" stroke="${c}" stroke-width="5" stroke-linecap="round"/></svg>${k} (biblical)</span>`)}
+  <span class="ve-key"><svg width="22" height="10"><line x1="2" x2="20" y1="5" y2="5" stroke="#a9a8a0" stroke-width="5" stroke-linecap="round"/></svg>Oldest surviving copy</span>
+</div>`
+```
+
+### How strong is each parallel?
+
+```{ojs}
+{
+  const rows = shownPar.slice().sort((a, b) => b.strength - a.strength || a.title.localeCompare(b.title));
+  return Plot.plot({
+    width: Math.min(width, 900), height: rows.length * 26 + 50, marginLeft: 380, marginRight: 150,
+    x: {domain: [0, 5], ticks: [1, 2, 3, 4, 5], label: "Strength (1 = common theme, 5 = likely direct use) →", grid: true},
+    y: {domain: rows.map(d => d.title), label: null, tickFormat: t => t.length > 60 ? t.slice(0, 59) + "…" : t},
+    marks: [
+      Plot.barX(rows, {y: "title", x: "strength", fill: d => strColor(d.strength), insetTop: 4, insetBottom: 4}),
+      Plot.text(rows, {y: "title", x: "strength", text: d => `${d.strength_label}${orderOf(d.id) === "Ancient Near East text first" ? "" : " *"}`, dx: 6, textAnchor: "start", fill: "#52514e", fontSize: 11}),
+      Plot.tip(rows, Plot.pointerY({y: "title", x: "strength", title: d => `${d.title}\n${d.types.replaceAll("|", ", ")}\n${d.summary}`}))
+    ]
+  });
+}
+```
+
+\* Under the dating camp selected above, the biblical text is not clearly the later one.
+
+### Side by side {#side-by-side}
+
+```{ojs}
+viewof pick = Inputs.select(par.map(d => d.id), {label: "Parallel", value: "flood_gilg", format: id => par.find(d => d.id === id).title, width: 520})
+```
+
+```{ojs}
+{
+  const p = par.find(d => d.id === pick), a = textById.get(p.ane_text), b = textById.get(p.bible_text);
+  const rows = el.filter(d => d.parallel_id === pick).sort((x, y) => x.order - y.order);
+  const os = ord.filter(o => o.parallel_id === pick);
+  const pill = m => html`<span class="match-pill match-${m.toLowerCase()}">${m}</span>`;
+  return html`<div class="parallel-card">
+    <div class="parallel-head">
+      <span class="strength-badge" style="background:${strColor(p.strength)};color:${p.strength >= 3 ? "white" : "#222"}">${p.strength} · ${p.strength_label}</span>
+      ${p.types.split("|").map(t => html`<span class="type-tag">${t}</span>`)}
+    </div>
+    <p>${p.summary}</p>
+    <table class="table table-sm side-table">
+      <thead><tr><th>Element</th><th>${a.title} <span class="lang">(${a.language})</span></th><th>${b.title} <span class="lang">(${b.language})</span></th><th>Match</th></tr></thead>
+      <tbody>${rows.map(r => html`<tr><td><strong>${r.element}</strong></td><td>${r.ane_detail}</td><td>${r.bible_detail}</td><td>${pill(r.match)}</td></tr>`)}</tbody>
+    </table>
+    <div class="case-grid">
+      <div class="case case-for"><strong>Case for a close link</strong><p>${p.case_for}</p></div>
+      <div class="case case-against"><strong>Case against</strong><p>${p.case_against}</p></div>
+    </div>
+    <p><strong>Which came first?</strong> ${a.title.split(" (")[0]} existed by ${yr(p.ane_by)} (${p.ane_by_note}).</p>
+    <ul>${os.map(o => html`<li><span style="color:${CAMPCOL[o.camp]};font-weight:600">${o.camp}</span>: ${b.title.split(" (")[0]} ${yr(o.bible_from)}${o.bible_from !== o.bible_to ? "–" + yr(o.bible_to) : ""} → <em>${o.order}</em></li>`)}</ul>
+    <p class="sources"><strong>Sources:</strong> ${p.sources.split(" | ").map((u, i) => html`<a href="${u}" target="_blank" rel="noopener">[${i + 1}]</a> `)}</p>
+  </div>`;
+}
+```
+
+Element descriptions are paraphrased summaries, not translations. References give tablet or chapter and line numbers so you can read the full passages; line numbers for Gilgamesh follow Andrew George's edition.
+
+### All texts
+
+```{ojs}
+Inputs.table(texts, {
+  columns: ["title", "corpus", "language", "genre", "earliest", "latest", "links"],
+  header: {title: "Text", corpus: "Corpus", language: "Language", genre: "Genre", earliest: "Earliest date proposed", latest: "Latest date proposed", links: "Parallels"},
+  format: {earliest: yr, latest: yr, title: t => t.length > 48 ? html`<span title=${t}>${t.slice(0, 47)}…</span>` : t},
+  sort: "earliest", rows: 15
+})
+```
+
+Downloads: [texts.csv](data/texts.csv) · [datings.csv](data/datings.csv) · [parallels.csv](data/parallels.csv) · [elements.csv](data/elements.csv) · [order.csv](data/order.csv)
+
+## How the strength scores work
+
+| Score | Label | Meaning |
+|---|---|---|
+| 1 | Common theme | A widespread idea (e.g. gods punish wrongdoing) with no specific link |
+| 2 | Shared motif | A distinctive motif used in a different way |
+| 3 | Close parallel | Several specific shared features; a shared tradition is likely |
+| 4 | Specific correspondence | Sequence or wording so close that most scholars see knowledge of the tradition, directly or through intermediaries |
+| 5 | Likely direct use | The majority view is that one text used the other, or a close version of it |
+
+Kinds of parallel: **motif** (shared story elements or images), **structure** (same sequence or outline), **wording** (same or near-same phrases), **language** (related words across languages, e.g. Ugaritic *ltn* and Hebrew *Leviathan*), **detail** (small specific features), **form** (shared genre conventions such as treaty or legal style).
+
+## Data sources
+
+- **Texts and dates:** each date range has its own source in [datings.csv](data/datings.csv), including the Wikipedia article for each text, Livius, World History Encyclopedia, CDLI for the Sargon legend, and scholarly articles on contested dates.
+- **Parallels:** each is linked to at least one source on each side of the debate in [parallels.csv](data/parallels.csv), including [Wright, *Inventing God's Law*](https://scholarworks.brandeis.edu/esploro/outputs/book/Inventing-Gods-law-how-the-covenant/9924027295201921), [Crouch, *Israel and the Assyrians*](https://www.sbl-site.org/assets/pdfs/pubs/9781628370263_OA.pdf), [Texts in Conversation (intertextual.bible)](https://intertextual.bible/) and the [Biblical Archaeology Society library](https://library.biblicalarchaeology.org/).
+
+## Methods and assumptions
+
+- **Selection:** 20 of the best-studied parallels among 29 texts, chosen because they are discussed most in the scholarly literature. This is not a random sample: it shows what the strongest-known parallels look like, not how much of the Bible has parallels.
+- **Dating camps for biblical texts:** *Traditional* follows authorship as stated or held in Jewish and Christian tradition (e.g. Moses, David, Solomon). *Mainstream critical* follows the majority view in university biblical studies. *Alternative scholarly* shows another serious academic position, earlier or later.
+- **Which came first:** "older text first" means the ancient Near Eastern text is known to have existed (the date in each parallel's notes) before the earliest date the chosen camp gives the biblical text. "Overlapping" means the ranges overlap; "biblical text first" means the older text's earliest proposed date is later than the biblical text's latest.
+- **Strength scores** were assigned by one scorer from the scholarship cited, not by a panel.
+
+## The strongest case on each side
+
+- **"The Bible borrowed heavily from its neighbors":** several parallels are close in wording and order, not just theme: the bronze-sky/iron-earth curse, Proverbs and Amenemope's thirty sayings, the goring-ox laws, Leviathan's epithets, the alewife's advice. Under mainstream critical dating, the older text comes first in nearly every case, and in some (Hammurabi, Esarhaddon's treaty) the older text was actively copied when the biblical text is thought to have been written.
+- **"Shared culture, not copying, and the differences matter more":** most parallels are better explained by a common stock of stories, laws and phrases across the region than by one author reading another's text. The biblical versions repeatedly change the meaning: one God instead of many, creation by word instead of combat, humans made to rule rather than to do the gods' work, more people after the flood rather than fewer. Under traditional dating, some proposed sources (Esarhaddon's treaty, the Sargon legend, the Babylonian Theodicy) are later than the biblical texts they supposedly influenced.
+
+## Limitations and open questions
+
+- Parallels are easy to see and hard to test; scholars have warned against "parallelomania", finding links in any two texts with a common theme.
+- Many older texts survive only in damaged copies, so some matches rest on reconstruction.
+- Dates for both sets of texts are uncertain; the oldest copy of a text is often centuries later than its composition, and oral tradition can be older still.
+- The selection leaves out Greek, later Jewish and New Testament comparisons, and texts with weaker or less-studied parallels.
+- Strength scores are judgments. Disagreeing with one is a good reason to read the sources linked for that parallel.

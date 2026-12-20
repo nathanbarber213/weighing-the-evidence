@@ -1,0 +1,59 @@
+parallel_id,camp,bible_from,bible_to,ane_from,ane_by,order
+flood_gilg,Traditional,-1450,-1250,-1800,-1000,Overlapping dates
+flood_gilg,Mainstream critical,-950,-450,-1800,-1000,Ancient Near East text first
+flood_gilg,Alternative scholarly,-600,-450,-1800,-1000,Ancient Near East text first
+creation_flood_atra,Traditional,-1450,-1250,-1800,-1626,Ancient Near East text first
+creation_flood_atra,Mainstream critical,-950,-450,-1800,-1626,Ancient Near East text first
+creation_flood_atra,Alternative scholarly,-600,-450,-1800,-1626,Ancient Near East text first
+flood_eridu,Traditional,-1450,-1250,-2300,-1600,Ancient Near East text first
+flood_eridu,Mainstream critical,-950,-450,-2300,-1600,Ancient Near East text first
+flood_eridu,Alternative scholarly,-600,-450,-2300,-1600,Ancient Near East text first
+kinglist,Traditional,-1450,-1250,-2100,-1800,Ancient Near East text first
+kinglist,Mainstream critical,-550,-450,-2100,-1800,Ancient Near East text first
+kinglist,Alternative scholarly,-750,-600,-2100,-1800,Ancient Near East text first
+creation_enuma,Traditional,-1450,-1250,-1800,-1104,Overlapping dates
+creation_enuma,Mainstream critical,-550,-450,-1800,-1104,Ancient Near East text first
+creation_enuma,Alternative scholarly,-750,-600,-1800,-1104,Ancient Near East text first
+eden_gilg,Traditional,-1450,-1250,-1800,-1000,Overlapping dates
+eden_gilg,Mainstream critical,-950,-750,-1800,-1000,Ancient Near East text first
+eden_gilg,Alternative scholarly,-600,-500,-1800,-1000,Ancient Near East text first
+law_hammurabi,Traditional,-1450,-1250,-1755,-1750,Ancient Near East text first
+law_hammurabi,Mainstream critical,-900,-700,-1755,-1750,Ancient Near East text first
+law_hammurabi,Alternative scholarly,-740,-640,-1755,-1750,Ancient Near East text first
+law_eshnunna,Traditional,-1450,-1250,-1830,-1770,Ancient Near East text first
+law_eshnunna,Mainstream critical,-900,-700,-1830,-1770,Ancient Near East text first
+law_eshnunna,Alternative scholarly,-740,-640,-1830,-1770,Ancient Near East text first
+treaty_est,Traditional,-1450,-1250,-672,-672,Hebrew Bible text first
+treaty_est,Mainstream critical,-650,-600,-672,-672,Ancient Near East text first
+treaty_est,Alternative scholarly,-1400,-1200,-672,-672,Hebrew Bible text first
+treaty_hittite,Traditional,-1450,-1250,-1400,-1200,Overlapping dates
+treaty_hittite,Mainstream critical,-650,-600,-1400,-1200,Ancient Near East text first
+treaty_hittite,Alternative scholarly,-1400,-1200,-1400,-1200,Overlapping dates
+wisdom_amenemope,Traditional,-970,-930,-1300,-1075,Ancient Near East text first
+wisdom_amenemope,Mainstream critical,-750,-600,-1300,-1075,Ancient Near East text first
+wisdom_amenemope,Alternative scholarly,-500,-350,-1300,-1075,Ancient Near East text first
+hymn_aten,Traditional,-1010,-970,-1350,-1334,Ancient Near East text first
+hymn_aten,Mainstream critical,-900,-500,-1350,-1334,Ancient Near East text first
+hymn_aten,Alternative scholarly,-500,-300,-1350,-1334,Ancient Near East text first
+storm_ps29,Traditional,-1010,-970,-1500,-1185,Ancient Near East text first
+storm_ps29,Mainstream critical,-1100,-900,-1500,-1185,Ancient Near East text first
+storm_ps29,Alternative scholarly,-800,-500,-1500,-1185,Ancient Near East text first
+serpent_isa,Traditional,-740,-700,-1500,-1185,Ancient Near East text first
+serpent_isa,Mainstream critical,-550,-300,-1500,-1185,Ancient Near East text first
+vision_dan7,Traditional,-550,-530,-1500,-1185,Ancient Near East text first
+vision_dan7,Mainstream critical,-167,-164,-1500,-1185,Ancient Near East text first
+sufferer_ludlul,Traditional,-1500,-1200,-1307,-1282,Overlapping dates
+sufferer_ludlul,Mainstream critical,-600,-400,-1307,-1282,Ancient Near East text first
+sufferer_ludlul,Alternative scholarly,-970,-700,-1307,-1282,Ancient Near East text first
+sufferer_theodicy,Traditional,-1500,-1200,-1100,-800,Hebrew Bible text first
+sufferer_theodicy,Mainstream critical,-600,-400,-1100,-800,Ancient Near East text first
+sufferer_theodicy,Alternative scholarly,-970,-700,-1100,-800,Overlapping dates
+carpe_gilg,Traditional,-970,-930,-1800,-1700,Ancient Near East text first
+carpe_gilg,Mainstream critical,-450,-250,-1800,-1700,Ancient Near East text first
+carpe_gilg,Alternative scholarly,-500,-400,-1800,-1700,Ancient Near East text first
+rope_gilg,Traditional,-970,-930,-1800,-1000,Ancient Near East text first
+rope_gilg,Mainstream critical,-450,-250,-1800,-1000,Ancient Near East text first
+rope_gilg,Alternative scholarly,-500,-400,-1800,-1000,Ancient Near East text first
+birth_sargon,Traditional,-1450,-1250,-722,-705,Hebrew Bible text first
+birth_sargon,Mainstream critical,-950,-700,-722,-705,Overlapping dates
+birth_sargon,Alternative scholarly,-600,-500,-722,-705,Ancient Near East text first

@@ -1,0 +1,25 @@
+name: "Pipeline: ANE literature"
+
+# On demand: runs when files in pipelines/ane-literature/ change (new sources or re-scored rows)
+# or when started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/ane-literature/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: ane-literature
+      command: python pipelines/ane-literature/pipeline.py
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml

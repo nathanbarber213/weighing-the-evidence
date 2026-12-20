@@ -26,6 +26,8 @@ website:
             href: dashboards/socialism/index.qmd
           - text: Christian Denominations
             href: dashboards/christian-denominations/index.qmd
+          - text: Echoes of the Ancient Near East
+            href: dashboards/ane-literature/index.qmd
       - text: Blog
         href: blog.qmd
       - text: About

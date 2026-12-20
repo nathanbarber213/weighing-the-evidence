@@ -1,0 +1,104 @@
+parallel_id,order,element,ane_detail,bible_detail,match
+flood_gilg,1,Gods decide to destroy humanity,Tablet XI: the great gods resolve to send the Deluge,Gen 6:5–13: God resolves to destroy because of human wickedness and violence,Different
+flood_gilg,2,One man is warned,XI 20–31: Ea warns Utnapishtim through a reed wall,Gen 6:13–14: God speaks to Noah directly,Similar
+flood_gilg,3,A sealed boat with set dimensions,"XI 57–80: boat built to measure, sealed with bitumen","Gen 6:14–16: ark built to measure, sealed with pitch",Similar
+flood_gilg,4,Family and animals go aboard,"XI 81–86: family, craftsmen, beasts of the field","Gen 7:1–3, 13–16: family and animals by kind",Same
+flood_gilg,5,Length of the flood,XI 128–131: six days and seven nights,"Gen 7:12, 24: forty days of rain; waters prevail 150 days",Different
+flood_gilg,6,Boat grounds on a mountain,XI 141–146: Mount Nimush holds the boat,Gen 8:4: the ark rests on the mountains of Ararat,Similar
+flood_gilg,7,Birds sent out,XI 147–156: dove and swallow return; raven does not,"Gen 8:6–12: raven goes to and fro; dove returns, then brings an olive leaf, then stays away",Similar
+flood_gilg,8,Sacrifice pleases the deity,XI 159–163: the gods smell the sweet savor,Gen 8:20–21: the LORD smells the pleasing aroma,Same
+flood_gilg,9,Aftermath,XI 189–196: the hero is granted immortality,"Gen 9:1–17: covenant, rainbow, promise of no further flood",Different
+creation_flood_atra,1,Why humans are made,Tablet I: to take over the lower gods' labor,Gen 1:26–28; 2:15: to rule the earth and tend the garden,Different
+creation_flood_atra,2,How humans are made,Tablet I: clay mixed with a slain god's flesh and blood,Gen 2:7: dust of the ground and the breath of life,Similar
+creation_flood_atra,3,Humans multiply and trouble the deity,Tablets I–II: human noise keeps Enlil awake,Gen 6:1–7: humans multiply and wickedness grows,Similar
+creation_flood_atra,4,Earlier attempts to reduce humanity,"Tablet II: plague, drought and famine",No parallel before the flood,Different
+creation_flood_atra,5,"Flood, warned hero, boat, sacrifice",Tablet III: Enki warns Atrahasis; boat; seven-day flood; offering,Gen 6–8,Same
+creation_flood_atra,6,Order after the flood,"Tablet III: births limited (barrenness, infant death, celibate priestesses)",Gen 9:1: 'be fruitful and multiply',Different
+flood_eridu,1,Creation and first cities before the flood,Cities and kingship founded before the flood,Gen 4:17–22: the first city and crafts,Similar
+flood_eridu,2,A pious hero is warned,Ziusudra hears a divine warning at a wall,Noah is warned by God,Similar
+flood_eridu,3,Flood duration,Seven days and seven nights,Forty days of rain,Different
+flood_eridu,4,Sacrifice after the flood,Ziusudra offers oxen and sheep,Noah offers clean animals,Same
+flood_eridu,5,Reward,Ziusudra given life like a god,Covenant with Noah and all life,Different
+kinglist,1,A list before the flood,Eight kings in five cities (in the best-known copy),Ten generations from Adam to Noah,Similar
+kinglist,2,Huge spans,"Reigns of 18,600 to 43,200 years; 241,200 in total","Lifespans of 365 to 969 years; 1,656 years to the flood",Similar
+kinglist,3,The flood breaks the list,'Then the flood swept over',Gen 6–9 between Gen 5 and Gen 11,Same
+kinglist,4,Spans shrink after the flood,Post-flood reigns become shorter,Gen 11: lifespans decline after the flood,Same
+creation_enuma,1,Watery beginning,I 1–5: Apsu and Tiamat mingle before anything is named,Gen 1:2: darkness over the deep (tehom) and the waters,Similar
+creation_enuma,2,Waters divided to make the sky,"IV 137–140: Marduk splits Tiamat, half as the sky holding back her waters",Gen 1:6–8: a firmament separates waters above from waters below,Similar
+creation_enuma,3,Heavenly lights set the calendar,"V 1–22: stations for the stars, phases of the moon","Gen 1:14–18: lights for signs, seasons, days and years",Similar
+creation_enuma,4,Creation of humans,"VI 1–34: from the blood of the rebel god Qingu, to bear the gods' toil","Gen 1:26–28: in God's image, to rule",Different
+creation_enuma,5,Rest at the end,VI: the gods build Esagila and rest,Gen 2:1–3: God rests on the seventh day,Similar
+creation_enuma,6,Divine combat,IV: battle with Tiamat and her monsters,No battle; God creates by speaking,Different
+creation_enuma,7,Sevenfold frame,Seven tablets,Seven days,Similar
+eden_gilg,1,Plant or tree of life,"XI: a plant that restores youth, from the deep",Gen 2:9; 3:22: the tree of life,Similar
+eden_gilg,2,A serpent's role,XI: a snake steals the plant while Gilgamesh bathes,Gen 3:1–5: the serpent persuades the woman,Similar
+eden_gilg,3,Outcome,Gilgamesh returns home mortal,Humans expelled and barred from the tree of life,Similar
+eden_gilg,4,Moral frame,No command or punishment,"Command, disobedience and judgment",Different
+law_hammurabi,1,Ox kills a person by accident,§250: no claim against the owner,"Ex 21:28: ox stoned, owner not liable",Similar
+law_hammurabi,2,Known gorer kills a free person,§251: owner pays 30 shekels,Ex 21:29–30: owner put to death or pays a ransom,Different
+law_hammurabi,3,Ox kills a slave,§252: owner pays 20 shekels,Ex 21:32: 30 shekels to the master; ox stoned,Similar
+law_hammurabi,4,Eye for an eye,"§§196–197, 200: eye, bone and tooth between equals","Ex 21:23–25: life for life, eye for eye, tooth for tooth",Same
+law_hammurabi,5,Striking a pregnant woman,"§§209–214: payments for miscarriage, death if she dies","Ex 21:22–23: payment for miscarriage, life for life if she dies",Similar
+law_hammurabi,6,Kidnapping,§14: death,Ex 21:16: death,Same
+law_hammurabi,7,Debt slaves released,§117: freed in the fourth year,Ex 21:2: freed in the seventh year,Similar
+law_eshnunna,1,Ox kills another ox,§53: owners divide the price of the live ox and the carcass,"Ex 21:35: sell the live ox, divide the money and the dead ox",Same
+law_eshnunna,2,"Owner warned, ox kills a person",§54: owner pays 40 shekels,Ex 21:29: owner put to death or pays a ransom,Different
+law_eshnunna,3,Ox kills a slave,§55: 15 shekels,Ex 21:32: 30 shekels,Similar
+treaty_est,1,"Bronze sky, iron earth",Curse: the gods make your ground like iron and your sky like bronze,"Deut 28:23: the sky over you bronze, the earth under you iron",Same
+treaty_est,2,Love with all your heart,Vassals must love the crown prince as themselves,"Deut 6:5: love the LORD with all your heart, soul and might",Similar
+treaty_est,3,"Report incitement, even by family or prophets","Report any prophet, ecstatic or relative who urges rebellion","Deut 13:1–11: do not spare a prophet, dreamer or relative who entices to other gods",Similar
+treaty_est,4,"Disease, blindness, lost wives and homes",Curses by the gods Sin and Shamash and others,Deut 28:27–30,Similar
+treaty_est,5,Who is owed loyalty,The Assyrian king and his heir,The LORD alone,Different
+treaty_hittite,1,Preamble naming the overlord,Treaty opens with the great king's name and titles,Deut 1:1–5,Similar
+treaty_hittite,2,Historical prologue,Past favors of the overlord to the vassal,Deut 1:6–3:29,Same
+treaty_hittite,3,Stipulations,Loyalty and obligations of the vassal,Deut 4–26,Same
+treaty_hittite,4,Deposit and public reading,Copy kept in a temple and read regularly,Deut 10:1–5; 31:9–13,Same
+treaty_hittite,5,Witnesses,"Long list of gods, mountains, rivers, heaven and earth",Deut 4:26; 30:19: heaven and earth,Similar
+treaty_hittite,6,Blessings and curses,Balanced blessings and curses,Deut 27–28 (curses much longer),Similar
+wisdom_amenemope,1,Opening call to listen,"Ch. 1: give your ears, hear what is said",Prov 22:17: incline your ear and hear the words of the wise,Same
+wisdom_amenemope,2,Thirty units,Ch. 30: look to these thirty chapters,Prov 22:20: thirty sayings (as usually emended),Same
+wisdom_amenemope,3,Do not rob the poor,Ch. 2: beware of robbing the wretched,Prov 22:22: do not rob the poor,Same
+wisdom_amenemope,4,Avoid the hot-tempered,Ch. 9: do not befriend the heated man,Prov 22:24: make no friends with a man given to anger,Same
+wisdom_amenemope,5,Do not move boundary stones,Ch. 6: do not remove the boundary marker,Prov 22:28; 23:10,Same
+wisdom_amenemope,6,Riches fly away,Ch. 7: riches make wings like geese and fly,Prov 23:4–5: wealth sprouts wings like an eagle,Similar
+wisdom_amenemope,7,Eating with a ruler,Ch. 23: do not eat bread before a noble,Prov 23:1–3,Similar
+wisdom_amenemope,8,The skilled scribe serves kings,Ch. 30: a skilled scribe is fit to be a courtier,Prov 22:29: a man skilled in his work will stand before kings,Same
+hymn_aten,1,Night: lions come out,"When you set, darkness; lions come from their dens",Ps 104:20–21,Same
+hymn_aten,2,Morning: people go to work,At dawn people wake and do their work,Ps 104:22–23,Same
+hymn_aten,3,Ships and sea creatures,Ships sail; fish leap before you,Ps 104:25–26,Similar
+hymn_aten,4,How many your works,"How many are your deeds, though hidden",Ps 104:24: how manifold are your works,Same
+hymn_aten,5,Life depends on the deity,"When you set, they die; when you rise, they live",Ps 104:29–30,Similar
+hymn_aten,6,Who is praised,The sun disk itself,The God who made the sun,Different
+storm_ps29,1,Council of the gods,'Sons of El' in the Ugaritic divine assembly,Ps 29:1: sons of God (bene elim),Same
+storm_ps29,2,The god's voice is thunder,Baal gives forth his holy voice,"Ps 29:3–9: the voice of the LORD, seven times",Similar
+storm_ps29,3,Syrian places,Lebanon and Sirion near Baal's mountain,Ps 29:6: Lebanon and Sirion,Same
+storm_ps29,4,Enthroned over the waters,Baal's kingship after defeating Sea,Ps 29:10: the LORD sits enthroned over the flood,Similar
+serpent_isa,1,Name of the monster,Lotan (ltn),Leviathan,Same
+serpent_isa,2,'Fleeing serpent',KTU 1.5 I 1: btn brḥ,Isa 27:1: nachash bariach,Same
+serpent_isa,3,'Twisting serpent',KTU 1.5 I 2: btn ʿqltn,Isa 27:1: nachash ʿaqallaton,Same
+serpent_isa,4,Dragon of the sea,Tunnanu; the monster has seven heads,Isa 27:1: the dragon (tannin) in the sea; Ps 74:13–14 heads,Similar
+serpent_isa,5,"Who defeats it, and when",Baal (or Anat) in the past,"The LORD, 'in that day' in the future",Different
+vision_dan7,1,Aged high god,"El, 'Father of Years'",Dan 7:9: the Ancient of Days,Similar
+vision_dan7,2,Cloud rider,"Baal, 'Rider of the Clouds'",Dan 7:13: one like a son of man comes with the clouds,Similar
+vision_dan7,3,Hostile powers from the sea,"Yam, the Sea",Dan 7:2–3: four beasts from the sea,Similar
+vision_dan7,4,Kingship granted,El's assent to Baal's kingship,Dan 7:14: dominion given,Similar
+vision_dan7,5,Four kingdoms and a court,No equivalent,"Dan 7:4–12, 17–27",Different
+sufferer_ludlul,1,A pious man suffers,"Speaker describes illness, abandonment and divine silence",Job 1–3; 19,Similar
+sufferer_ludlul,2,No known cause,Cannot tell which god he offended,Job insists on his innocence,Similar
+sufferer_ludlul,3,Restoration,Marduk heals and restores him,Job 42:10–17,Similar
+sufferer_ludlul,4,Form,Monologue of thanksgiving,Debate with friends and God,Different
+sufferer_theodicy,1,Dialogue with a friend,Alternating speeches of sufferer and friend,Job 4–27: alternating speeches with three friends,Similar
+sufferer_theodicy,2,Is the world just?,Friend defends divine justice; sufferer points to injustice,Same tension in Job's debates,Similar
+sufferer_theodicy,3,Form,Acrostic of 27 stanzas,"Cycles of speeches, then God speaks",Different
+carpe_gilg,1,Eat and fill your belly,Let your belly be full,Eccl 9:7: eat your bread with joy,Same
+carpe_gilg,2,Make merry,Make merry day and night,Eccl 9:7: drink your wine with a merry heart,Same
+carpe_gilg,3,Clean clothes and bathing,"Let your clothes be clean, wash your head","Eccl 9:8: let your garments be white, oil on your head",Same
+carpe_gilg,4,Delight in your wife,Let your wife delight in your embrace,Eccl 9:9: enjoy life with the wife you love,Same
+carpe_gilg,5,Why,The gods kept life for themselves,Because life under the sun is fleeting,Similar
+rope_gilg,1,Two are stronger together,Proverbs on helping a companion,Eccl 4:9–10: two are better than one,Similar
+rope_gilg,2,A triple cord,A triple-ply rope is not easily cut,Eccl 4:12: a threefold cord is not quickly broken,Same
+birth_sargon,1,Secret birth,His mother bore him in secret,Ex 2:2: hidden three months,Similar
+birth_sargon,2,Reed basket sealed with bitumen,"A reed basket, its lid sealed with pitch",Ex 2:3: a papyrus basket coated with bitumen and pitch,Same
+birth_sargon,3,Set on the river,Put into the river,Placed among the reeds by the Nile,Similar
+birth_sargon,4,Found and raised by a stranger,Akki the water-drawer adopts him,Pharaoh's daughter adopts him,Similar
+birth_sargon,5,Grows up to lead,"Becomes king, beloved of Ishtar",Becomes Israel's deliverer,Similar

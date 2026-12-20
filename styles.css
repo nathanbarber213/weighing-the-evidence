@@ -25,3 +25,22 @@
 .ve-key { display: inline-flex; align-items: center; gap: .35rem; }
 #what-it-means-for-you form { --label-width: 13rem; }
 .forest h4 { font-size: 1rem; margin: 1.2rem 0 .2rem; }
+
+/* ANE literature dashboard */
+.parallel-card { border: 1px solid #e1e0d9; border-radius: 8px; padding: 1rem 1.2rem; margin: .5rem 0 1rem; }
+.parallel-head { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .6rem; }
+.strength-badge { border-radius: 999px; padding: .15rem .7rem; font-weight: 600; font-size: .9rem; }
+.type-tag { border: 1px solid #c3c2b7; border-radius: 999px; padding: .05rem .55rem; font-size: .8rem; color: #52514e; }
+.side-table td, .side-table th { vertical-align: top; font-size: .9rem; }
+.side-table .lang { font-weight: 400; color: #898781; }
+.match-pill { border-radius: 999px; padding: .05rem .5rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.match-same { background: #d6ead9; color: #1d5b2b; }
+.match-similar { background: #fbeed0; color: #7a5300; }
+.match-different { background: #f6dcd6; color: #8a2a17; }
+.case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .8rem 0; }
+.case { border-radius: 6px; padding: .6rem .8rem; font-size: .92rem; }
+.case p { margin: .3rem 0 0; }
+.case-for { background: #eef4fb; }
+.case-against { background: #fbf0ec; }
+.parallel-card .sources a { margin-right: .3rem; }
+@media (max-width: 700px) { .case-grid { grid-template-columns: 1fr; } }

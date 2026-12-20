@@ -1,0 +1,67 @@
+text_id,camp,from_year,to_year,basis,source
+eridu,Composition,-2300,-1700,Thought older than its tablets; often placed in the late 3rd or early 2nd millennium.,https://www.worldhistory.org/Eridu_Genesis/
+eridu,Oldest manuscript,-1650,-1600,"Nippur tablet, about 1600 BCE.",https://en.wikipedia.org/wiki/Eridu_Genesis
+skl,Composition,-2100,-1800,Ur III to Isin period.,https://en.wikipedia.org/wiki/Sumerian_King_List
+skl,Oldest manuscript,-1830,-1800,"Weld-Blundell prism, Isin period.",https://en.wikipedia.org/wiki/Sumerian_King_List
+atrahasis,Composition,-1800,-1700,Old Babylonian period.,https://en.wikipedia.org/wiki/Atra-Hasis
+atrahasis,Oldest manuscript,-1646,-1626,Copy dated by its colophon to the reign of Ammi-saduqa.,https://en.wikipedia.org/wiki/Atra-Hasis
+gilgamesh,Composition,-1800,-1700,"Old Babylonian epic (Sumerian episodes are older, c. 2100 BCE).",https://en.wikipedia.org/wiki/Epic_of_Gilgamesh
+gilgamesh,Standard version,-1200,-1000,"Standard Babylonian edition attributed to Sin-leqi-unninni, which adds the flood as Tablet XI.",https://en.wikipedia.org/wiki/Epic_of_Gilgamesh
+gilgamesh,Oldest manuscript,-1800,-1700,"Old Babylonian tablets, including the Sippar tablet with the alewife's speech.",https://en.wikipedia.org/wiki/Siduri
+enuma,Early view (Jacobsen),-1800,-1600,"Old Babylonian period, when Babylon first rose.",https://library.biblicalarchaeology.org/article/the-genesis-of-genesis/
+enuma,Majority view (Lambert),-1125,-1104,"Reign of Nebuchadnezzar I, after Marduk's statue returned from Elam.",https://run.unl.pt/bitstreams/335a89ca-9fc3-47c0-b7e4-3a35344ddf13/download
+enuma,Oldest manuscript,-900,-800,"Earliest copy from Assur, 9th century BCE.",https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1
+hammurabi,Composition,-1755,-1750,"Stele of Hammurabi, late in his reign.",https://scholarworks.brandeis.edu/esploro/outputs/book/Inventing-Gods-law-how-the-covenant/9924027295201921
+hammurabi,Still copied,-750,-640,Actively copied as a literary text in the Neo-Assyrian period (relevant to borrowing).,https://scholarworks.brandeis.edu/esploro/outputs/book/Inventing-Gods-law-how-the-covenant/9924027295201921
+eshnunna,Composition,-1830,-1770,"Tablets from Tell Harmal, early Old Babylonian period.",https://en.wikipedia.org/wiki/Laws_of_Eshnunna
+hittite,Composition,-1400,-1200,Hittite New Kingdom treaties.,https://www.thegospelcoalition.org/themelios/article/covenant-treaty-and-prophecy/
+est,Composition,-672,-672,Sworn in 672 BCE.,https://bibleinterp.arizona.edu/node/3822
+amenemope,Composition,-1300,-1075,Most likely the Ramesside period.,https://en.wikipedia.org/wiki/Instruction_of_Amenemope
+amenemope,Oldest manuscript,-700,-500,"Main papyrus (BM 10474), dated by some to the 7th–6th century BCE; others date it earlier.",https://library.biblicalarchaeology.org/sidebar/how-egyptian-is-the-book-of-proverbs/
+aten,Composition,-1350,-1334,Reign of Akhenaten; tomb of Ay at Amarna.,https://en.wikipedia.org/wiki/Great_Hymn_to_the_Aten
+baal,Composition,-1500,-1300,Composed before the surviving tablets.,https://en.wikipedia.org/wiki/Baal_Cycle
+baal,Oldest manuscript,-1350,-1185,"Ugarit tablets, scribe Ilimilku.",https://intertextual.bible/p/3558
+ludlul,Composition,-1307,-1282,"Kassite period, reign of Nazi-Maruttash.",https://www.worldhistory.org/article/226/ludlul-bel-nemeqi/
+theodicy,Composition,-1100,-800,Usually placed around 1000 BCE.,https://en.wikipedia.org/wiki/Babylonian_Theodicy
+sargon,Composition,-722,-705,"Proposed: composed under the Assyrian king Sargon II, who took the ancient king's name.",https://www.cambridge.org/engage/coe/article-details/690d26f3113cc7cfffa5cec5
+sargon,Oldest manuscript,-700,-612,"Neo-Assyrian copies, three from Ashurbanipal's library at Nineveh.",https://cdli.ox.ac.uk/wiki/sargon_birth_legend
+gen1,Traditional,-1450,-1250,Written by Moses (15th or 13th century depending on the Exodus date).,https://catholicexchange.com/?p=3779
+gen1,Mainstream critical,-550,-450,"Priestly source, exilic or post-exilic (Wellhausen's view, still the majority).",https://verbumetecclesia.org.za/index.php/ve/article/view/423/475
+gen1,Alternative scholarly,-750,-600,"Pre-exilic Priestly source on linguistic grounds (Kaufmann, Hurvitz, Milgrom).",https://jewishstudies.rutgers.edu/images/documents/faculty/Rendsburg/archive/JANES%20LBH%20and%20P.pdf
+eden,Traditional,-1450,-1250,Written by Moses.,https://catholicexchange.com/?p=3779
+eden,Mainstream critical,-950,-750,Classic documentary dating of J to the early monarchy.,https://bibleinterp.arizona.edu/node/3408
+eden,Alternative scholarly,-600,-500,Later dating of J/non-P material to the exile (e.g. Van Seters).,https://bibleinterp.arizona.edu/node/3408
+gen5,Traditional,-1450,-1250,Written by Moses.,https://catholicexchange.com/?p=3779
+gen5,Mainstream critical,-550,-450,"Priestly genealogies, exilic or post-exilic.",https://verbumetecclesia.org.za/index.php/ve/article/view/423/475
+gen5,Alternative scholarly,-750,-600,Pre-exilic Priestly source.,https://jewishstudies.rutgers.edu/images/documents/faculty/Rendsburg/archive/JANES%20LBH%20and%20P.pdf
+flood,Traditional,-1450,-1250,Written by Moses.,https://catholicexchange.com/?p=3779
+flood,Mainstream critical,-950,-450,"J strand in the monarchy, P strand exilic or later, combined after the exile.",https://bibleinterp.arizona.edu/node/3408
+flood,Alternative scholarly,-600,-450,Both strands exilic or later.,https://bibleinterp.arizona.edu/node/3408
+exodus2,Traditional,-1450,-1250,Written by Moses.,https://catholicexchange.com/?p=3779
+exodus2,Mainstream critical,-950,-700,Older (J/E) narrative of the monarchy.,https://bibleinterp.arizona.edu/node/3408
+exodus2,Alternative scholarly,-600,-500,"Exilic, drawing on the Sargon legend (Babylonian-exile proposal).",https://www.cambridge.org/engage/coe/article-details/690d26f3113cc7cfffa5cec5
+cc,Traditional,-1450,-1250,Given at Sinai through Moses.,https://catholicexchange.com/?p=3779
+cc,Mainstream critical,-900,-700,"Oldest Torah law collection, before Deuteronomy.",https://scholarworks.brandeis.edu/esploro/outputs/book/Inventing-Gods-law-how-the-covenant/9924027295201921
+cc,Alternative scholarly,-740,-640,Written using the Laws of Hammurabi in the Neo-Assyrian period (D. P. Wright).,https://scholarworks.brandeis.edu/esploro/outputs/book/Inventing-Gods-law-how-the-covenant/9924027295201921
+deut,Traditional,-1450,-1250,Moses' speeches before entering Canaan.,https://catholicexchange.com/?p=3779
+deut,Mainstream critical,-650,-600,"Core found or written under Josiah (622 BCE), with exilic additions.",https://bibleinterp.arizona.edu/node/3359
+deut,Alternative scholarly,-1400,-1200,"Second-millennium date from its Hittite-style treaty form (Kitchen, Berman).",https://bibleinterp.arizona.edu/node/3359
+ps29,Traditional,-1010,-970,Psalm of David.,https://en.wikipedia.org/wiki/Psalm_29
+ps29,Mainstream critical,-1100,-900,"One of the oldest psalms, adapted from a Canaanite hymn (Ginsberg, Cross).",https://cambridge.org/core/journals/harvard-theological-review/article/psalm-29-a-structural-analysis/1243E133DF26AE3510901658D99E9F76
+ps29,Alternative scholarly,-800,-500,"Later monarchic or exilic, imitating older style.",https://en.wikipedia.org/wiki/Psalm_29
+ps104,Traditional,-1010,-970,Credited to David in the Septuagint and at Qumran.,https://repository.up.ac.za/handle/2263/75275?show=full
+ps104,Mainstream critical,-900,-500,Monarchic to exilic; no consensus.,https://repository.up.ac.za/handle/2263/75275?show=full
+ps104,Alternative scholarly,-500,-300,Post-exilic.,https://repository.up.ac.za/handle/2263/75275?show=full
+prov,Traditional,-970,-930,"Solomonic wisdom, gathered under Solomon.",https://dbts.edu/?p=16852
+prov,Mainstream critical,-750,-600,"Late monarchy (Hezekiah's scribes), drawing on Egyptian school texts.",https://www.thetorah.com/article/proverbs-in-egyptian-scribal-style
+prov,Alternative scholarly,-500,-350,Final collection in the Persian period.,https://www.thetorah.com/article/proverbs-in-egyptian-scribal-style
+job,Traditional,-1500,-1200,Patriarchal or Mosaic (Jewish tradition ascribes it to Moses).,https://www.ccel.org/ccel/oxford/helps.x.i.html
+job,Mainstream critical,-600,-400,Exilic or Persian; the 6th century is most often proposed.,https://en.wikipedia.com/wiki/Talk:Book_of_Job
+job,Alternative scholarly,-970,-700,Conservative Solomonic to 7th-century dates.,https://www.biblestudytools.com/commentaries/csb-apologetics/job-intro.html
+eccl,Traditional,-970,-930,Written by Solomon (Eccl 1:1).,https://jewishencyclopedia.com/articles/5415-ecclesiastes-book-of
+eccl,Mainstream critical,-450,-250,Persian loanwords and late Hebrew point to the late Persian or early Hellenistic period.,https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/ecclesiastes
+eccl,Alternative scholarly,-500,-400,Persian diaspora in the 5th century.,https://wordandworld.luthersem.edu/wp-content/uploads/pdfs/36-4_Winter_2023_Word_and_World/Making%20a%20Case%20for%20a%20Diasporic%20Location%20for%20Qohelet%20through%20Persian%20Loanwords.pdf
+isa27,Traditional,-740,-700,Isaiah of Jerusalem.,https://en.wikipedia.org/wiki/Isaiah_24%E2%80%9327
+isa27,Mainstream critical,-550,-300,'Isaiah Apocalypse' (chs. 24–27) added after the exile.,https://en.wikipedia.org/wiki/Isaiah_24%E2%80%9327
+dan7,Traditional,-550,-530,Daniel in Babylon under Belshazzar.,https://biblehub.com/q/how_can_we_date_daniel_7's_prophecies.htm
+dan7,Mainstream critical,-167,-164,Maccabean crisis; chapter 7 slightly earlier than the rest.,https://en.wikipedia.org/wiki/Daniel_7
