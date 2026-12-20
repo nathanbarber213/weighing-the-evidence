@@ -78,6 +78,7 @@ def ili():
 
 def main():
     write_csv(seasons(), NAME, "seasons.csv")
+    write_csv(pd.read_csv(source_dir("flu") / "evidence.csv"), NAME, "evidence.csv")
     note = ""
     try:
         write_csv(ili(), NAME, "ili_weekly.csv")

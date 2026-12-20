@@ -20,3 +20,8 @@
 .quarto-grid-item .card-title {
   font-weight: 600;
 }
+
+.ve-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .85rem; margin: .25rem 0 .5rem; }
+.ve-key { display: inline-flex; align-items: center; gap: .35rem; }
+#what-it-means-for-you form { --label-width: 13rem; }
+.forest h4 { font-size: 1rem; margin: 1.2rem 0 .2rem; }

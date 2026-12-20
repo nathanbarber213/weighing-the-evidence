@@ -13,11 +13,15 @@ date: 2026-12-20
 import sys; sys.path.insert(0, "../..")
 from site_helpers import load, refreshed
 from IPython.display import Markdown
-ojs_define(seasons=load("seasons.csv"), ili=load("ili_weekly.csv"))
+ojs_define(seasons=load("seasons.csv"), ili=load("ili_weekly.csv"), evidence=load("evidence.csv"))
 Markdown(refreshed())
 ```
 
 ## Dashboard
+
+::: {.callout-tip appearance="simple"}
+**How to read the percentages.** *Vaccine effectiveness* (VE) is how much lower a vaccinated person's risk is than an unvaccinated person's, for flu that is confirmed by a lab test and bad enough to see a doctor. **40% VE means the vaccinated got that kind of flu 40% less often.** If 10 in 100 unvaccinated people caught it, about 6 in 100 vaccinated people would. It does *not* mean 40% of vaccinated people are protected, or that 60% of them will get sick. The CDC measures it by comparing vaccination rates among people with flu-like symptoms who test positive versus those who test negative.
+:::
 
 ```{ojs}
 past = seasons.filter(d => !d.forecast)
@@ -30,64 +34,84 @@ pct = v => v == null ? "–" : `${Math.round(v)}%`
 tile = (label, value, note) => html`<div class="stat-tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`
 
 html`<div class="stat-tiles">
-  ${tile("Typical season, 2014–22", `~${Math.round(avg)}%`, "Average of CDC end-of-season estimates")}
-  ${tile("Best recent seasons", "50–60%", "2015–16, 2023–24, 2024–25 (good strain match)")}
-  ${tile("Typical forecast miss", `±${Math.round(mae)} pts`, "Four-season average vs. actual")}
-  ${tile(`Estimate for ${fc.season}`, `${fc.ve_lo}–${fc.ve_hi}%`, `Central guess ~${fc.ve}%`)}
+  ${tile("Typical effectiveness, 2014–22", `~${Math.round(avg)}%`, "Lower risk of doctor-visit flu vs. unvaccinated (CDC end-of-season average)")}
+  ${tile("Effectiveness in good seasons", "50–60%", "2015–16, 2023–24, 2024–25, when the vaccine matched the main strain")}
+  ${tile("Typical forecast miss", `±${Math.round(mae)} pts`, "How far a four-season average was from the measured VE")}
+  ${tile(`Estimate for ${fc.season}`, `${fc.ve_lo}–${fc.ve_hi}%`, `Effectiveness, central guess ~${fc.ve}%`)}
 </div>`
 ```
 
 ### Effectiveness by season, against a simple pre-season forecast
 
 ```{ojs}
+C = ({measured: "#2a78d6", child: "#7a3fb0", range: "#2a78d6", forecast: "#eb6834", estimate: "#a8321c"})
+veLegend = {
+  const sw = (svg, label) => html`<span class="ve-key">${svg}${label}</span>`;
+  const s = inner => html`<svg width="22" height="16" viewBox="0 0 22 16">${inner}</svg>`;
+  return html`<div class="ve-legend">
+    ${sw(s(svg`<circle cx="11" cy="8" r="5.5" fill="${C.measured}"/>`), "Measured, all ages")}
+    ${sw(s(svg`<path d="M11 2 L17 13 L5 13 Z" fill="${C.child}"/>`), "Measured, children only")}
+    ${sw(s(svg`<rect x="7" y="1" width="8" height="14" rx="4" fill="${C.range}" fill-opacity="0.22"/><line x1="5" x2="17" y1="8" y2="8" stroke="${C.range}" stroke-width="2"/>`), "Range across ages/outcomes (line = midpoint used)")}
+    ${sw(s(svg`<line x1="1" x2="21" y1="8" y2="8" stroke="${C.forecast}" stroke-width="2" stroke-dasharray="4 3"/><rect x="8" y="5" width="6" height="6" fill="white" stroke="${C.forecast}" stroke-width="1.5"/>`), "Pre-season forecast (average of prior 4 seasons)")}
+    ${sw(s(svg`<path d="M11 1 L18 8 L11 15 L4 8 Z" fill="${C.estimate}"/>`), "My estimate for 2026–27 (shaded = range)")}
+  </div>`;
+}
+```
+
+```{ojs}
 Plot.plot({
-  height: 380, marginLeft: 44,
+  height: 400, marginLeft: 44, marginBottom: 55,
   x: {label: null, domain: seasons.map(d => d.season), tickRotate: -30},
   y: {label: "Vaccine effectiveness (%)", domain: [0, 70], grid: true},
-  color: {legend: true, domain: ["Measured", "Children only", "Pre-season forecast", "Estimate"],
-          range: ["#2a78d6", "#2a78d6", "#eb6834", "#eb6834"]},
   marks: [
-    Plot.ruleY([avg], {stroke: "#898781", strokeDasharray: "4 4"}),
+    Plot.ruleY([avg], {stroke: "#898781", strokeDasharray: "2 3"}),
     Plot.text([{x: seasons[0].season, y: avg}], {x: "x", y: "y", dy: -8, dx: -10, text: () => `2014–22 average ≈ ${Math.round(avg)}%`, textAnchor: "start", fill: "#52514e"}),
-    Plot.ruleX(seasons.filter(d => d.ve_lo != null), {x: "season", y1: "ve_lo", y2: "ve_hi", strokeWidth: 10, strokeLinecap: "round",
-      stroke: d => d.forecast ? "#eb6834" : "#2a78d6", strokeOpacity: 0.25}),
-    Plot.line(seasons.filter(d => d.baseline_forecast != null), {x: "season", y: "baseline_forecast", stroke: "#eb6834", strokeWidth: 2}),
-    Plot.dot(seasons.filter(d => d.baseline_forecast != null && !d.forecast), {x: "season", y: "baseline_forecast", stroke: "#eb6834", fill: "white", r: 4}),
-    Plot.dot(past.filter(d => d.ve != null), {x: "season", y: "ve", r: 6,
-      fill: d => d.partial ? "white" : "#2a78d6", stroke: "#2a78d6", strokeWidth: 2}),
-    Plot.dot([fc], {x: "season", y: "ve", r: 6, fill: "#eb6834"}),
+    Plot.ruleX(seasons.filter(d => d.ve_lo != null), {x: "season", y1: "ve_lo", y2: "ve_hi", strokeWidth: 12, strokeLinecap: "round",
+      stroke: d => d.forecast ? C.estimate : C.range, strokeOpacity: 0.22}),
+    Plot.tickY(past.filter(d => d.ve == null && d.actual != null), {x: "season", y: "actual", stroke: C.range, strokeWidth: 2, inset: 8}),
+    Plot.line(seasons.filter(d => d.baseline_forecast != null), {x: "season", y: "baseline_forecast", stroke: C.forecast, strokeWidth: 2, strokeDasharray: "5 4"}),
+    Plot.dot(seasons.filter(d => d.baseline_forecast != null), {x: "season", y: "baseline_forecast", symbol: "square", r: 3.5, stroke: C.forecast, fill: "white", strokeWidth: 1.5}),
+    Plot.dot(past.filter(d => d.ve != null && !d.partial), {x: "season", y: "ve", r: 6, fill: C.measured}),
+    Plot.dot(past.filter(d => d.ve != null && d.partial), {x: "season", y: "ve", r: 7, symbol: "triangle", fill: C.child}),
+    Plot.dot([fc], {x: "season", y: "ve", r: 7, symbol: "diamond", fill: C.estimate}),
     Plot.tip(seasons, Plot.pointerX({x: "season", y: d => d.actual ?? d.ve ?? 0,
-      title: d => [d.season, d.forecast ? `Estimate ~${d.ve}% (${d.ve_lo}–${d.ve_hi}%)` : d.actual == null ? "Not estimated" : `Effectiveness ${pct(d.actual)}${d.partial ? " (children only)" : ""}`,
+      title: d => [d.season, d.forecast ? `My estimate ~${d.ve}% (${d.ve_lo}–${d.ve_hi}%)` : d.actual == null ? "Not estimated" : `Effectiveness ${pct(d.actual)}${d.partial ? " (children only)" : d.ve == null ? " (midpoint of range)" : ""}`,
         d.baseline_forecast != null ? `Pre-season forecast ${d.baseline_forecast}%${d.miss != null ? ` (miss ${d.miss > 0 ? "+" : ""}${d.miss})` : ""}` : "",
         d.note].filter(Boolean).join("\n")}))
   ]
 })
 ```
 
-Shaded bars show ranges across age groups or outcomes; for those seasons the midpoint counts as the actual. Open circles are children-only figures.
+The forecast line is drawn through 2026–27 too, so you can compare the four-season average (44.5%) with my judgment-based estimate.
 
 ### Flu activity this season and past seasons
+
+The CDC counts each flu season from **week 40 of the year (the Sunday nearest October 1) to week 39 of the next year**. Most activity falls between December and March. Past seasons are lined up by week of season, so each month label refers to the current season's calendar.
 
 ```{ojs}
 ili.length === 0
   ? html`<p class="text-muted"><em>Weekly flu activity appears after the first run of the flu pipeline.</em></p>`
   : (() => {
       const current = d3.max(ili, d => d.season);
+      const start = new Date(ili.find(d => d.season === current && d.season_week === 1).date);
+      const rows = ili.map(d => ({...d, x: d3.utcDay.offset(start, 7 * (d.season_week - 1))}));
+      const latest = rows.filter(d => d.season === current).at(-1);
       return Plot.plot({
-        height: 320, marginLeft: 44,
-        x: {label: "Week of flu season (week 1 = early October)"},
+        height: 340, marginLeft: 44, marginBottom: 40,
+        x: {type: "utc", label: null, ticks: d3.utcMonth.every(1), tickFormat: d => d3.utcFormat("%b")(d) + (d.getUTCMonth() === 0 ? ` ${d.getUTCFullYear()}` : "")},
         y: {label: "Doctor visits for flu-like illness (%)", grid: true},
-        color: {legend: true},
         marks: [
-          Plot.line(ili.filter(d => d.season !== current), {x: "season_week", y: "wili", z: "season", stroke: "#c3c2b7", strokeWidth: 1}),
-          Plot.line(ili.filter(d => d.season === current), {x: "season_week", y: "wili", stroke: "#2a78d6", strokeWidth: 3}),
-          Plot.tip(ili, Plot.pointer({x: "season_week", y: "wili", title: d => `${d.season}, week of ${d.date}\n${d.wili.toFixed(1)}% of visits`}))
+          Plot.line(rows.filter(d => d.season !== current), {x: "x", y: "wili", z: "season", stroke: "#c3c2b7", strokeWidth: 1}),
+          Plot.line(rows.filter(d => d.season === current), {x: "x", y: "wili", stroke: "#2a78d6", strokeWidth: 3}),
+          Plot.dot([latest], {x: "x", y: "wili", fill: "#2a78d6", r: 4}),
+          Plot.text([latest], {x: "x", y: "wili", text: d => `${current}: ${d.wili.toFixed(1)}% (week of ${d3.utcFormat("%b %-d")(new Date(d.date))})`, dx: 8, textAnchor: "start", fill: "#2a78d6", fontWeight: 600}),
+          Plot.tip(rows, Plot.pointer({x: "x", y: "wili", title: d => `${d.season}, week of ${d3.utcFormat("%b %-d, %Y")(new Date(d.date))}\n${d.wili.toFixed(1)}% of doctor visits were for flu-like illness`}))
         ]
       });
     })()
 ```
 
-The bold line is the current season; grey lines are the previous five.
+The bold blue line is the current season; grey lines are the previous five. "Flu-like illness" means fever plus cough or sore throat, so it includes some illness that isn't flu.
 
 ### Data
 
@@ -100,6 +124,64 @@ Inputs.table(seasons, {
 ```
 
 [Download seasons.csv](data/seasons.csv)
+
+## What it means for you
+
+VE answers one narrow question. Most people want to know three other things, and the evidence for each is different.
+
+```{ojs}
+viewof risk = Inputs.range([0.5, 20], {value: 2.3, step: 0.1, label: "Risk if unvaccinated (%)", width: 420})
+viewof veIn = Inputs.range([0, 80], {value: fc.ve, step: 1, label: "Vaccine effectiveness (%)", width: 420})
+```
+
+```{ojs}
+{
+  const vax = risk * (1 - veIn / 100), saved = risk - vax, nnv = saved > 0 ? Math.round(100 / saved) : null;
+  return html`<div class="stat-tiles">
+    ${tile("If unvaccinated", `${risk.toFixed(1)}%`, `${Math.round(risk * 10)} in 1,000 catch flu`)}
+    ${tile("If vaccinated", `${vax.toFixed(1)}%`, `${Math.round(vax * 10)} in 1,000 catch flu`)}
+    ${tile("Cases prevented", `${Math.round(saved * 10)}`, "per 1,000 people vaccinated")}
+    ${tile("Shots per case prevented", nnv ?? "–", "Number needed to vaccinate")}
+  </div>`;
+}
+```
+
+The starting risk of 2.3% is what the placebo groups in the randomized trials averaged. It runs higher in bad seasons, in children and in crowded households. Move the sliders to see how much the absolute benefit depends on how much flu is going around.
+
+```{ojs}
+forest = q => {
+  const rows = evidence.filter(d => d.question === q).map(d => ({...d, label: `${d.outcome} (${d.population})`}));
+  return html`<div class="forest"><h4>${q}</h4>${Plot.plot({
+    width: 820, height: 34 * rows.length + 46, marginLeft: 400, marginRight: 40, marginTop: 8,
+    x: {label: "Lower risk, vaccinated vs. unvaccinated (%) →", domain: [-25, 75], grid: true},
+    y: {label: null, domain: rows.map(d => d.label)},
+    color: {domain: ["Randomized trials", "Randomized trial + model", "Observational"], range: ["#2a78d6", "#1b9e77", "#eb6834"]},
+    marks: [
+      Plot.ruleX([0], {stroke: "#52514e"}),
+      Plot.ruleY(rows.filter(d => d.lo != null), {y: "label", x1: "lo", x2: "hi", stroke: "design", strokeWidth: 2.5}),
+      Plot.dot(rows, {y: "label", x: "reduction", fill: "design", r: 5.5, symbol: d => d.design === "Observational" ? "square" : "circle"}),
+      Plot.text(rows, {y: "label", x: d => d.hi ?? d.reduction, text: d => `${d.reduction}%`, dx: 9, textAnchor: "start", fill: "#52514e"}),
+      Plot.tip(rows, Plot.pointerY({y: "label", x: "reduction",
+        title: d => `${d.outcome}\n${d.population} · ${d.design}\n${d.reduction}% lower${d.lo != null ? ` (95% range ${d.lo} to ${d.hi})` : " (no range reported)"}${d.risk_unvax != null ? `\nRisk if unvaccinated ${d.risk_unvax}%${d.risk_vax != null ? `, vaccinated ${d.risk_vax}%` : ""}` : ""}\n${d.source}`}))
+    ]
+  })}</div>`;
+}
+```
+
+```{ojs}
+html`${Plot.legend({color: {domain: ["Randomized trials", "Randomized trial + model", "Observational"], range: ["#2a78d6", "#1b9e77", "#eb6834"]}})}
+${[...new Set(evidence.map(d => d.question))].map(forest)}`
+```
+
+Lines show 95% ranges. A range that crosses zero means the study couldn't rule out no effect.
+
+**Will it keep me from getting sick?** Partly. In randomized trials of healthy adults, lab-confirmed flu over a season fell from 2.3% to 0.9%, so about 71 people needed a shot to prevent one case. Flu-like illness from all causes fell much less, from 21.5% to 18.1%, because most winter colds aren't flu. This is the evidence with the least room for bias.
+
+**If I get flu anyway, will it be milder?** Probably somewhat, but the evidence is weaker. Studies of people already in hospital with flu find the vaccinated are less likely to end up in intensive care or die. These are observational studies, so vaccinated and unvaccinated patients may differ in other ways. A 2025 McMaster meta-analysis of more than 670,000 patients reported 42% lower hospitalization and 36% lower death, but its news release gives no ranges, so it isn't plotted. The trials in healthy adults could not show a clear effect on hospital admission.
+
+**Will it stop me spreading it?** Mainly by stopping you from catching it. No good study shows that a vaccinated person who does get flu is much less contagious. In US households, vaccinated family members were about 21% less likely to catch flu from an infected relative. In a Hong Kong trial, vaccinating one child cut infection among the *unvaccinated* family members by only about 5%, because most infections came from outside the home. An earlier Michigan household study found no clear evidence that vaccination stopped spread within the home.
+
+[Download evidence.csv](data/evidence.csv)
 
 ## Forecast for 2026–27
 
@@ -115,6 +197,7 @@ My estimate is **moderate effectiveness, about 40–55% against outpatient flu (
 - **2014–15 to 2021–22:** CDC US Flu Vaccine Effectiveness Network end-of-season estimates, all ages, against medically attended illness. *Entered from memory; still to be checked against CDC's published table of past-season estimates.* <!-- TODO: verify, set verified=yes in pipelines/flu/sources/seasons.csv, and add the link -->
 - **2022–23 onward:** interim or subgroup estimates: [CDC MMWR interim 2023–24](https://www.cdc.gov/mmwr/volumes/73/wr/mm7308a3.htm), [Healio (pediatric 2021–24)](https://www.healio.com/news/pediatrics/20260423/flu-vaccines-reduced-pediatric-hospitalizations-outpatient-visits-in-recent-seasons), [Contemporary Pediatrics (2024–25)](https://www.contemporarypediatrics.com/view/seasonal-influenza-vaccine-effective-reducing-hospitalizations), [JAMA Network Open (2025–26)](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2850461), [Canada interim 2025/26](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12881843/).
 - **2026–27 estimate inputs:** [WHO vaccine composition for 2026–27](https://www.who.int/news/item/27-02-2026-recommendations-for-influenza-vaccine-composition-for-the-2026-2027-northern-hemisphere-season), [PAHO REVELAC-i mid-season 2026](https://www.paho.org/en/documents/revelac-i-influenza-vaccine-effectiveness-report-mid-season-2026).
+- **What it means for you:** each study is linked in [evidence.csv](data/evidence.csv): [Cochrane review of trials in healthy adults](https://www.cochrane.org/CD001269/ARI_vaccines-prevent-influenza-healthy-adults), [Ferdinands et al. 2021 on severity](https://journalclub.wustl.edu/2021/06/06/does-influenza-vaccination-attenuate-the-severity-of-breakthrough-infections-a-narrative-review-and-recommendations-for-further-research/), [Marques et al. 2026 on older adults](https://strathprints.strath.ac.uk/97206/1/Marques-etal-ERV-2026-Association-between-influenza-vaccination-and-severe-outcomes.pdf), [McMaster meta-analysis 2025](https://news.mcmaster.ca/seasonal-flu-shots-prevent-severe-disease-and-death-mcmaster-study-shows/), [US household study 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11582933/), [Hong Kong household trial 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6328591), [Michigan household study 2013](https://pubmed.ncbi.nlm.nih.gov/23413420/).
 - **Weekly flu activity:** CDC FluView weighted influenza-like illness, national, via the [Delphi Epidata API](https://cmu-delphi.github.io/delphi-epidata/).
 
 ## Methods and assumptions
@@ -129,6 +212,8 @@ My estimate is **moderate effectiveness, about 40–55% against outpatient flu (
 - Seasons from 2022–23 mix interim, pediatric-only and outcome-specific numbers, so they are not strictly comparable with earlier all-ages finals.
 - A four-season average ignores strain match, the main driver of VE. A forecast that used early strain surveillance would likely do better.
 - 2020–21 has no estimate because almost no flu circulated.
+- The trial evidence on getting sick is mostly from 1969–2009 and from healthy adults; it says less about children, older adults or today's vaccines.
+- The evidence on severity and spread comes from different studies, places and seasons, so the numbers are not directly comparable with each other.
 
 ::: {.callout-warning appearance="simple"}
 This dashboard is for education and discussion. For decisions about your own health, talk to a doctor or pharmacist.
