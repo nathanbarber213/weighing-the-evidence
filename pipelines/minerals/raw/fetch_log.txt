@@ -1,33 +1,33 @@
-ok    ds140/lithium.xlsx  85,360 B  <- https://www.usgs.gov/media/files/lithium-historical-statistics-data-series-140
-ok    ds140/cobalt.xlsx  85,342 B  <- https://www.usgs.gov/media/files/cobalt-historical-statistics-data-series-140
-ok    ds140/nickel.xlsx  85,341 B  <- https://www.usgs.gov/media/files/nickel-historical-statistics-data-series-140
-ok    ds140/graphite.xlsx  85,373 B  <- https://www.usgs.gov/media/files/graphite-historical-statistics-data-series-140
-ok    ds140/manganese.xlsx  85,179 B  <- https://www.usgs.gov/media/files/manganese-historical-statistics-data-series-140
-ok    ds140/vanadium.xlsx  85,373 B  <- https://www.usgs.gov/media/files/vanadium-historical-statistics-data-series-140
-ok    ds140/beryllium.xlsx  85,386 B  <- https://www.usgs.gov/media/files/beryllium-historical-statistics-data-series-140
-ok    ds140/tungsten.xlsx  85,366 B  <- https://www.usgs.gov/media/files/tungsten-historical-statistics-data-series-140
-ok    ds140/niobium.xlsx  85,165 B  <- https://www.usgs.gov/media/files/niobium-historical-statistics-data-series-140
-ok    ds140/helium.xlsx  85,334 B  <- https://www.usgs.gov/media/files/helium-historical-statistics-data-series-140
-ok    ds140/hafnium.xlsx  85,355 B  <- https://www.usgs.gov/media/files/hafnium-historical-statistics-data-series-140
-ok    ds140/zirconium.xlsx  85,381 B  <- https://www.usgs.gov/media/files/zirconium-historical-statistics-data-series-140
-ok    ds140/rare-earths.xlsx  85,407 B  <- https://www.usgs.gov/media/files/rare-earths-historical-statistics-data-series-140
-ok    ds140/copper.xlsx  85,329 B  <- https://www.usgs.gov/media/files/copper-historical-statistics-data-series-140
-ok    ds140/aluminum.xlsx  85,367 B  <- https://www.usgs.gov/media/files/aluminum-historical-statistics-data-series-140
-ok    ds140/silver.xlsx  85,344 B  <- https://www.usgs.gov/media/files/silver-historical-statistics-data-series-140
-ok    ds140/silicon.xlsx  85,360 B  <- https://www.usgs.gov/media/files/silicon-historical-statistics-data-series-140
-ok    ds140/tellurium.xlsx  85,367 B  <- https://www.usgs.gov/media/files/tellurium-historical-statistics-data-series-140
-ok    ds140/gallium.xlsx  85,346 B  <- https://www.usgs.gov/media/files/gallium-historical-statistics-data-series-140
-ok    ds140/germanium.xlsx  85,383 B  <- https://www.usgs.gov/media/files/germanium-historical-statistics-data-series-140
-ok    ds140/indium.xlsx  85,347 B  <- https://www.usgs.gov/media/files/indium-historical-statistics-data-series-140
-ok    ds140/tantalum.xlsx  85,382 B  <- https://www.usgs.gov/media/files/tantalum-historical-statistics-data-series-140
-ok    ds140/iron-and-steel.xlsx  85,439 B  <- https://www.usgs.gov/media/files/iron-and-steel-historical-statistics-data-series-140
-ok    ds140/iron-ore.xlsx  85,439 B  <- https://www.usgs.gov/media/files/iron-ore-historical-statistics-data-series-140
-ok    ds140/cement.xlsx  85,347 B  <- https://www.usgs.gov/media/files/cement-historical-statistics-data-series-140
-ok    ds140/zinc.xlsx  85,316 B  <- https://www.usgs.gov/media/files/zinc-historical-statistics-data-series-140
-ok    ds140/tin.xlsx  85,110 B  <- https://www.usgs.gov/media/files/tin-historical-statistics-data-series-140
-ok    ds140/molybdenum.xlsx  85,399 B  <- https://www.usgs.gov/media/files/molybdenum-historical-statistics-data-series-140
-ok    ds140/platinum-group-metals.xlsx  85,503 B  <- https://www.usgs.gov/media/files/platinum-group-metals-historical-statistics-data-series-140
-ok    ds140/chromium.xlsx  85,373 B  <- https://www.usgs.gov/media/files/chromium-historical-statistics-data-series-140
+ok    ds140/lithium.xlsx  37,148 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-lithium-2021.xlsx
+ok    ds140/cobalt.xlsx  54,493 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-cobalt-2021.xlsx
+ok    ds140/nickel.xlsx  75,062 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-nickel-2019.xlsx
+ok    ds140/graphite.xlsx  36,809 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-graphite-2022.xlsx
+ok    ds140/manganese.xlsx  43,294 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-manganese-2022.xlsx
+ok    ds140/vanadium.xlsx  38,150 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-vanadium-2022.xlsx
+ok    ds140/beryllium.xlsx  37,117 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-beryllium-2021.xlsx
+ok    ds140/tungsten.xlsx  44,036 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-tungsten-2019.xlsx
+ok    ds140/niobium.xlsx  62,156 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-niobium-2021.xlsx
+ok    ds140/helium.xlsx  34,962 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-helium-2022.xlsx
+ok    ds140/hafnium.xlsx  42,465 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-hafnium-2021.xlsx
+ok    ds140/zirconium.xlsx  49,786 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-zirconium-2021.xlsx
+ok    ds140/rare-earths.xlsx  49,630 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-rare-earths-2020.xlsx
+ok    ds140/copper.xlsx  51,875 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-copper-2020.xlsx
+ok    ds140/aluminum.xlsx  43,228 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-aluminum-2021.xlsx
+ok    ds140/silver.xlsx  38,604 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-silver-2021.xlsx
+ok    ds140/silicon.xlsx  34,887 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-silicon-2022.xlsx
+ok    ds140/tellurium.xlsx  51,731 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-tellurium-2020.xlsx
+ok    ds140/gallium.xlsx  33,424 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-gallium-2021.xlsx
+ok    ds140/germanium.xlsx  36,258 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-germanum-2022.xlsx
+ok    ds140/indium.xlsx  36,714 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-indium-2022.xlsx
+ok    ds140/tantalum.xlsx  45,255 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-tantalum-2022.xlsx
+ok    ds140/iron-and-steel.xlsx  53,492 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-iron-steel-2021.xlsx
+ok    ds140/iron-ore.xlsx  45,681 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-iron_ore-2021.xlsx
+ok    ds140/cement.xlsx  37,128 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-cement-2021.xlsx
+ok    ds140/zinc.xlsx  50,601 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-zinc-2022.xlsx
+ok    ds140/tin.xlsx  51,699 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-tin-2021.xlsx
+ok    ds140/molybdenum.xlsx  46,066 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-molybdenum-2022.xlsx
+ok    ds140/platinum-group-metals.xlsx  43,672 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-platinum-2022.xlsx
+ok    ds140/chromium.xlsx  99,051 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-chromium-2022.xlsx
 ok    mcs/mcs2026/MCS2026_Commodities_Data.csv  3,189,010 B  <- https://www.sciencebase.gov/catalog/file/get/69837e43b66b01367d7ec7c7?f=__disk__d3%2Fac%2F84%2Fd3ac8466552946c5e8caa2c2c6338d9e1aff655d
 ok    mcs/mcs2026_salient/MCS2026_Fig1_Minerals_in_Economy.csv  1,835 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__71%2F83%2Fa1%2F7183a1e94d95e7a4346920a73787a3f7509550bd
 ok    mcs/mcs2026_salient/MCS2026_Fig2_Net_Import_Reliance.csv  7,584 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e8%2Fea%2Fc2%2Fe8eac272416293ccbb00be9271ecd07a4d549456
@@ -42,19 +42,6 @@ ok    mcs/mcs2026_salient/MCS2026_T1_Mineral_Industry_Trends.csv  783 B  <- http
 ok    mcs/mcs2026_salient/MCS2026_T2_Mineral_Economic_Trends.csv  1,243 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__eb%2F46%2F9c%2Feb469cbd96b9f151aa13dcbdc0e2f355712395dc
 ok    mcs/mcs2026_salient/MCS2026_T3_State_Value_Rank.csv  9,086 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__b7%2Fef%2Fa1%2Fb7efa114a2116eafd262e493a1b40dd0716400b3
 ok    mcs/mcs2025_world/MCS2025_World_Data.csv  134,507 B  <- https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__92%2Ff6%2F90%2F92f690853b1b1dc6a8000c1da24a7bbfd9f670d0
-FAIL  fred/PCOPPUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOPPUSDM
-FAIL  fred/PALUMUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PALUMUSDM
-FAIL  fred/PNICKUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PNICKUSDM
-FAIL  fred/PZINCUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PZINCUSDM
-FAIL  fred/PTINUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PTINUSDM
-FAIL  fred/PLEADUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PLEADUSDM
-FAIL  fred/PIORECRUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PIORECRUSDM
-FAIL  fred/PURANUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PURANUSDM
-FAIL  fred/PCOBAUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOBAUSDM
-FAIL  fred/PLITHUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PLITHUSDM
-FAIL  fred/PMOLYUSDM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PMOLYUSDM
-FAIL  fred/CPIAUCNS.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS
-FAIL  fred/INDPRO.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO
-FAIL  fred/PALLFNFINDEXM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PALLFNFINDEXM
-FAIL  fred/PMETAINDEXM.csv  HTTP 403, 405 B  <- https://fred.stlouisfed.org/graph/fredgraph.csv?id=PMETAINDEXM
+skip  fred: no FRED_API_KEY secret (uranium and IMF prices need it)
+ok    bls/cpi_u.json  1367 months
 ok    worldbank/CMO-Historical-Data-Monthly.xlsx  588,632 B  <- https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx
