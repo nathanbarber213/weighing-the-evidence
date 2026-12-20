@@ -1,5 +1,5 @@
 <style>
-#min-margin{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;z-index:0}
+#min-margin{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s}
 #min-margin canvas{position:absolute;left:0;top:0}
 #min-margin figure{position:absolute;margin:0;text-align:center;opacity:.82}
 #min-margin img{display:block;width:100% !important;height:auto !important;max-height:none !important;max-width:none !important;aspect-ratio:auto;object-fit:contain;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
@@ -21,21 +21,24 @@ body.quarto-dark #min-margin figcaption{color:#ddd;background:rgba(0,0,0,.45)}
   const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
   const order = items.map(v => [rnd(), v]).sort((a, b) => a[0] - b[0]).map(d => d[1]);
   const jitter = order.map(() => [rnd(), rnd(), rnd(), rnd()]);
+  let last = null;
   function layout() {
     const main = document.querySelector("main") || document.querySelector("#quarto-content");
     const head = document.querySelector("header");
     const r = main.getBoundingClientRect();
     const gutter = r.left + scrollX, top = (head ? head.offsetHeight : 60) + 20;
     const height = r.bottom + scrollY - top;
+    // only rebuild when the gutter or the page height really changed (not on every small reflow)
+    if (last && Math.abs(last.g - gutter) < 4 && Math.abs(last.h - height) / last.h < 0.08) return;
+    last = {g: gutter, h: height};
     box.style.display = gutter < 150 ? "none" : "";
     box.style.top = top + "px"; box.style.width = gutter + "px"; box.style.height = height + "px";
     box.innerHTML = "";
     if (gutter >= 150 && height > 0) box.appendChild(lattice(Math.round(gutter), Math.round(height)));
-    const slot = Math.max(170, height / order.length);         // one slot per image, down the whole page
+    const slot = height / order.length;                          // one slot per image, every image shown
     order.forEach((it, i) => {
-      if ((i + 1) * slot > height) return;
       const [a, b, c, d] = jitter[i];
-      const w = Math.min(gutter - 40, 95 + a * 60);
+      const w = Math.min(gutter - 40, 95 + a * 60, slot * 0.9);
       const f = document.createElement("figure");
       f.style.width = w + "px";
       f.style.left = (14 + b * Math.max(0, gutter - w - 34)) + "px";
@@ -44,6 +47,7 @@ body.quarto-dark #min-margin figcaption{color:#ddd;background:rgba(0,0,0,.45)}
       f.innerHTML = `<img src="images/${it.file}" alt="" loading="lazy"><figcaption>${it.label}</figcaption>`;
       box.appendChild(f);
     });
+    box.style.opacity = 1;
   }
   // Faint crystal lattice behind the photos: a polycrystal of grains, each a different structure and orientation
   // (rock salt, graphite honeycomb, close-packed metal), fading into each other at the grain boundaries.
@@ -113,9 +117,10 @@ body.quarto-dark #min-margin figcaption{color:#ddd;background:rgba(0,0,0,.45)}
     }
     return c;
   }
-  let pend; const refit = () => { clearTimeout(pend); pend = setTimeout(layout, 200); };
+  // wait until the charts have finished drawing and the page height has stopped changing
+  let pend; const refit = () => { clearTimeout(pend); pend = setTimeout(layout, 700); };
   addEventListener("resize", refit); addEventListener("load", refit);
   new ResizeObserver(refit).observe(document.querySelector("main") || document.body);
-  layout();
+  refit();
 })();
 </script>
