@@ -201,24 +201,24 @@ moved = {lab: t[c + "_moved"].sum() / t[c + "_n"].sum() for c, lab in
 mover = max(moved, key=moved.get)
 att = a.set_index("administration").loc["Attlee, UK (benchmark)", "size_weighted_avg"]
 ratio = att / m.size_weighted_avg.max()
-r_opts = ["About the same", "About twice as much", "More than four times as much"]
+r_opts = ["About the same", "About twice as far", "More than four times as far"]
 r_ans = 0 if ratio < 1.5 else 1 if ratio < 3.5 else 2
 print(quiz([
-  dict(type="choice", q=f"{span}, which president's executive orders, agency rules and signed laws did the most, on average, to expand the state's role in the economy, through public ownership, tighter control of business or redistribution of income?", options=names, answer=names.index(gov),
+  dict(type="choice", q=f"{span}, which president's executive orders, agency rules and signed laws did the most, on average, to shift the economy from markets toward government ownership, control or redistribution?", options=names, answer=names.index(gov),
        target="Overall score by administration",
-       explain=f"{gov}, with a size-weighted score of {m.loc[gov,'size_weighted_avg']:+.1f} on the page's scale. {m.loc[gov,'toward_government']:.0f}% of its sampled actions expanded the state's role."),
+       explain=f"{gov}, with a size-weighted score of {m.loc[gov,'size_weighted_avg']:+.1f} on the page's scale. {m.loc[gov,'toward_government']:.0f}% of its sampled actions pointed toward government."),
   dict(type="number", q="Out of every 100 sampled actions by recent presidents, about how many moved the economy neither way?",
        min=0, max=100, step=1, unit="", answer=round(quiet), tolerance=8, target="Which way did each action point?",
        explain=f"About {quiet:.0f} in 100. Most actions are routine: appropriations, renamings, technical fixes. The differences between presidents come from the remaining minority."),
-  dict(type="choice", q=f"{span}, which president had the largest share of actions that shrank the state's role and left more to private markets, such as deregulation, privatization or tax cuts?", options=names, answer=names.index(mkt),
+  dict(type="choice", q=f"{span}, which president had the largest share of actions shifting the economy from government toward markets, such as deregulation, privatization or tax cuts?", options=names, answer=names.index(mkt),
        target="Which way did each action point?",
-       explain=f"{mkt}: {m.loc[mkt,'toward_markets']:.0f}% of sampled actions shrank the state's role, against {m.drop(mkt).toward_markets.max():.0f}% for the next highest."),
+       explain=f"{mkt}: {m.loc[mkt,'toward_markets']:.0f}% of sampled actions pointed toward markets, against {m.drop(mkt).toward_markets.max():.0f}% for the next highest."),
   dict(type="choice", q="Which kind of action most often moved the economy one way or the other?", options=list(moved), answer=list(moved).index(mover),
        target="Who acted",
        explain=f"{mover}: {moved[mover]*100:.0f}% moved the economy, against " + " and ".join(f"{v*100:.0f}% of {k[0].lower() + k[1:]}" for k, v in moved.items() if k != mover) + "."),
-  dict(type="choice", q=f"Attlee's postwar Labour government in Britain nationalized coal, rail and steel and created the NHS. How much further did it expand the state's role than {gov}?",
+  dict(type="choice", q=f"Attlee's postwar Labour government in Britain nationalized coal, rail and steel and created the NHS. How far toward government did it lean compared with {gov}?",
        options=r_opts, answer=r_ans, target="Overall score by administration",
-       explain=f"Attlee scores {att:+.1f} against {m.size_weighted_avg.max():+.1f} for {gov}, about {ratio:.1f} times as much (Attlee is scored on Acts of Parliament only). Tick \"Socialist benchmark\" above the chart to see it."),
+       explain=f"Attlee scores {att:+.1f} against {m.size_weighted_avg.max():+.1f} for {gov}, about {ratio:.1f} times as far (Attlee is scored on Acts of Parliament only). Tick \"Socialist benchmark\" above the chart to see it."),
 ], title="Test your instincts first?",
    intro="Five quick guesses about which way recent presidents have pushed the economy. Each answer comes from this page's data."))
 ```
