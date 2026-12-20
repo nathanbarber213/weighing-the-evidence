@@ -29,18 +29,7 @@ ok    ds140/molybdenum.xlsx  46,066 B  <- https://d9-wret.s3.us-west-2.amazonaws
 ok    ds140/platinum-group-metals.xlsx  43,672 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-platinum-2022.xlsx
 ok    ds140/chromium.xlsx  99,051 B  <- https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/ds140-chromium-2022.xlsx
 ok    mcs/mcs2026/MCS2026_Commodities_Data.csv  3,189,010 B  <- https://www.sciencebase.gov/catalog/file/get/69837e43b66b01367d7ec7c7?f=__disk__d3%2Fac%2F84%2Fd3ac8466552946c5e8caa2c2c6338d9e1aff655d
-ok    mcs/mcs2026_salient/MCS2026_Fig1_Minerals_in_Economy.csv  1,835 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__71%2F83%2Fa1%2F7183a1e94d95e7a4346920a73787a3f7509550bd
-ok    mcs/mcs2026_salient/MCS2026_Fig2_Net_Import_Reliance.csv  7,584 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e8%2Fea%2Fc2%2Fe8eac272416293ccbb00be9271ecd07a4d549456
-ok    mcs/mcs2026_salient/MCS2026_Fig3_Major_Import_Sources.csv  7,095 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__ce%2F72%2Fae%2Fce72ae30205494334a5bfe2195781ae2d5747bc9
-ok    mcs/mcs2026_salient/MCS2026_Fig4_Value_by_Type.csv  227 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e2%2F89%2F24%2Fe2892445882ff11c34a185e0a0c987b08c51ade9
-ok    mcs/mcs2026_salient/MCS2026_Fig10_Price_Growth_Rates.csv  11,714 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__57%2Fd7%2F20%2F57d720358dd4fc92b788ecb0929b80e65c527d90
-ok    mcs/mcs2026_salient/MCS2026_Fig11_Pch_Consump_2024_2025.csv  1,553 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__d2%2F8a%2Fdf%2Fd28adf8c27e4726013a7643feba2150b5256f519
-ok    mcs/mcs2026_salient/MCS2026_Fig12_Pch_Consump_2021_2025.csv  1,586 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__52%2Fff%2F48%2F52ff48de56690e565749fd82fde1f1e2c676e864
-ok    mcs/mcs2026_salient/MCS2026_Fig13_Scrap.csv  938 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__9c%2F6a%2F0d%2F9c6a0db5f42c6f83a0131848d1914b5ee521d8ab
-ok    mcs/mcs2026_salient/MCS2026_Mineral_Industry_Trends_and_Salient_Statistics.zip  18,582 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__2f%2F1d%2Fa8%2F2f1da894db5bd03ba3edd4e74792e161547886dc
-ok    mcs/mcs2026_salient/MCS2026_T1_Mineral_Industry_Trends.csv  783 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__21%2F94%2F98%2F219498f495f273c5098ede404b91a6c9efe837f5
-ok    mcs/mcs2026_salient/MCS2026_T2_Mineral_Economic_Trends.csv  1,243 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__eb%2F46%2F9c%2Feb469cbd96b9f151aa13dcbdc0e2f355712395dc
-ok    mcs/mcs2026_salient/MCS2026_T3_State_Value_Rank.csv  9,086 B  <- https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__b7%2Fef%2Fa1%2Fb7efa114a2116eafd262e493a1b40dd0716400b3
+FAIL  sciencebase mcs2026_salient: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
 ok    mcs/mcs2025_world/MCS2025_World_Data.csv  134,507 B  <- https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__92%2Ff6%2F90%2F92f690853b1b1dc6a8000c1da24a7bbfd9f670d0
 ok    mcs/mcs2022/mcs2022-lithi_salient.csv  360 B  <- https://www.sciencebase.gov/catalog/file/get/61ead34ad34e8b818ad9f3d3?f=__disk__c6%2Fb4%2F14%2Fc6b4142074cde41a87e0bca98ec80d83a45e5278
 ok    mcs/mcs2022/mcs2022-lithi_world.csv  649 B  <- https://www.sciencebase.gov/catalog/file/get/61ead34ad34e8b818ad9f3d3?f=__disk__29%2F43%2Ffe%2F2943fe1b4a84d571b20f9812aeefaf301bb1030b
@@ -138,7 +127,8 @@ ok    mcs/mcs2024/mcs2024-germa_salient.csv  615 B  <- https://www.sciencebase.g
 ok    mcs/mcs2024/mcs2024-germa_world.csv  690 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7add34e36a39045b4c4?f=__disk__4e%2Fb6%2Fe1%2F4eb6e104b54046d2d5062898730a7e767cdfe9d5
 ok    mcs/mcs2024/mcs2024-indiu_salient.csv  378 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7c8d34e36a39045b4d0?f=__disk__3f%2Fc0%2Fd1%2F3fc0d1f2bd5219eba510a5449c6a96d91a33e5d5
 ok    mcs/mcs2024/mcs2024-indiu_world.csv  971 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7c8d34e36a39045b4d0?f=__disk__69%2F47%2Fe9%2F6947e9663b89cb71c21bd03d07a37d3abade21d4
-FAIL  mcs2024 TANTALUM: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')
+ok    mcs/mcs2024/mcs2024-tanta_salient.csv  398 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d8b4d34e36a39045b52d?f=__disk__32%2F88%2F2d%2F32882df30f883d19ecfb5d3ffb0fa76c3d38e552
+ok    mcs/mcs2024/mcs2024-tanta_world.csv  1,988 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d8b4d34e36a39045b52d?f=__disk__61%2F14%2Fe8%2F6114e8c0c33d973465b758cc4e5db60db29743d8
 ok    mcs/mcs2024/mcs2024-feste_salient.csv  819 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7dfd34e36a39045b4da?f=__disk__24%2Ff4%2F68%2F24f468a2e62480e4bfb411c5c72c0a6a09a152a9
 ok    mcs/mcs2024/mcs2024-feste_world.csv  3,403 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7dfd34e36a39045b4da?f=__disk__d7%2Fbe%2Fc3%2Fd7bec3c70f9ace633c0961c4a908c39a5222ee5b
 ok    mcs/mcs2024/mcs2024-feore_salient.csv  574 B  <- https://www.sciencebase.gov/catalog/file/get/65b7d7d4d34e36a39045b4d6?f=__disk__87%2Fe5%2Fd2%2F87e5d2fede51db849bf53a334149fb81c4a6cd3a

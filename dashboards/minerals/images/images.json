@@ -1,1 +1,155 @@
-{}
+{
+ "lithium": {
+  "file": "lithium.png",
+  "label": "Lithium",
+  "title": "Purified_lithium_in_an_ampoule_under_argon,_dark_background.png",
+  "artist": "AdvancedTinkering",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Purified_lithium_in_an_ampoule_under_argon,_dark_background.png"
+ },
+ "graphite": {
+  "file": "graphite.jpg",
+  "label": "Graphite",
+  "title": "Graphite-233436.jpg",
+  "artist": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Graphite-233436.jpg"
+ },
+ "beryllium": {
+  "file": "beryllium.jpg",
+  "label": "Beryllium",
+  "title": "Be-140g.jpg",
+  "artist": "Alchemist-hp = Alchemist-hp (pse-mendelejew.de)",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Be-140g.jpg"
+ },
+ "rare-earths": {
+  "file": "rare-earths.jpg",
+  "label": "Rare earths (neodymium)",
+  "title": "Ultrapure_neodymium_under_argon,_5_grams.jpg",
+  "artist": "Hi-Res Images of Chemical Elements",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ultrapure_neodymium_under_argon,_5_grams.jpg"
+ },
+ "copper": {
+  "file": "copper.jpg",
+  "label": "Copper",
+  "title": "NatCopper.jpg",
+  "artist": "Native_Copper_Macro_Digon3.jpg: “Jonathan Zander (Digon3)\" derivative work: Materialscientist (talk)",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:NatCopper.jpg"
+ },
+ "aluminum": {
+  "file": "aluminum.jpg",
+  "label": "Aluminium",
+  "title": "Aluminium-4.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aluminium-4.jpg"
+ },
+ "silver": {
+  "file": "silver.jpg",
+  "label": "Silver",
+  "title": "Silver_crystal.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "CC BY-SA 3.0 de",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Silver_crystal.jpg"
+ },
+ "silicon": {
+  "file": "silicon.jpg",
+  "label": "Silicon",
+  "title": "A_piece_of_zone_refined_silicon.JPG",
+  "artist": "Rasiel Suarez on behalf of Luciteria LLC",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_piece_of_zone_refined_silicon.JPG"
+ },
+ "tellurium": {
+  "file": "tellurium.jpg",
+  "label": "Tellurium",
+  "title": "Tellurium2.jpg",
+  "artist": "Unknown authorUnknown author",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tellurium2.jpg"
+ },
+ "gallium": {
+  "file": "gallium.png",
+  "label": "Gallium",
+  "title": "Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png",
+  "artist": "Arònel123",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png"
+ },
+ "germanium": {
+  "file": "germanium.jpg",
+  "label": "Germanium",
+  "title": "Polycrystalline-germanium.jpg",
+  "artist": "Jurii",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg"
+ },
+ "indium": {
+  "file": "indium.jpg",
+  "label": "Indium",
+  "title": "Indium.jpg",
+  "artist": "Nerdtalker",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Indium.jpg"
+ },
+ "tin": {
+  "file": "tin.jpg",
+  "label": "Tin",
+  "title": "Sn-Alpha-Beta.jpg",
+  "artist": "Alchemist-hp (talk) (www.pse-mendelejew.de)",
+  "license": "CC BY-SA 3.0 de",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Sn-Alpha-Beta.jpg"
+ },
+ "iron-ore": {
+  "file": "iron-ore.jpg",
+  "label": "Iron ore (hematite)",
+  "title": "WLA_hmns_Hematite.jpg",
+  "artist": "Wikipedia Loves Art participant \"Assignment_Houston_One\"",
+  "license": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:WLA_hmns_Hematite.jpg"
+ },
+ "uranium": {
+  "file": "uranium.jpg",
+  "label": "Uranium (uraninite)",
+  "title": "Pitchblende_schlema-alberoda.JPG",
+  "artist": "Geomartin",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Pitchblende_schlema-alberoda.JPG"
+ },
+ "iron-and-steel": {
+  "file": "iron-and-steel.jpg",
+  "label": "Steel",
+  "title": "Арматурный_прокат.jpg",
+  "artist": "ArcelorMittal Kryvyi Rih",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%BC%D0%B0%D1%82%D1%83%D1%80%D0%BD%D1%8B%D0%B9_%D0%BF%D1%80%D0%BE%D0%BA%D0%B0%D1%82.jpg"
+ },
+ "cement": {
+  "file": "cement.jpg",
+  "label": "Cement",
+  "title": "Portland_Cement_Bags.jpg",
+  "artist": "KVDP",
+  "license": "Public domain",
+  "license_url": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Portland_Cement_Bags.jpg"
+ }
+}
