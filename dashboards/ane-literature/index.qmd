@@ -4,6 +4,7 @@ subtitle: "How older Mesopotamian, Egyptian and Canaanite texts compare with the
 description: "Dates, shared structures, wording and motifs linking about thirty ancient Near Eastern and biblical texts, with each scholarly camp's dating and the case for and against each parallel."
 categories: [Theology]
 date: 2026-12-20
+include-after-body: genesis-margin.html
 ---
 
 ::: {.callout-note appearance="simple"}
