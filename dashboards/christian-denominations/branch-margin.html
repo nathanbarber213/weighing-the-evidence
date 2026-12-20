@@ -1,0 +1,76 @@
+<style>
+#branch-margin{position:absolute;left:0;overflow:hidden;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;box-sizing:border-box}
+#branch-margin .bm-title{position:absolute;right:14px;text-align:right;font:600 12px/1.3 system-ui,sans-serif;color:#6b6b66;width:calc(100% - 28px)}
+#branch-margin .bm-trunk{position:absolute;width:2px;background:linear-gradient(to top,#b9b4a8,#d6d2c8)}
+#branch-margin .bm-ev{position:absolute;right:34px;text-align:right;font:11px/1.35 system-ui,sans-serif;color:#7a776f}
+#branch-margin .bm-ev b{display:block;font-size:13px;color:#4f4c45}
+#branch-margin .bm-ev i{display:block;font-style:normal;color:#5e5b54;font-weight:600}
+#branch-margin .bm-dot{position:absolute;width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+#branch-margin .bm-twig{position:absolute;height:1px;background:#cfcbc1}
+body.quarto-dark #branch-margin .bm-ev{color:#9a978f} body.quarto-dark #branch-margin .bm-ev b,body.quarto-dark #branch-margin .bm-ev i{color:#c9c6be}
+body.quarto-dark #branch-margin .bm-dot{border-color:#222}
+@media (max-width:1100px){#branch-margin{display:none}}
+</style>
+<div id="branch-margin" aria-label="Timeline of how these traditions branched"></div>
+<script>
+(() => {
+  // oldest first; drawn bottom (oldest) to top (newest)
+  const EV = [
+    ["c. 30", "The first church", "Jerusalem", "Jesus' followers gather after Pentecost; one church for its first millennium, despite earlier breaks such as the Oriental churches after 451.", "#8a8a85"],
+    ["1054", "Eastern Orthodox and Roman Catholic", "Great Schism", "Mutual excommunications between Rome and Constantinople over papal authority and the Filioque clause.", "#9b6a2f"],
+    ["1517", "Lutheran", "from Roman Catholic", "Luther's 95 Theses against indulgences; salvation by grace through faith; Scripture over church tradition.", "#3d6fb0"],
+    ["1534", "Church of England (Anglican)", "from Roman Catholic", "Act of Supremacy: Henry VIII made head of the English church after Rome refused his annulment.", "#7a4fa3"],
+    ["1560", "Reformed / Presbyterian", "from the Reformation", "Calvin's Geneva and John Knox's Scotland: Reformed theology, churches governed by elders (presbyters).", "#2f8a6b"],
+    ["1609", "Baptist", "from English Separatists", "John Smyth's congregation in Amsterdam: baptism only for believers, by choice, not infants.", "#c0612b"],
+    ["1620s", "Congregational", "from English Puritans", "Pilgrims and Puritans in New England: each congregation governs itself.", "#2f8a6b"],
+    ["1652", "Quakers (Religious Society of Friends)", "from Puritan dissent", "George Fox: the inner light in every person; no clergy, sacraments or set liturgy.", "#6e8f2f"],
+    ["1784", "Methodist Episcopal Church", "from Church of England", "Wesley's revival movement organizes as its own American church after the Revolution.", "#b0452f"],
+    ["1789", "Episcopal Church (US)", "from Church of England", "American Anglicans form a self-governing church after independence.", "#7a4fa3"],
+    ["1789", "Presbyterian Church in the USA", "from Scottish Presbyterians", "First General Assembly of the American Presbyterian church.", "#2f8a6b"],
+    ["1816", "African Methodist Episcopal (AME)", "from Methodist", "Richard Allen's congregation leaves after segregation in a white Methodist church; the first independent Black denomination. The National Baptist Convention follows in 1895.", "#8a5a1f"],
+    ["1845", "Southern Baptist Convention", "from Northern Baptists", "Split over whether slaveholders could be appointed as missionaries.", "#c0612b"],
+    ["1847", "Lutheran Church–Missouri Synod", "from German Lutherans", "German immigrants found a strictly confessional Lutheran synod.", "#3d6fb0"],
+    ["1906", "Pentecostal", "from Holiness Methodism", "Azusa Street Revival in Los Angeles under William Seymour: speaking in tongues and gifts of the Spirit.", "#d08a1f"],
+    ["1920s–30s", "Independent Baptists", "from Northern Baptists", "Fundamentalist–modernist controversy; separatists form independent churches and fellowships (GARBC, 1932).", "#c0612b"],
+    ["1957", "United Church of Christ", "Congregational merger", "Congregational Christian Churches unite with the Evangelical and Reformed Church.", "#2f8a6b"],
+    ["1960s–70s", "Non-denominational evangelical", "from evangelical and charismatic renewal", "Jesus Movement and independent churches such as Calvary Chapel (1965); later megachurches.", "#d08a1f"],
+    ["1968", "United Methodist Church", "Methodist merger", "Methodists unite with the Evangelical United Brethren.", "#b0452f"],
+    ["1973", "Presbyterian Church in America (PCA)", "from the southern Presbyterian church", "Conservatives leave over theological liberalism and the ordination of women.", "#2f8a6b"],
+    ["1983", "Presbyterian Church (USA)", "northern and southern reunion", "The two main Presbyterian churches, divided since the Civil War, reunite.", "#2f8a6b"],
+    ["1988", "Evangelical Lutheran Church in America", "Lutheran merger", "Three Lutheran bodies merge into the largest US Lutheran church.", "#3d6fb0"],
+    ["2009", "Anglican Church in North America", "from Episcopal Church", "Conservatives leave over doctrine and sexuality after the 2003 consecration of a gay bishop.", "#7a4fa3"],
+    ["2022", "Global Methodist Church", "from United Methodist", "Traditionalist congregations disaffiliate over same-sex marriage and LGBTQ clergy.", "#b0452f"]
+  ];
+  const box = document.getElementById("branch-margin");
+  document.body.appendChild(box);
+  let last = null;
+  function layout() {
+    const main = document.querySelector("main") || document.querySelector("#quarto-content");
+    const head = document.querySelector("header");
+    const r = main.getBoundingClientRect();
+    const gutter = r.left + scrollX, top = (head ? head.offsetHeight : 60) + 24, height = r.bottom + scrollY - top;
+    if (last && Math.abs(last.g - gutter) < 4 && Math.abs(last.h - height) / last.h < 0.08) return;
+    last = {g: gutter, h: height};
+    box.style.display = gutter < 190 ? "none" : "";
+    box.style.top = top + "px"; box.style.width = gutter + "px"; box.style.height = height + "px";
+    box.innerHTML = "";
+    const add = (cls, css, html = "") => { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, css); e.innerHTML = html; box.appendChild(e); return e; };
+    add("bm-title", {top: "0px"}, "How these traditions branched<br><span style='font-weight:400'>newest at the top, oldest at the bottom</span>");
+    const trunkX = gutter - 22, y0 = 70, y1 = height - 40;
+    add("bm-trunk", {left: trunkX - 1 + "px", top: y0 + "px", height: (y1 - y0) + "px"});
+    const step = (y1 - y0) / EV.length;
+    EV.forEach(([yr, name, from, why, col], i) => {
+      const y = y1 - (i + 0.5) * step;                       // index 0 (oldest) at the bottom
+      add("bm-dot", {left: trunkX - 5.5 + "px", top: y - 5.5 + "px", background: col});
+      add("bm-twig", {left: trunkX - 12 + "px", top: y + "px", width: "8px"});
+      const e = add("bm-ev", {width: Math.max(120, gutter - 60) + "px"}, `<b>${yr}</b><i>${name}</i>${from}. ${why}`);
+      e.style.top = Math.max(y0, y - e.offsetHeight / 2) + "px";
+    });
+    box.style.opacity = 1;
+  }
+  let pend; const refit = () => { clearTimeout(pend); pend = setTimeout(layout, 700); };
+  addEventListener("resize", refit); addEventListener("load", refit);
+  new ResizeObserver(refit).observe(document.querySelector("main") || document.body);
+  refit();
+})();
+</script>

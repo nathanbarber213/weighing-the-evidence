@@ -3,6 +3,7 @@ title: "Christian Denominations"
 description: "Fifteen U.S. Christian traditions mapped on twelve axes (revelation, morality, worship, God-image, women's ordination and more), grouped into three broad factors, with openness and diffusion tracked from 1950 to 2024."
 categories: [Theology]
 date: 2026-12-20
+include-after-body: branch-margin.html
 ---
 
 ::: {.callout-note appearance="simple"}
