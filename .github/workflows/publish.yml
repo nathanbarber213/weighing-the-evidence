@@ -16,13 +16,14 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false     # queue builds so a pipeline's publish is never dropped
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    # one site build at a time; a newer queued build replaces an older one, and every build
+    # checks out the latest main, so no pipeline's data is lost
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
