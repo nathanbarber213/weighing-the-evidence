@@ -12,7 +12,7 @@ and ili_weekly.csv.
 import json
 import sys
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -44,6 +44,13 @@ def seasons():
     return s.iloc[SEEDS:].reset_index(drop=True)
 
 
+def mmwr_week_start(year: int, week: int) -> date:
+    """Sunday that starts MMWR week `week` of `year` (week 1 is the week containing January 4)."""
+    jan4 = date(year, 1, 4)
+    week1 = jan4 - timedelta(days=(jan4.weekday() + 1) % 7)
+    return week1 + timedelta(weeks=week - 1)
+
+
 def epiweek_range(start_year: int):
     today = date.today()
     y, w, _ = today.isocalendar()
@@ -60,11 +67,12 @@ def ili():
         raise RuntimeError(f"FluView API: {d.get('message')}")
     df = pd.DataFrame(d["epidata"])[["epiweek", "wili", "num_patients"]]
     df["year"], df["week"] = df.epiweek // 100, df.epiweek % 100
-    # flu seasons run from week 40 to week 39 of the next year
+    # CDC epiweeks are MMWR weeks (Sunday start; some years have a week 53), not ISO weeks
+    df["date"] = [mmwr_week_start(y, w) for y, w in zip(df.year, df.week)]
+    # flu seasons run from MMWR week 40 to week 39 of the next year
     start = np.where(df.week >= 40, df.year, df.year - 1)
     df["season"] = [f"{a}–{str(a + 1)[2:]}" for a in start]
-    df["season_week"] = np.where(df.week >= 40, df.week - 39, df.week + 13)
-    df["date"] = pd.to_datetime(df.epiweek.astype(str) + "0", format="%G%V%w").dt.date
+    df["season_week"] = [(d - mmwr_week_start(a, 40)).days // 7 + 1 for d, a in zip(df.date, start)]
     return df[["season", "season_week", "epiweek", "date", "wili"]]
 
 
