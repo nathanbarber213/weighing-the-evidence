@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: ""
+      commit_paths:
+        description: Extra paths to commit besides the dashboard's data (e.g. raw downloads)
+        required: false
+        type: string
+        default: ""
     secrets:
       FRED_API_KEY:
         required: false
@@ -59,7 +64,7 @@ jobs:
       - name: Commit new data
         id: commit
         run: |
-          git add "dashboards/${{ inputs.dashboard }}/data"
+          git add "dashboards/${{ inputs.dashboard }}/data" ${{ inputs.commit_paths }}
           if git diff --cached --quiet; then
             echo "No data changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,77 @@
+"""Download the raw inputs for the Raw Materials of New Energy dashboard into pipelines/minerals/raw/.
+
+Sources (all public, no keys needed):
+  * USGS Data Series 140, historical statistics for each mineral (annual, ~1900 onward; xlsx)
+  * USGS Mineral Commodity Summaries data releases on ScienceBase (latest five years; csv)
+  * FRED: IMF monthly metal prices and US CPI (fredgraph.csv, no API key)
+  * World Bank Commodity Price Data ("Pink Sheet"), monthly history (xlsx)
+A failed download is logged and skipped; the previous copy in raw/ is kept.
+"""
+import json, re, sys, time
+from pathlib import Path
+import requests
+
+RAW = Path(__file__).resolve().parent / "raw"
+UA = {"User-Agent": "Mozilla/5.0 (weighing-the-evidence data pipeline; github.com/nathanbarber213/weighing-the-evidence)"}
+
+DS140 = ["lithium", "cobalt", "nickel", "graphite", "manganese", "vanadium", "beryllium", "tungsten", "niobium",
+         "helium", "hafnium", "zirconium", "rare-earths", "copper", "aluminum", "silver", "silicon", "tellurium",
+         "gallium", "germanium", "indium", "tantalum", "iron-and-steel", "iron-ore", "cement", "zinc", "tin",
+         "molybdenum", "platinum-group-metals", "chromium"]
+SCIENCEBASE = {"mcs2026": "69837e43b66b01367d7ec7c7", "mcs2026_salient": "69837ec8b66b01367d7ec7d9",
+               "mcs2025_world": "6798fd34d34ea8c18376e8ee"}
+FRED = ["PCOPPUSDM", "PALUMUSDM", "PNICKUSDM", "PZINCUSDM", "PTINUSDM", "PLEADUSDM", "PIORECRUSDM", "PURANUSDM",
+        "PCOBAUSDM", "PLITHUSDM", "PMOLYUSDM", "CPIAUCNS", "INDPRO", "PALLFNFINDEXM", "PMETAINDEXM"]
+
+log = []
+def get(url, dest, **kw):
+    for i in range(3):
+        try:
+            r = requests.get(url, headers=UA, timeout=120, allow_redirects=True, **kw)
+            if r.status_code == 200 and len(r.content) > 200:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(r.content)
+                log.append(f"ok    {dest.relative_to(RAW)}  {len(r.content):,} B  <- {r.url}")
+                return r
+            err = f"HTTP {r.status_code}, {len(r.content)} B"
+        except Exception as e:
+            err = repr(e)[:120]
+        time.sleep(3 * (i + 1))
+    log.append(f"FAIL  {dest.relative_to(RAW)}  {err}  <- {url}")
+
+def main():
+    for m in DS140:
+        get(f"https://www.usgs.gov/media/files/{m}-historical-statistics-data-series-140", RAW / "ds140" / f"{m}.xlsx")
+        time.sleep(0.5)
+    for tag, item in SCIENCEBASE.items():
+        try:
+            j = requests.get(f"https://www.sciencebase.gov/catalog/item/{item}?format=json", headers=UA, timeout=60).json()
+            files = j.get("files", []) + [f for a in j.get("facets", []) for f in a.get("files", [])]
+            kids = requests.get(f"https://www.sciencebase.gov/catalog/items?parentId={item}&format=json&max=50&fields=files,title",
+                                headers=UA, timeout=60).json().get("items", [])
+            for k in kids: files += k.get("files", [])
+            (RAW / "mcs").mkdir(parents=True, exist_ok=True)
+            (RAW / "mcs" / f"{tag}_item.json").write_text(json.dumps({"item": j, "children": kids}, indent=1)[:2_000_000])
+            for f in files:
+                name = f.get("name", "")
+                if re.search(r"\.(csv|zip|xlsx)$", name, re.I) and f.get("size", 0) < 60_000_000:
+                    get(f.get("downloadUri") or f.get("url"), RAW / "mcs" / tag / name)
+        except Exception as e:
+            log.append(f"FAIL  sciencebase {tag}: {e!r}"[:200])
+    for s in FRED:
+        get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}", RAW / "fred" / f"{s}.csv")
+    try:
+        page = requests.get("https://www.worldbank.org/en/research/commodity-markets", headers=UA, timeout=60).text
+        m = re.search(r'href="([^"]*CMO-Historical-Data-Monthly\.xlsx)"', page)
+        url = m.group(1) if m else None
+        if url and url.startswith("/"): url = "https://www.worldbank.org" + url
+        if url: get(url, RAW / "worldbank" / "CMO-Historical-Data-Monthly.xlsx")
+        else: log.append("FAIL  worldbank: link not found on commodity-markets page")
+    except Exception as e:
+        log.append(f"FAIL  worldbank: {e!r}"[:200])
+    (RAW / "fetch_log.txt").write_text("\n".join(log) + "\n")
+    print("\n".join(log))
+    print(sum(l.startswith("ok") for l in log), "ok,", sum(l.startswith("FAIL") for l in log), "failed")
+
+if __name__ == "__main__":
+    main()

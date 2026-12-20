@@ -1,0 +1,29 @@
+name: "Pipeline: Raw Materials of New Energy"
+
+# Monthly (USGS, IMF and World Bank data change at most monthly), when pipelines/minerals/ changes,
+# or by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "17 9 8 * *"      # 8th of each month, 09:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/minerals/**", "!pipelines/minerals/raw/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: minerals
+      command: bash pipelines/minerals/run.sh
+      requirements: pipelines/minerals/requirements.txt
+      commit_paths: pipelines/minerals/raw
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml
