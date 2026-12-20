@@ -418,7 +418,7 @@ b_opts, b_ans = pick_options(big, list(d.pop_share.drop(big).sort_values(ascendi
 op = chg("openness"); op_top = op.idxmax()
 o_opts, o_ans = pick_options(op_top, ["Roman Catholic", "Pentecostal / Charismatic", "Southern Baptist (SBC)", "Eastern Orthodox"])
 sbc = op["Southern Baptist (SBC)"]
-sbc_dir = "More open" if sbc > 2 else "Less open" if sbc < -2 else "About the same"
+sbc_dir = "Toward it" if sbc > 2 else "Away from it" if sbc < -2 else "Little change"
 df = chg("diffusion"); df_top = df.idxmax()
 f_opts, f_ans = pick_options(df_top, ["Roman Catholic", "Southern Baptist (SBC)", "Episcopal / Anglican (TEC)", "Eastern Orthodox"])
 AX = ["indiv", "moral", "context", "godRel", "godJust", "sect", "spirit", "women", "escha", "excl", "openness", "diffusion"]
@@ -427,11 +427,11 @@ f1 = ev[0] / ev.sum() * 100
 print(quiz([
   dict(type="choice", q="Which of these traditions holds the largest share of U.S. Christians?", options=b_opts, answer=b_ans, target="Dashboard",
        explain=f"{big}: about {d.loc[big,'pop_share']:.0f}% (Pew). Set \"Dot size\" to \"% of U.S. Christians\" in the chart to compare them all."),
-  dict(type="choice", q=f"Whose openness to reason and experience as a second source beside scripture grew the most from {y0} to {y1}?", options=o_opts, answer=o_ans, target="Dashboard",
-       explain=f"{op_top}: up {op[op_top]:.0f} points on the 0–100 scale. Drag the Year slider to watch the mainline churches move together."),
-  dict(type="choice", q=f"Did Southern Baptists become more or less open over the same years?", options=["More open", "About the same", "Less open"],
-       answer=["More open", "About the same", "Less open"].index(sbc_dir), target="Dashboard",
-       explain=f"{sbc_dir}: {'down' if sbc < 0 else 'up'} {abs(sbc):.0f} points, reflecting the conservative resurgence of the 1980s. {int((op > 2).sum())} of {len(op)} traditions grew more open."),
+  dict(type="choice", q=f"From {y0} to {y1}, which tradition moved furthest toward letting sources beyond scripture, such as science, conscience or lived experience, shape how scripture is interpreted?", options=o_opts, answer=o_ans, target="Dashboard",
+       explain=f"{op_top}: up {op[op_top]:.0f} points on the page's 0–100 Revelation scale (closed to open). Drag the Year slider to watch the mainline churches move together."),
+  dict(type="choice", q=f"Over the same years, did Southern Baptists move toward that position or away from it?", options=["Toward it", "Little change", "Away from it"],
+       answer=["Toward it", "Little change", "Away from it"].index(sbc_dir), target="Dashboard",
+       explain=f"{sbc_dir}: {'down' if sbc < 0 else 'up'} {abs(sbc):.0f} points, reflecting the conservative resurgence of the 1980s, which reaffirmed scripture alone as the final authority. {int((op > 2).sum())} of {len(op)} traditions moved the other way."),
   dict(type="choice", q="Whose speed at spreading change through its churches rose the most?",
        hint="Fast diffusion means no central authority slows change down.", options=f_opts, answer=f_ans, target="Dashboard",
        explain=f"{df_top}: up {df[df_top]:.0f} points, with no denominational structure to slow new ideas or practices."),
