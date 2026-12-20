@@ -21,6 +21,16 @@ ojs_define(texts=load("texts.csv"), dat=load("datings.csv"), par=load("parallels
 Markdown(refreshed())
 ```
 
+
+::: {.callout-important appearance="simple" title="What the dates mean"}
+Every date on this page is a **date of writing**, of one of two kinds. None of them is the date of the events a text describes, or of any oral tradition behind it.
+
+- **Composition (colored bars and the dates beside older texts on the map):** when scholars think the text was first put into writing in roughly the form we compare. For Gilgamesh there are two such dates: the Old Babylonian epic (about 1800–1700 BCE) and the later Standard Babylonian edition (about 1200–1000 BCE), which added the flood tablet.
+- **Oldest surviving copy (grey bars):** the date of the earliest tablet or papyrus we actually have, from its archaeological context or a scribe's dated colophon. This is the only date that is physically attested, and it is the main evidence for the "existed by" year used to decide which text came first (each parallel states its basis).
+- **Biblical texts (one bar per camp):** each camp's estimate of when the passage was written. "Traditional" follows the traditional authors (Moses for the Torah, Solomon for this part of Proverbs), so it is also the date those authors lived. "Mainstream critical" dates the written sources and their editing (for example, the J and P strands of the flood story). The oldest surviving manuscripts of these passages, mostly among the Dead Sea Scrolls (about 250 BCE–70 CE), are later than the date any camp gives the passage itself (the oldest Daniel fragments, for instance, are from the late 2nd century BCE), so no grey bar is shown for them.
+- **Oral tradition is not dated.** Many of these stories circulated orally before anyone wrote them down. Sumerian Gilgamesh episodes, for example, are older than the Akkadian epic, and some scholars hold that Genesis preserves traditions older than its written form. There is no direct evidence for when an oral stage began, so the page doesn't plot one. Where a scholar's argument depends on an older oral or shared tradition, it appears under "Direction of influence".
+:::
+
 ## Dashboard
 
 ```{ojs}
@@ -55,7 +65,7 @@ html`<div class="stat-tiles">
 
 ### Map of connections
 
-Older texts on the left, biblical texts on the right, each column in date order (the right column follows the dating camp chosen above). Thicker, darker lines are stronger parallels; dashed lines mean that, under the chosen dates, the biblical text is not clearly the later one. With "Arrows show" set to most scholars' view, an arrowhead shows the direction of influence most scholars accept, and a line with no arrowhead means most see a shared tradition rather than borrowing either way. Switch it to "Where some argue the Bible came first" to see, in orange with the arrow pointing back to the older text, the four parallels where published scholars have argued that the biblical text or its tradition is the earlier one. In none of the 20 is that the majority view. Click a line to open it in the side-by-side comparison below.
+Older texts on the left, biblical texts on the right, each column in order of the earliest proposed date of writing (the right column follows the dating camp chosen above). Thicker, darker lines are stronger parallels; dashed lines mean that, under the chosen dates, the biblical text is not clearly the later one. With "Arrows show" set to most scholars' view, an arrowhead shows the direction of influence most scholars accept, and a line with no arrowhead means most see a shared tradition rather than borrowing either way. Switch it to "Where some argue the Bible came first" to see, in orange with the arrow pointing back to the older text, the four parallels where published scholars have argued that the biblical text or its tradition is the earlier one. In none of the 20 is that the majority view. Click a line to open it in the side-by-side comparison below.
 
 ```{ojs}
 {
@@ -121,7 +131,7 @@ html`<div class="ve-legend">
 
 ### Timeline of dates
 
-Each bar runs from the earliest to the latest date proposed. Older texts show their likely date of composition (colored by language) and their oldest surviving copy (grey). Biblical texts show one bar per dating camp. The dashed line marks when the older text in the selected parallel is known to have existed.
+Each bar runs from the earliest to the latest date proposed for when the text was written (see "What the dates mean" above). Older texts show their likely date of composition (colored by language) and the date of their oldest surviving copy (grey). Biblical texts show one bar per dating camp. The dashed line marks the year by which the older text in the selected parallel is known to have existed in writing.
 
 ```{ojs}
 {
