@@ -1,7 +1,7 @@
 """Download one freely licensed photo per mineral from Wikipedia/Wikimedia Commons for the page margins.
 
 Writes dashboards/minerals/images/<id>.<ext> (about 300 px wide) and images.json with the credit and license
-for each. Only images under a Creative Commons or public-domain license are used. Existing images are kept,
+for each. Only images under a free license (Creative Commons, Free Art License, GFDL or public domain) are used. Existing images are kept,
 so this only downloads what is missing (delete a file to refresh it).
 """
 import json, re, time
@@ -57,7 +57,7 @@ def main():
                 print("no imageinfo", mid, fname); continue
             ii = fp["imageinfo"][0]; em = ii.get("extmetadata", {})
             lic = em.get("LicenseShortName", {}).get("value", "")
-            if not re.search(r"CC|Public domain|PD", lic, re.I):
+            if not re.search(r"CC|Public domain|PD|FAL|Free Art|GFDL", lic, re.I):
                 print("skip license", mid, lic); continue
             thumb = ii.get("thumburl") or ii["url"]
             ext = Path(thumb.split("?")[0]).suffix.lower() or ".jpg"
