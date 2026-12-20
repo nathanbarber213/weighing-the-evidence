@@ -246,3 +246,41 @@ Markdown("The mineral photos in the margin come from Wikimedia Commons, shown sl
 ::: {.callout-warning appearance="simple"}
 This dashboard is for education and discussion, not investment advice. For trading the related funds, see [Copper, Uranium and Lithium ETF Tools](../etf/index.qmd).
 :::
+
+```{python}
+#| output: asis
+# "Guess first" quiz: every answer is computed from this page's data.
+import pandas as pd
+from site_helpers import quiz, pick_options
+s = pd.read_csv("data/summary.csv").set_index("mineral")
+g = pd.read_csv("data/groups.csv")
+gp = g[g.measure == "World production"].sort_values("year").groupby("group").last()
+top_g = gp.value.idxmax()
+li = s.loc["lithium"]
+li_dir = "Higher" if li.price_vs_2000 > 0.1 else "Lower" if li.price_vs_2000 < -0.1 else "About the same"
+co = s.loc["cobalt"]
+riser = s.price_vs_2015.idxmax()
+tm = pd.read_csv("../../pipelines/minerals/sources/tech_map.csv").drop_duplicates("mineral").set_index("mineral")
+riser_use = tm.loc[riser, "technology"].lower() if riser in tm.index else "new energy technology"
+fastest = s.world_cagr_10.idxmax() == "lithium"
+conc = ", ".join(s[s.top_share >= 0.7].sort_values("top_share", ascending=False).name.head(4))
+r_opts, r_ans = pick_options(s.loc[riser, "name"], ["Copper", "Lithium", "Silver", "Rare earths"])
+print(quiz([
+  dict(type="choice", q="Since the early 2000s, which technology's minerals have seen world output grow the most?",
+       options=list(gp.index), answer=list(gp.index).index(top_g), target="Is the technology growing",
+       explain=f"{top_g}: world output of its minerals is about {gp.loc[top_g,'value']/100:.1f} times its 2000–04 level, against {gp.loc['Industry baseline','value']/100:.1f} times for the industry baseline (iron, steel, cement and others)."),
+  dict(type="number", q="Over the last ten years, by about how much has world lithium production grown each year?",
+       min=0, max=40, step=1, unit="% a year", answer=round(li.world_cagr_10*100), tolerance=4, target="One mineral",
+       explain=f"About {li.world_cagr_10*100:.0f}% a year, so output doubles roughly every {70/(li.world_cagr_10*100):.0f} years{', the fastest of any mineral here' if fastest else ''}."),
+  dict(type="choice", q=f"After inflation, is lithium's price higher or lower in {int(li.price_year)} than in 2000?",
+       options=["Higher", "About the same", "Lower"], answer=["Higher", "About the same", "Lower"].index(li_dir), target="Every mineral at a glance",
+       explain=f"{li_dir}: {abs(li.price_vs_2000)*100:.0f}% {'below' if li.price_vs_2000 < 0 else 'above'} its 2000 level in real terms. Fast-growing demand has been met by even faster growth in supply."),
+  dict(type="number", q=f"What share of the world's mined cobalt comes from one country, {co.top_country}?",
+       min=0, max=100, step=1, unit="%", answer=round(co.top_share*100), tolerance=8, target="Every mineral at a glance",
+       explain=f"About {co.top_share*100:.0f}% (USGS, {int(co.world_year)}). Other minerals with one country at 70% or more: {conc}."),
+  dict(type="choice", q="Which of these has risen the most in real price since 2015?",
+       options=r_opts, answer=r_ans, target="Every mineral at a glance",
+       explain=f"{s.loc[riser,'name']}: up about {s.loc[riser,'price_vs_2015']*100:.0f}% after inflation. Its role here: {riser_use}."),
+], title="Test your instincts first?",
+   intro="Five quick guesses about the minerals behind batteries, reactors, the grid and chips. Each answer comes from this page's data."))
+```

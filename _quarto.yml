@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: _site
   resources:
+    - "assets/*"
     - "dashboards/*/data/*.csv"   # publish each dashboard's data so readers can download it
 
 website:

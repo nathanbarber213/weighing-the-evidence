@@ -182,3 +182,42 @@ The rubric follows the standard technical distinction: socialism is defined main
 - **The UK sample is smaller** (50 Acts), so its score carries more chance error than the modern samples. Its biggest Acts (rail, electricity, gas, steel, the NHS) happened not to be drawn; a different seed could score noticeably higher.
 - **Congress vs. president:** "Republican president with a Republican Congress" is mostly Trump's terms and Bush 2003–06, so the Congress view can't fully separate the two.
 - Trump's second term covers about 23 months.
+
+```{python}
+#| output: asis
+# "Guess first" quiz: every answer is computed from this page's data.
+import pandas as pd
+from site_helpers import quiz, pick_options
+a = pd.read_csv("data/by_administration.csv")
+m = a[a.group == "Modern"].set_index("administration")
+gov = m.size_weighted_avg.idxmax(); mkt = m.toward_markets.idxmax()
+names = list(m.index)
+quiet = m.no_change.mean()
+t = pd.read_csv("data/by_action_type.csv")
+t = t[t.administration.isin(names)]
+moved = {lab: t[c + "_moved"].sum() / t[c + "_n"].sum() for c, lab in
+         [("executive_orders", "Executive orders"), ("agency_rules", "Agency rules"), ("laws", "Laws passed by Congress")]}
+mover = max(moved, key=moved.get)
+att = a.set_index("administration").loc["Attlee, UK (benchmark)", "size_weighted_avg"]
+ratio = att / m.size_weighted_avg.max()
+r_opts = ["About the same", "About twice as far", "More than four times as far"]
+r_ans = 0 if ratio < 1.5 else 1 if ratio < 3.5 else 2
+print(quiz([
+  dict(type="choice", q="Which recent administration's actions leaned furthest toward government?", options=names, answer=names.index(gov),
+       target="Overall score by administration",
+       explain=f"{gov}, with a size-weighted score of {m.loc[gov,'size_weighted_avg']:+.1f} on the page's scale. {m.loc[gov,'toward_government']:.0f}% of its sampled actions pointed toward government."),
+  dict(type="number", q="Out of every 100 sampled actions by recent presidents, about how many moved the economy neither way?",
+       min=0, max=100, step=1, unit="", answer=round(quiet), tolerance=8, target="Which way did each action point?",
+       explain=f"About {quiet:.0f} in 100. Most actions are routine: appropriations, renamings, technical fixes. The differences between presidents come from the remaining minority."),
+  dict(type="choice", q="Which recent administration had the largest share of actions toward markets?", options=names, answer=names.index(mkt),
+       target="Which way did each action point?",
+       explain=f"{mkt}: {m.loc[mkt,'toward_markets']:.0f}% of sampled actions pointed toward markets, against {m.drop(mkt).toward_markets.max():.0f}% for the next highest."),
+  dict(type="choice", q="Which kind of action most often moved the economy one way or the other?", options=list(moved), answer=list(moved).index(mover),
+       target="Who acted",
+       explain=f"{mover}: {moved[mover]*100:.0f}% moved the economy, against " + " and ".join(f"{v*100:.0f}% of {k[0].lower() + k[1:]}" for k, v in moved.items() if k != mover) + "."),
+  dict(type="choice", q=f"Attlee's postwar Labour government in Britain nationalized coal, rail and steel and created the NHS. How far toward government did it lean compared with {gov}?",
+       options=r_opts, answer=r_ans, target="Overall score by administration",
+       explain=f"Attlee scores {att:+.1f} against {m.size_weighted_avg.max():+.1f} for {gov}, about {ratio:.1f} times as far (Attlee is scored on Acts of Parliament only). Tick \"Socialist benchmark\" above the chart to see it."),
+], title="Test your instincts first?",
+   intro="Five quick guesses about which way recent presidents have pushed the economy. Each answer comes from this page's data."))
+```

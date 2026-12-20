@@ -276,3 +276,42 @@ My estimate is **moderate effectiveness, about 40–55% against outpatient flu (
 ::: {.callout-warning appearance="simple"}
 This dashboard is for education and discussion. For decisions about your own health, talk to a doctor or pharmacist.
 :::
+
+```{python}
+#| output: asis
+# "Guess first" quiz: every answer is computed from this page's data.
+import pandas as pd
+from site_helpers import quiz, pick_options
+se = pd.read_csv("data/seasons.csv")
+past = se[(~se.forecast.astype(bool)) & se.actual.notna()]
+avg, lo_n, n = past.actual.mean(), int((past.actual >= 50).sum()), len(past)
+worst = past.loc[past.actual.idxmin()]
+w_opts, w_ans = pick_options(worst.season, list(past.sort_values("actual").season[1:6:2]))
+b = pd.read_csv("data/burden.csv")
+fin = b[~b.status.str.startswith("so far")]   # completed seasons (final or preliminary)
+ill = fin[fin.measure == "illnesses"].value
+hosp = fin[fin.measure == "hosp"].set_index("season").value
+h_top = hosp.idxmax()
+h_opts, h_ans = pick_options(h_top, list(hosp.drop(h_top).sort_values(ascending=False).index[[0, 2, 5]]))
+ev = pd.read_csv("data/evidence.csv")
+lab = ev[ev.outcome.str.startswith("Lab-confirmed")].iloc[0]
+anyc = ev[ev.outcome.str.startswith("Flu-like illness from any cause")].iloc[0]
+print(quiz([
+  dict(type="number", q=f"Averaged over the last {n} measured seasons, how well did the flu shot prevent a doctor's visit for flu?",
+       hint="0% means no protection; 100% means complete protection.",
+       min=0, max=100, step=1, unit="%", answer=round(avg), tolerance=8, target="Effectiveness by season",
+       explain=f"About {avg:.0f}%. Only {lo_n} of {n} seasons reached 50%; the best was {past.actual.max():.0f}% and the worst {past.actual.min():.0f}%."),
+  dict(type="choice", q="In which season did the flu shot work worst?", options=w_opts, answer=w_ans, target="Effectiveness by season",
+       explain=f"{worst.season}: {worst.actual:.0f}% effective. {worst.note if isinstance(worst.note, str) else ''}".strip()),
+  dict(type="number", q="In a typical season, what share of Americans come down with flu?",
+       min=0, max=30, step=0.5, decimals=1, unit="%", answer=round(ill.median(), 1), tolerance=2.5, target="How many people get flu",
+       explain=f"About {ill.median():.0f}% in a typical (median) season, ranging from {ill.min():.0f}% to {ill.max():.0f}% across completed seasons in CDC estimates."),
+  dict(type="choice", q="Which season put the most people in the hospital with flu?", options=h_opts, answer=h_ans, target="How many people get flu",
+       explain=f"{h_top}: about {hosp[h_top]:.0f} hospital stays per 100,000 people, roughly {hosp[h_top]/hosp.median():.1f} times a typical season."),
+  dict(type="number", q=f"In randomized trials of {anyc.population.lower()}, by how much did the vaccine cut flu-like illness from any cause?",
+       hint="Not just confirmed flu: every cold-and-fever illness that looks like flu.",
+       min=0, max=100, step=1, unit="%", answer=float(anyc.reduction), tolerance=8, target="What it means for you",
+       explain=f"About {anyc.reduction:.0f}%. Against lab-confirmed flu it was {lab.reduction:.0f}%, but most flu-like illness is caused by other viruses the shot doesn't touch."),
+], title="Test your instincts first?",
+   intro="Five quick guesses about how well the flu shot works and how much flu there is. Each answer comes from this page's data."))
+```

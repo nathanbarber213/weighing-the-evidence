@@ -34,3 +34,31 @@ def refreshed() -> str:
     if r.get("note"):
         line += f" · {r['note']}"
     return line
+
+
+def quiz(questions: list[dict], title: str | None = None, intro: str | None = None) -> str:
+    """Markup for the "guess first" quiz popup (assets/quiz.js). Print it from a cell with `output: asis`.
+
+    Each question is either
+      {"type": "choice", "q": ..., "options": [...], "answer": <index>, "explain": ..., "target": <heading start>}
+      {"type": "number", "q": ..., "min": .., "max": .., "step": .., "answer": .., "unit": "%", "decimals": 0,
+       "tolerance": .., "explain": ..., "target": ...}
+    Answers should be computed from the page's data so they stay right when the data refreshes.
+    `target` is the start of the heading text the "Show me" button scrolls to.
+    """
+    for q in questions:
+        if q["type"] == "choice":
+            assert 0 <= q["answer"] < len(q["options"]), q["q"]
+        else:
+            q["answer"] = float(q["answer"])
+            assert q["min"] <= q["answer"] <= q["max"], q["q"]
+    data = json.dumps({"title": title, "intro": intro, "questions": questions}).replace("</", "<\\/")
+    return (f'\n```{{=html}}\n<link rel="stylesheet" href="../../assets/quiz.css">\n'
+            f'<script type="application/json" id="quiz-data">{data}</script>\n'
+            f'<script src="../../assets/quiz.js" defer></script>\n```\n')
+
+
+def pick_options(correct: str, others: list[str], n: int = 4) -> tuple[list[str], int]:
+    """Answer options in a stable order: the correct one plus distractors, sorted alphabetically."""
+    opts = sorted({correct, *[o for o in others if o != correct][: n - 1]})
+    return opts, opts.index(correct)

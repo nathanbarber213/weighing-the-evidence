@@ -283,3 +283,39 @@ Kinds of parallel: **motif** (shared story elements or images), **structure** (s
 - The selection leaves out Greek, later Jewish and New Testament comparisons, and texts with weaker or less-studied parallels.
 - Strength scores are judgments. Disagreeing with one is a good reason to read the sources linked for that parallel.
 - **Direction runs only one way on this page.** Every parallel pairs an older Near Eastern text with a biblical one. Later texts that do borrow from the Hebrew Bible, such as Berossus's Greek history of Babylon, Philo of Byblos's Phoenician history, the Dead Sea Scrolls and the New Testament, are outside the selection, and so are links among the older texts themselves (for example, Gilgamesh Tablet XI adapting Atrahasis).
+
+```{python}
+#| output: asis
+# "Guess first" quiz: every answer is computed from this page's data.
+import pandas as pd
+from site_helpers import quiz, pick_options
+p = pd.read_csv("data/parallels.csv")
+t = pd.read_csv("data/texts.csv")
+ane = t[t.corpus == "Ancient Near East"]
+n = len(p)
+older = int(p.main_view.str.startswith("older_to_bible").sum())
+rev = int(p.bible_first_argued.sum())
+rev_titles = "; ".join(p[p.bible_first_argued].title.str.split(":", n=1).str[0])
+top = p.sort_values("strength", ascending=False).iloc[0]
+s_opts, s_ans = pick_options(top.title, list(p[p.strength < top.strength].sort_values("strength", ascending=False).title.iloc[[0, 4, 9]]))
+oldest = ane.sort_values("earliest").iloc[0]
+o_opts, o_ans = pick_options(oldest.title, ["Epic of Gilgamesh", "Laws of Hammurabi", "Enuma Elish", "Great Hymn to the Aten"])
+lang = ane.language.value_counts()
+l_opts, l_ans = pick_options(lang.index[0], ["Sumerian", "Egyptian", "Ugaritic", "Akkadian"])
+yr = lambda y: f"{-y:,} BCE" if y < 0 else f"{y} CE"
+print(quiz([
+  dict(type="number", q=f"Of the {n} parallels on this page, in how many do most scholars think the older text influenced the Bible, directly or through shared tradition?",
+       min=0, max=n, step=1, answer=older, tolerance=2, target="Map of connections",
+       explain=f"{older} of {n}. In the rest, most scholars see a shared tradition with no clear direction."),
+  dict(type="number", q=f"In how many of the {n} has a scholar argued the influence ran the other way, from the Bible to the other text?",
+       min=0, max=n, step=1, answer=rev, tolerance=1, target="Map of connections",
+       explain=f"{rev}: {rev_titles}. Each is a minority view; switch \"Arrows show\" on the map to see them."),
+  dict(type="choice", q="Which parallel scores strongest on this page's 1–5 scale?", options=s_opts, answer=s_ans, target="How strong is each parallel?",
+       explain=f"{top.title}, scored {top.strength} of 5. {top.summary}"),
+  dict(type="choice", q="Which of these texts is the oldest?", options=o_opts, answer=o_ans, target="Timeline of dates",
+       explain=f"{oldest.title}: proposed dates for when it was written run from about {yr(oldest.earliest)} to {yr(oldest.latest)}."),
+  dict(type="choice", q="Which language are most of the non-biblical texts here written in?", options=l_opts, answer=l_ans, target="All texts",
+       explain=f"{lang.index[0]}: {lang.iloc[0]} of {len(ane)}." + (" It was the diplomatic and scholarly language of the region for over a thousand years." if lang.index[0] == "Akkadian" else "")),
+], title="Test your instincts first?",
+   intro="Five quick guesses about the Bible and its ancient neighbors. Each answer comes from this page's data."))
+```
