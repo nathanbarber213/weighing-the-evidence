@@ -192,6 +192,7 @@ a = pd.read_csv("data/by_administration.csv")
 m = a[a.group == "Modern"].set_index("administration")
 gov = m.size_weighted_avg.idxmax(); mkt = m.toward_markets.idxmax()
 names = list(m.index)
+span = f"From {names[0]} through " + names[-1].replace("Trump (2nd term)", "Trump's second term")
 quiet = m.no_change.mean()
 t = pd.read_csv("data/by_action_type.csv")
 t = t[t.administration.isin(names)]
@@ -203,13 +204,13 @@ ratio = att / m.size_weighted_avg.max()
 r_opts = ["About the same", "About twice as far", "More than four times as far"]
 r_ans = 0 if ratio < 1.5 else 1 if ratio < 3.5 else 2
 print(quiz([
-  dict(type="choice", q="Which recent administration's actions leaned furthest toward government?", options=names, answer=names.index(gov),
+  dict(type="choice", q=f"{span}, which president's executive orders, agency rules and signed laws did the most, on average, to shift the economy from markets toward government ownership, control or redistribution?", options=names, answer=names.index(gov),
        target="Overall score by administration",
        explain=f"{gov}, with a size-weighted score of {m.loc[gov,'size_weighted_avg']:+.1f} on the page's scale. {m.loc[gov,'toward_government']:.0f}% of its sampled actions pointed toward government."),
   dict(type="number", q="Out of every 100 sampled actions by recent presidents, about how many moved the economy neither way?",
        min=0, max=100, step=1, unit="", answer=round(quiet), tolerance=8, target="Which way did each action point?",
        explain=f"About {quiet:.0f} in 100. Most actions are routine: appropriations, renamings, technical fixes. The differences between presidents come from the remaining minority."),
-  dict(type="choice", q="Which recent administration had the largest share of actions toward markets?", options=names, answer=names.index(mkt),
+  dict(type="choice", q=f"{span}, which president had the largest share of actions shifting the economy from government toward markets, such as deregulation, privatization or tax cuts?", options=names, answer=names.index(mkt),
        target="Which way did each action point?",
        explain=f"{mkt}: {m.loc[mkt,'toward_markets']:.0f}% of sampled actions pointed toward markets, against {m.drop(mkt).toward_markets.max():.0f}% for the next highest."),
   dict(type="choice", q="Which kind of action most often moved the economy one way or the other?", options=list(moved), answer=list(moved).index(mover),
