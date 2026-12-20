@@ -7,7 +7,7 @@ Sources (all public, no keys needed):
   * World Bank Commodity Price Data ("Pink Sheet"), monthly history (xlsx)
 A failed download is logged and skipped; the previous copy in raw/ is kept.
 """
-import json, re, sys, time
+import json, os, re, sys, time
 from pathlib import Path
 import requests
 
@@ -25,23 +25,31 @@ FRED = ["PCOPPUSDM", "PALUMUSDM", "PNICKUSDM", "PZINCUSDM", "PTINUSDM", "PLEADUS
 
 log = []
 def get(url, dest, **kw):
-    for i in range(3):
+    for i in range(2):
         try:
-            r = requests.get(url, headers=UA, timeout=120, allow_redirects=True, **kw)
+            r = requests.get(url, headers=UA, timeout=60, allow_redirects=True, **kw)
             if r.status_code == 200 and len(r.content) > 200:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(r.content)
-                log.append(f"ok    {dest.relative_to(RAW)}  {len(r.content):,} B  <- {r.url}")
+                log.append(f"ok    {dest.relative_to(RAW)}  {len(r.content):,} B  <- {r.url.split('api_key=')[0]}")
                 return r
             err = f"HTTP {r.status_code}, {len(r.content)} B"
         except Exception as e:
             err = repr(e)[:120]
         time.sleep(3 * (i + 1))
-    log.append(f"FAIL  {dest.relative_to(RAW)}  {err}  <- {url}")
+    log.append(f"FAIL  {dest.relative_to(RAW)}  {err}  <- {url.split('api_key=')[0]}")
 
 def main():
     for m in DS140:
-        get(f"https://www.usgs.gov/media/files/{m}-historical-statistics-data-series-140", RAW / "ds140" / f"{m}.xlsx")
+        # the usgs.gov media page links to the workbook on S3
+        dest = RAW / "ds140" / f"{m}.xlsx"
+        try:
+            page = requests.get(f"https://www.usgs.gov/media/files/{m}-historical-statistics-data-series-140", headers=UA, timeout=60).text
+            link = re.search(r'href="(https://[^"]+?\.xlsx)"', page)
+            if link: get(link.group(1), dest)
+            else: log.append(f"FAIL  ds140/{m}: no xlsx link on page")
+        except Exception as e:
+            log.append(f"FAIL  ds140/{m}: {e!r}"[:200])
         time.sleep(0.5)
     for tag, item in SCIENCEBASE.items():
         try:
@@ -58,8 +66,26 @@ def main():
                     get(f.get("downloadUri") or f.get("url"), RAW / "mcs" / tag / name)
         except Exception as e:
             log.append(f"FAIL  sciencebase {tag}: {e!r}"[:200])
-    for s in FRED:
-        get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}", RAW / "fred" / f"{s}.csv")
+    key = os.environ.get("FRED_API_KEY")
+    if key:
+        for s in FRED:
+            get(f"https://api.stlouisfed.org/fred/series/observations?series_id={s}&api_key={key}&file_type=json",
+                RAW / "fred" / f"{s}.json")
+    else:
+        log.append("skip  fred: no FRED_API_KEY secret (uranium and IMF prices need it)")
+    # US CPI-U annual averages from BLS (no key; v1 allows 10 years per request)
+    try:
+        rows = []
+        for start in range(1913, time.gmtime().tm_year + 1, 10):
+            r = requests.post("https://api.bls.gov/publicAPI/v1/timeseries/data/", headers={**UA, "Content-type": "application/json"},
+                              data=json.dumps({"seriesid": ["CUUR0000SA0"], "startyear": str(start), "endyear": str(start + 9)}), timeout=60)
+            rows += [d for d in r.json()["Results"]["series"][0]["data"]]
+            time.sleep(1)
+        (RAW / "bls").mkdir(parents=True, exist_ok=True)
+        (RAW / "bls" / "cpi_u.json").write_text(json.dumps(rows))
+        log.append(f"ok    bls/cpi_u.json  {len(rows)} months")
+    except Exception as e:
+        log.append(f"FAIL  bls cpi: {e!r}"[:200])
     try:
         page = requests.get("https://www.worldbank.org/en/research/commodity-markets", headers=UA, timeout=60).text
         m = re.search(r'href="([^"]*CMO-Historical-Data-Monthly\.xlsx)"', page)

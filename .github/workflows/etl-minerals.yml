@@ -23,6 +23,8 @@ jobs:
       command: bash pipelines/minerals/run.sh
       requirements: pipelines/minerals/requirements.txt
       commit_paths: pipelines/minerals/raw
+    secrets:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
   publish:
     needs: refresh
     if: needs.refresh.outputs.changed == 'true'
