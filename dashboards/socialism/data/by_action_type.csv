@@ -1,9 +1,10 @@
 administration,executive_orders,executive_orders_moved,executive_orders_n,agency_rules,agency_rules_moved,agency_rules_n,laws,laws_moved,laws_n
-Clinton,-0.2,1,33,0.4,13.0,34,-0.0,11.0,34
-Bush,-0.7,4,33,0.1,13.0,35,0.2,7.0,34
-Obama,0.1,7,33,1.6,17.0,35,0.4,7.0,34
-Trump (1st term),-1.9,13,33,0.9,12.0,35,-0.5,5.0,34
-Biden,1.6,10,33,3.0,12.0,35,0.5,4.0,34
-Trump (2nd term),-0.9,15,33,-1.4,15.0,35,-1.8,14.0,34
-Reagan (benchmark),-1.1,4,50,,,0,0.0,9.0,51
-FDR (benchmark),10.2,7,50,,,0,,,0
+Clinton,-0.2,1.0,33,0.4,13.0,34,-0.0,11.0,34
+Bush,-0.7,4.0,33,0.1,13.0,35,0.2,7.0,34
+Obama,0.1,7.0,33,1.6,17.0,35,0.4,7.0,34
+Trump (1st term),-1.9,13.0,33,0.9,12.0,35,-0.5,5.0,34
+Biden,1.6,10.0,33,3.0,12.0,35,0.5,4.0,34
+Trump (2nd term),-0.9,15.0,33,-1.4,15.0,35,-1.8,14.0,34
+Reagan (benchmark),-1.1,4.0,50,,,0,0.0,9.0,51
+FDR (benchmark),10.2,7.0,50,,,0,,,0
+"Attlee, UK (benchmark)",,,0,,,0,8.3,19.0,50

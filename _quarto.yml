@@ -22,7 +22,7 @@ website:
             href: dashboards/etf/index.qmd
           - text: Flu Vaccine Efficacy
             href: dashboards/flu-vaccine/index.qmd
-          - text: Socialism
+          - text: Toward Government or Markets?
             href: dashboards/socialism/index.qmd
           - text: Christian Denominations
             href: dashboards/christian-denominations/index.qmd
