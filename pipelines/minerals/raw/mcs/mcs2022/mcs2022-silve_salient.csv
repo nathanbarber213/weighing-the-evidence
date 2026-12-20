@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_Mine_t,USprod_Refinery_Primary_t,USprod_Refinery_Secondary_t,Imports_t,Exports_t,Consump_t,Price_Bullion_dtoz,Stocks_Industry_t,Stocks_Treasury_t,Stocks_COMEX_t,Employment_num,NIR_pct
+MCS2022,Silver,2017,1030,1420,490,5040,157,6400,17.08,150,498,7570,1050,76
+MCS2022,Silver,2018,934,1420,632,4840,603,5790,15.73,170,498,9150,982,73
+MCS2022,Silver,2019,981,1420,643,4770,220,6290,16.24,52,498,9860,1000,74
+MCS2022,Silver,2020,1030,1420,640,6740,140,8260,20.58,60,498,12330,1180,80
+MCS2022,Silver,2021,1000,1400,650,6500,160,8000,25,60,498,11000,1500,79

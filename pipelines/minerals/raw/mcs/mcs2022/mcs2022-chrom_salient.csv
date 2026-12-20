@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_Mine_kt,USprod_Recycling_kt,Imports_kt,Exports_kt,Shipments_Gov_kt,Consump_Reported_kt,Consump_Apparent_kt,Price_Ore_dt,Price_Ferrrochromium_dt,Price_Metal_dt,Stocks_kt,NIR_pct
+MCS2022,Chromium,2017,0,152,634,256,8,516,541,259,2547,9675,6,72
+MCS2022,Chromium,2018,0,139,651,212,4,459,583,279,2549,11344,5,76
+MCS2022,Chromium,2019,0,135,530,149,4,480,520,248,2094,10393,5,73
+MCS2022,Chromium,2020,0,116,457,111,5,379,465,179,1878,7931,6,75
+MCS2022,Chromium,2021,0,120,590,120,5,360,590,210,2400,7500,6,80

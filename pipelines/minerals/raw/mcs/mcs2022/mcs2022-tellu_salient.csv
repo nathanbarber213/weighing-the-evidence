@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_t,Imports_t,Exports_t,Consump_t,Price_dkg,Stocks_t,NIR_pct
+MCS2022,Tellurium,2017,W,163,2,W,38,W,>95
+MCS2022,Tellurium,2018,W,192,4,W,74,W,>95
+MCS2022,Tellurium,2019,W,59,1,W,60,W,>95
+MCS2022,Tellurium,2020,W,12,Less than 1/2 unit.,W,56,W,>95
+MCS2022,Tellurium,2021,W,22,2,W,68,W,>95

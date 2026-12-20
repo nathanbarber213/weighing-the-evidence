@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_FeSi2_Si_kt,Imports_FeSi2_kt,Imports_Si_kt,Exports_FeSi2_kt,Exports_Si_kt,Consump_FeSi2_Si_kt,Price_FeSi2_50_ctslb,Price_FeSi2_75_ctslb,Price_Si_ctslb,Stocks_FeSi2_Si_kt,NIR_FeSi2_pct,NIR_Si_pct,NIR_Tot_pct
+MCS2022,Silicon,2017,415,147,136,11,71,616,94.47,86.88,116.56,26,<50,<50,33
+MCS2022,Silicon,2018,430,140,116,12,45,637,104.24,107.58,134.15,19,<50,<50,32
+MCS2022,Silicon,2019,310,127,124,8,40,517,102.35,89.15,105.7,15,<50,<50,40
+MCS2022,Silicon,2020,277,140,97,4,31,481,103.38,87.4,96.84,12,>50,<50,42
+MCS2022,Silicon,2021,310,120,93,7,57,459,110,140,140,11,<50,<50,32

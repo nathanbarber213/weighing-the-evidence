@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_ZrO2_t,Imports_ZrO2_t,Imports_Zr_unwrought_t,Imports_Zr_wrought_t,Imports_Hf_unwrought_t,Exports_Zr_ore_t,Exports_Zr_unwrought_t,Exports_Zr_wrought_t,Consump_ZrO2_t,Price_dt_Zircon_AU,Price_dt_Zircon_CN,Price_dt_Zircon_import,Price_dt_Zr_CN,Price_dt_Hf_unwrought,NIR_pct_Zr_ore,NIR_pct_HF
+MCS2022,Zirconium and Hafnium,2017,50000,24300,899,282,113,31500,627,972,50000,975,1295,916,12,900,E,NA
+MCS2022,Zirconium and Hafnium,2018,100000,26400,1880,282,42,77500,556,1150,100000,NA,1625,1290,13,840,E,NA
+MCS2022,Zirconium and Hafnium,2019,20000,22600,1820,289,32,40500,897,816,"<10,000",NA,1585,1490,14,780,E,NA
+MCS2022,Zirconium and Hafnium,2020,20000,15600,2030,302,16,12200,664,830,30000,NA,1415,1380,6,750,<25,NA
+MCS2022,Zirconium and Hafnium,2021,20000,18000,560,250,16,12000,550,770,30000,NA,1780,1340,8,830,<25,NA

@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_Shipments_t,Imports_t,Exports_t,Shipments_Gov_t,Consump_Apparent_t,Consump_Reported_Ore_t,Price_Alloy_dkg,Stocks_Ore_t,NIR_pct
+MCS2022,Beryllium,2017,150,60,38,2,179,160,640,30,16
+MCS2022,Beryllium,2018,165,67,30,0,202,170,590,30,18
+MCS2022,Beryllium,2019,160,49,37,0,167,160,620,35,4
+MCS2022,Beryllium,2020,165,48,25,3,196,170,620,30,16
+MCS2022,Beryllium,2021,170,52,27,7,200,170,610,30,16

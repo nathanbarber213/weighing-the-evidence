@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,Extracted_mcm,Withdrawn_mcm,Grade-A-Salesmcm,Imports_mcm,Exports_mcm,Consump_mcm,NIR_pct
+MCS2022,Helium,2017,81,22,103,19,74,48,E
+MCS2022,Helium,2018,76,22,98,8,66,40,E
+MCS2022,Helium,2019,72,17,89,7,56,40,E
+MCS2022,Helium,2020,76,7,83,7,50,40,E
+MCS2022,Helium,2021,71,6,77,9,46,40,E

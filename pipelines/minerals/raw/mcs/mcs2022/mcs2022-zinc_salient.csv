@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_Ores_kt,USprod_Refined_kt,Imports_Ores_kt,Imports_Refined_kt,Exports_Ores_kt,Exports_Refined_kt,Shipments_Gov_kt,Consump_Refined_kt,Price_ctslb,Price_LME_ctslb,Stocks_Refined_kt,Employment_Mine_Mill_num,Employment_Smelter_num,NIR_Ores_pct,NIR_Refined_pct
+MCS2022,Zinc,2017,774,132,7,729,682,33,0,829,139.3,131.2,114,2420,240,E,84
+MCS2022,Zinc,2018,824,116,Less than 1/2 unit.,775,806,23,0,868,141,132.7,119,2630,250,E,87
+MCS2022,Zinc,2019,753,115,Less than 1/2 unit.,830,792,5,0,939,124.1,115.6,116,2470,250,E,88
+MCS2022,Zinc,2020,718,180,3,700,546,2,0,878,110.8,102.7,120,2360,220,E,79
+MCS2022,Zinc,2021,740,220,8,700,580,5,0,920,145,136,110,2400,220,E,76

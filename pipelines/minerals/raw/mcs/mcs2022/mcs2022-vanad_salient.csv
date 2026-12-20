@@ -1,0 +1,6 @@
+﻿DataSource,Commodity,Year,USprod_Mine-mill_t,Imports_Al-V_t,Imports_Residue_t,Imports_FeV_t,Imports_Oxide_t,Imports_Chem_t,Imports_Metal_t,Imports_Ore_t,Imports_V2O5_t,Exports_Al-V_t,Exports_Residue_t,Exports_FeV_t,Exports_Oxide_t,Exports_Metal_t,Exports_Ore_t,Exports_V2O5_t,Consump_Apprnt_t,Consump_Rprtd_t,Price_V2O5_dlb,Stocks_t,NIR_pct
+MCS2022,Vanadium,2017,0,288,4530,2810,148,607,54,2,3400,132,322,229,148,59,37,126,10800,4670,7.61,227,100
+MCS2022,Vanadium,2018,0,281,5020,2970,98,515,28,590,4600,90,287,575,53,39,29,563,12400,5640,16.4,250,100
+MCS2022,Vanadium,2019,460,222,3780,2280,105,201,45,192,3620,29,354,295,750,27,170,423,8850,4840,12.2,257,95
+MCS2022,Vanadium,2020,17,101,60,1350,67,211,Less than 1/2 unit,4,1670,13,159,165,51,1,164,50,2860,5010,6.7,269,99
+MCS2022,Vanadium,2021,0,40,100,2000,25,360,1,4,2000,100,260,120,270,2,200,14,3600,4500,8.2,260,100
