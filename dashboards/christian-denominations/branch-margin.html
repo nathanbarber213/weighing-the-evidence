@@ -1,7 +1,7 @@
 <style>
 #branch-margin{position:absolute;left:0;overflow:hidden;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s;box-sizing:border-box}
 #branch-margin .bm-title{position:absolute;right:14px;text-align:right;font:600 12px/1.3 system-ui,sans-serif;color:#6b6b66;width:calc(100% - 28px)}
-#branch-margin .bm-trunk{position:absolute;width:2px;background:linear-gradient(to top,#b9b4a8,#d6d2c8)}
+#branch-margin .bm-trunk{position:absolute;width:2px;background:linear-gradient(to bottom,#b9b4a8,#d6d2c8)}
 #branch-margin .bm-ev{position:absolute;right:34px;text-align:right;font:11px/1.35 system-ui,sans-serif;color:#7a776f}
 #branch-margin .bm-ev b{display:block;font-size:13px;color:#4f4c45}
 #branch-margin .bm-ev i{display:block;font-style:normal;color:#5e5b54;font-weight:600}
@@ -14,7 +14,7 @@ body.quarto-dark #branch-margin .bm-dot{border-color:#222}
 <div id="branch-margin" aria-label="Timeline of how these traditions branched"></div>
 <script>
 (() => {
-  // oldest first; drawn bottom (oldest) to top (newest)
+  // oldest first; drawn top (oldest) to bottom (newest)
   const EV = [
     ["c. 30", "The first church", "Jerusalem", "Jesus' followers gather after Pentecost; one church for its first millennium, despite earlier breaks such as the Oriental churches after 451.", "#8a8a85"],
     ["1054", "Eastern Orthodox and Roman Catholic", "Great Schism", "Mutual excommunications between Rome and Constantinople over papal authority and the Filioque clause.", "#9b6a2f"],
@@ -55,12 +55,12 @@ body.quarto-dark #branch-margin .bm-dot{border-color:#222}
     box.style.top = top + "px"; box.style.width = gutter + "px"; box.style.height = height + "px";
     box.innerHTML = "";
     const add = (cls, css, html = "") => { const e = document.createElement("div"); e.className = cls; Object.assign(e.style, css); e.innerHTML = html; box.appendChild(e); return e; };
-    add("bm-title", {top: "0px"}, "How these traditions branched<br><span style='font-weight:400'>newest at the top, oldest at the bottom</span>");
+    add("bm-title", {top: "0px"}, "How these traditions branched<br><span style='font-weight:400'>oldest at the top, newest at the bottom</span>");
     const trunkX = gutter - 22, y0 = 70, y1 = height - 40;
     add("bm-trunk", {left: trunkX - 1 + "px", top: y0 + "px", height: (y1 - y0) + "px"});
     const step = (y1 - y0) / EV.length;
     EV.forEach(([yr, name, from, why, col], i) => {
-      const y = y1 - (i + 0.5) * step;                       // index 0 (oldest) at the bottom
+      const y = y0 + (i + 0.5) * step;                       // index 0 (oldest) at the top
       add("bm-dot", {left: trunkX - 5.5 + "px", top: y - 5.5 + "px", background: col});
       add("bm-twig", {left: trunkX - 12 + "px", top: y + "px", width: "8px"});
       const e = add("bm-ev", {width: Math.max(120, gutter - 60) + "px"}, `<b>${yr}</b><i>${name}</i>${from}. ${why}`);
