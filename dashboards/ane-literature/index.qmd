@@ -304,13 +304,13 @@ lang = ane.language.value_counts()
 l_opts, l_ans = pick_options(lang.index[0], ["Sumerian", "Egyptian", "Ugaritic", "Akkadian"])
 yr = lambda y: f"{-y:,} BCE" if y < 0 else f"{y} CE"
 print(quiz([
-  dict(type="number", q=f"Of the {n} parallels on this page, in how many do most scholars think the older text influenced the Bible, directly or through shared tradition?",
+  dict(type="number", q=f"This page pairs {n} Bible passages with similar, older texts from Mesopotamia, Egypt, Canaan and the Hittites, such as the flood in Genesis and the flood in the Epic of Gilgamesh. In how many of the {n} pairs do most scholars think the older text influenced the Bible, directly or indirectly?",
        min=0, max=n, step=1, answer=older, tolerance=2, target="Map of connections",
        explain=f"{older} of {n}. In the rest, most scholars see a shared tradition with no clear direction."),
-  dict(type="number", q=f"In how many of the {n} has a scholar argued the influence ran the other way, from the Bible to the other text?",
+  dict(type="number", q=f"In how many of those {n} pairs has a published scholar argued the influence ran the other way, from the Bible (or its tradition) to the other text?",
        min=0, max=n, step=1, answer=rev, tolerance=1, target="Map of connections",
        explain=f"{rev}: {rev_titles}. Each is a minority view; switch \"Arrows show\" on the map to see them."),
-  dict(type="choice", q="Which parallel scores strongest on this page's 1–5 scale?", options=s_opts, answer=s_ans, target="How strong is each parallel?",
+  dict(type="choice", q="Which of these pairs is the closest match, sharing the most specific wording and details?", options=s_opts, answer=s_ans, target="How strong is each parallel?",
        explain=f"{top.title}, scored {top.strength} of 5. {top.summary}"),
   dict(type="choice", q="Which of these texts is the oldest?", options=o_opts, answer=o_ans, target="Timeline of dates",
        explain=f"{oldest.title}: proposed dates for when it was written run from about {yr(oldest.earliest)} to {yr(oldest.latest)}."),
