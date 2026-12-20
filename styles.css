@@ -52,3 +52,9 @@
 .standing-majority{background:#2a5fa8;color:#fff}
 .standing-minority{background:#f3d9c9;color:#7a3a12}
 .standing-historical{background:#e4e4e0;color:#555}
+
+/* Raw Materials of New Energy */
+.mineral-card{border:1px solid #e3e3df;border-radius:8px;padding:.8rem 1rem;margin:.6rem 0}
+.mineral-head{font-size:1.15rem;margin-bottom:.3rem}
+.mineral-card .uses{margin:.3rem 0 .6rem;padding-left:1.1rem}
+.mineral-card h5{font-size:.95rem;margin:.8rem 0 .2rem}

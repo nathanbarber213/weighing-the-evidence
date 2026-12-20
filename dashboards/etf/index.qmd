@@ -1,9 +1,13 @@
 ---
-title: "ETF Explorer"
+title: "ETF Trading Tools"
 description: "Volatility forecasts, driver sensitivities and a trade planner for 12 copper, lithium, uranium and grid ETFs, plus a test of whether public demand data predicts their returns."
 categories: [Finance]
 date: 2026-12-20
 ---
+
+::: {.callout-tip appearance="simple"}
+For the long-run view of the minerals themselves (prices back to 1900, world production and the technologies that use them) see [Raw Materials of New Energy](../minerals/index.qmd). This page keeps the short-term tools for trading the related funds.
+:::
 
 ::: {.callout-note appearance="simple"}
 **Question this explores:** Can public data (prices, commodity drivers, government demand statistics) tell you where copper, lithium and uranium funds go next? And if not, what can it still tell you about pricing and sizing an order?

@@ -1,0 +1,11 @@
+{
+ "refreshed_at": "2026-12-20T18:46:20Z",
+ "sources": [
+  "USGS Data Series 140 (historical statistics)",
+  "USGS Mineral Commodity Summaries 2025 and 2026 data releases",
+  "World Bank Commodity Price Data (Pink Sheet)",
+  "US CPI-U (BLS)"
+ ],
+ "note": "29 minerals; prices in 2025 dollars; World Bank monthly data through 2026-11.",
+ "failed_downloads": 0
+}

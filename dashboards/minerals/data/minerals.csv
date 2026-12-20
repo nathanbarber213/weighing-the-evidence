@@ -1,0 +1,30 @@
+mineral,name,unit,world_series,recent_price_series,price_link_year,world_link_year
+lithium,Lithium,metric tons (t) lithium,world production (lithium content),"Price, annual average-real, battery-grade lithium carbonate, dollars per metric ton",2021.0,2021.0
+cobalt,Cobalt,metric tons (t) cobalt content,world mine production,"Price, average, dollars per pound: U.S. spot, cathode",2021.0,2021.0
+nickel,Nickel,metric tons (t) nickel content,world production,World Bank Nickel price,2019.0,2019.0
+graphite,Graphite (natural),metric tons (t) gross weight,world production,"Price, average unit value of imports, dollars per metric ton at foreign ports: Flake",2022.0,2022.0
+manganese,Manganese,metric tons (t) manganese content,world production,"Price, average, manganese content, cost, insurance, and freight, China, dollars per metric ton unit",2022.0,2022.0
+vanadium,Vanadium,metric tons (t) vanadium content,world production,"Price, average, vanadium pentoxide, dollars per pound",2022.0,2022.0
+beryllium,Beryllium,metric tons (t) beryllium content,world mine production,"Price, annual average unit value, beryllium-copper master alloy, dollars per kilogram of contained beryllium",2021.0,2021.0
+tungsten,Tungsten,metric tons (t) tungsten content,world production,"Price, concentrate, average in-warehouse Rotterdam, dollars per dry metric ton unit of tungsten trioxide",2019.0,2019.0
+niobium,Niobium,metric tons (t) niobium content,world mine production,"Price, average unit value, ferroniobium, dollars per kilogram",,2021.0
+helium,Helium,metric tons (t) helium content,world production,,,
+hafnium,Hafnium,metric tons (t) hafnium content,,"Price: Hafnium, unwrought, dollars per kilogram",2021.0,
+zirconium,Zirconium,metric tons (t) gross weight,world production,"Price: Zirconium, sponge, ex-works China, dollars per kilogram",2021.0,2021.0
+rare-earths,Rare earths,metric tons (t) rare-earth oxide equivalent,world production,"Price, average, dollars per kilogram: Neodymium-praseodymium (NdPr) oxide, 99% minimum",2020.0,2020.0
+copper,Copper,metric tons (t) copper content,world production,World Bank Copper price,2020.0,2020.0
+aluminum,Aluminum,metric tons (t) aluminum content,world production,World Bank Aluminum price,2021.0,2021.0
+silver,Silver,metric tons (t) silver content,world production,World Bank Silver price,2021.0,2021.0
+silicon,Silicon,metric tons (t) silicon content,world production,"Price, average, cents per pound of silicon: Silicon metal",2022.0,2022.0
+tellurium,Tellurium,metric tons (t) tellurium content,world production,"Price, annual average, dollars per kilogram: United States",2020.0,2020.0
+gallium,Gallium,metric tons (t) gallium content,world production,"Price, average unit value of imports, dollars per kilogram",2021.0,2021.0
+germanium,Germanium,metric tons (t) germanium content,world production,"Price, annual average, dollars per kilogram: Germanium metal",2022.0,2020.0
+indium,Indium,metric tons (t) indium content,world production,"Price, annual average, dollars per kilogram: U.S. warehouse, free on board",2022.0,2022.0
+tantalum,Tantalum,metric tons (t) tantalum content,world production,"Price, tantalite, annual average, dollars per kilogram of tantalum oxide (Ta2O5) content",2022.0,2022.0
+molybdenum,Molybdenum,metric tons (t) molybdenum content,world production,"Price, average, dollars per kilogram",2022.0,2022.0
+chromium,Chromium,metric tons (t) chromium content,world production,"Price: Chromite ore (gross weight), dollars per metric ton",2022.0,2022.0
+tin,Tin,metric tons (t) tin content,world production,World Bank Tin price,2021.0,2021.0
+zinc,Zinc,metric tons (t) zinc content,world production,World Bank Zinc price,2022.0,2022.0
+iron-ore,Iron ore,metric tons (t) gross weight,world production,"World Bank Iron ore, cfr spot price",2021.0,2021.0
+iron-and-steel,Steel,metric tons (t),world production,"Producer price index, steel mill products (1982=100)",,2021.0
+cement,Cement,metric tons (t) gross weight,world production,"Price, average mill unit value, dollars per metric ton",2021.0,2021.0
