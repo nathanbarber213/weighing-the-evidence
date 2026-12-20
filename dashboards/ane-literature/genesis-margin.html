@@ -55,7 +55,9 @@ body.quarto-dark #ane-margin-pick button[aria-pressed=true]{color:#bbb}
     const top = (head ? head.offsetHeight : 60) + 24;
     const r = main.getBoundingClientRect();
     box.style.top = top + "px";
-    box.style.width = Math.max(0, r.left + scrollX) + "px";
+    const w = r.left + scrollX;
+    box.style.display = w < 170 ? "none" : "";
+    box.style.width = Math.max(0, w) + "px";
     box.style.height = Math.max(0, r.bottom + scrollY - top) + "px";
     draw();
   }

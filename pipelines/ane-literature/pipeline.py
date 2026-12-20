@@ -5,6 +5,8 @@ Sources (pipelines/ane-literature/sources/, hand-curated with a source link on e
   datings.csv    date ranges per text and per scholarly camp (negative years = BCE)
   parallels.csv  one row per proposed parallel between an ANE text and a Hebrew Bible text, scored 1-5
   elements.csv   point-by-point comparison for each parallel
+  directions.csv scholarly views on the direction of influence for each parallel (one row per view,
+                 exactly one marked "majority"), with who holds it and a source
 This script checks the files, then writes them to dashboards/ane-literature/data/ together with
 order.csv: for each parallel and each dating camp of the biblical text, which text came first.
 """
@@ -19,14 +21,19 @@ from common import record_refresh, source_dir, write_csv  # noqa: E402
 NAME = "ane-literature"
 STRENGTH = {1: "Common theme", 2: "Shared motif", 3: "Close parallel", 4: "Specific correspondence", 5: "Likely direct use"}
 CAMPS = ["Traditional", "Mainstream critical", "Alternative scholarly"]
+VIEWS = {"older_to_bible_direct": "Older text → Bible (direct use)",
+         "older_to_bible_indirect": "Older tradition → Bible (indirect)",
+         "shared_tradition": "Shared tradition (neither copied the other)",
+         "bible_first": "Biblical text or tradition came first"}
+STANDING = ["majority", "minority", "historical"]
 
 
 def load():
     src = source_dir(NAME)
-    return [pd.read_csv(src / f) for f in ("texts.csv", "datings.csv", "parallels.csv", "elements.csv")]
+    return [pd.read_csv(src / f) for f in ("texts.csv", "datings.csv", "parallels.csv", "elements.csv", "directions.csv")]
 
 
-def check(texts, dat, par, el):
+def check(texts, dat, par, el, dirs):
     ids = set(texts.id)
     errors = []
     errors += [f"dating for unknown text {t}" for t in set(dat.text_id) - ids]
@@ -37,6 +44,11 @@ def check(texts, dat, par, el):
     bible = set(texts[texts.corpus == "Hebrew Bible"].id)
     errors += [f"{t}: missing camp {c}" for t in bible for c in CAMPS[:2] if not ((dat.text_id == t) & (dat.camp == c)).any()]
     errors += [f"parallel {p} has no elements" for p in set(par.id) - set(el.parallel_id)]
+    errors += [f"direction for unknown parallel {p}" for p in set(dirs.parallel_id) - set(par.id)]
+    errors += [f"{r.parallel_id}: unknown view {r.view}" for r in dirs.itertuples() if r.view not in VIEWS]
+    errors += [f"{r.parallel_id}: unknown standing {r.standing}" for r in dirs.itertuples() if r.standing not in STANDING]
+    nmaj = dirs[dirs.standing == "majority"].groupby("parallel_id").size()
+    errors += [f"parallel {p} needs exactly one majority view" for p in par.id if nmaj.get(p, 0) != 1]
     if errors:
         raise SystemExit("Data problems:\n  " + "\n  ".join(errors))
 
@@ -59,15 +71,23 @@ def order(par, dat):
 
 
 def main():
-    texts, dat, par, el = load()
-    check(texts, dat, par, el)
+    texts, dat, par, el, dirs = load()
+    check(texts, dat, par, el, dirs)
     par["strength_label"] = par.strength.map(STRENGTH)
+    dirs["view_label"] = dirs.view.map(VIEWS)
+    major = dirs[dirs.standing == "majority"].set_index("parallel_id")
+    par["main_view"] = par.id.map(major.view)
+    par["main_view_label"] = par.id.map(major.view_label)
+    par["bible_first_argued"] = par.id.isin(dirs[dirs.view == "bible_first"].parallel_id)
+    # could the biblical text be older? not if the older text is attested before the earliest date any camp gives it
+    bmin = dat.groupby("text_id").from_year.min()
+    par["older_attested_first"] = par.ane_by < par.bible_text.map(bmin)
     deg = pd.concat([par.ane_text, par.bible_text]).value_counts()
     texts["links"] = texts.id.map(deg).fillna(0).astype(int)
     span = dat[dat.camp != "Still copied"].groupby("text_id").agg(earliest=("from_year", "min"), latest=("to_year", "max"))
     texts = texts.join(span, on="id")
     for df, f in [(texts, "texts.csv"), (dat, "datings.csv"), (par, "parallels.csv"), (el, "elements.csv"),
-                  (order(par, dat), "order.csv")]:
+                  (order(par, dat), "order.csv"), (dirs, "directions.csv")]:
         write_csv(df, NAME, f)
     record_refresh(NAME, ["Hand-curated texts, dates and parallels with a source link on every row (sources/*.csv)"],
                    note=f"{len(texts)} texts, {len(par)} parallels, {len(el)} compared elements.")

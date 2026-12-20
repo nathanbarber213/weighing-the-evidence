@@ -44,3 +44,11 @@
 .case-against { background: #fbf0ec; }
 .parallel-card .sources a { margin-right: .3rem; }
 @media (max-width: 700px) { .case-grid { grid-template-columns: 1fr; } }
+
+.direction-box{border-left:3px solid #2a5fa8;padding:.4rem .8rem;margin:.8rem 0;background:rgba(42,95,168,.05)}
+.direction-box ul{margin:.3rem 0 .2rem;padding-left:1.1rem}
+.direction-box li{margin-bottom:.35rem}
+.standing{font-size:.72rem;padding:1px 6px;border-radius:9px;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em}
+.standing-majority{background:#2a5fa8;color:#fff}
+.standing-minority{background:#f3d9c9;color:#7a3a12}
+.standing-historical{background:#e4e4e0;color:#555}
