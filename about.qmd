@@ -7,7 +7,7 @@ toc: false
 
 Friends and family often bring me questions: about vaccines, politics, faith, energy, money. It isn't because I'm an expert in all of those. It's because I can usually find reliable sources and I try hard to keep my own bias out of the answer. I don't always manage that, but I try.
 
-Around the time I started this site I read about the idea of a "living paper" for the age of AI: a piece of research that isn't frozen on the day it's published, but keeps updating as new data and new arguments come in. That matched how these questions actually work. The answer to "does the flu shot work?" depends on this year's season; "what's happening to lithium?" changes every month.
+Around the time I started this site I read about [Paper2Agent](https://arxiv.org/abs/2509.06917), a project from Stanford researchers that turns static research papers into interactive AI agents you can question and put to work. It got me thinking about research for the age of AI as something living: not frozen on the day it's published, but interactive, and updated as new data and new arguments come in. That matched how these questions actually work. The answer to "does the flu shot work?" depends on this year's season; "what's happening to lithium?" changes every month.
 
 So when someone asks me something, or a question catches my interest enough to research it, I try to turn the answer into a living paper here, in the form of a dashboard. Each one is built to stay current and to be explored rather than just read:
 
