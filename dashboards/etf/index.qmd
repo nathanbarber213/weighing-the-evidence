@@ -109,6 +109,7 @@ vol_hist.length === 0 ? pending("The forecast-vs-actual chart") : (() => {
     {date: new Date(d.date), series: "HAR", v: d.har},
     {date: new Date(d.date), series: "GARCH", v: d.garch}]);
   return Plot.plot({
+    width: Math.min(width, 900),
     height: 300, y: {label: "Annualized volatility", tickFormat: pct0, grid: true}, x: {label: null},
     color: {legend: true, domain: ["Realized", "HAR", "GARCH"], range: ["#c3c2b7", "#2a78d6", "#eb6834"]},
     marks: [Plot.line(rows, {x: "date", y: "v", stroke: "series", strokeWidth: d => d.series === "Realized" ? 1.5 : 2}),
@@ -158,6 +159,7 @@ drivers_hist.length === 0 ? pending("The sensitivity history chart") : (() => {
   const NAMES = {SPY: "Stocks", UUP: "Dollar", CPER: "Copper", SRUUF: "Uranium"};
   const rows = drivers_hist.filter(d => d.ticker === dt).map(d => ({...d, date: new Date(d.date), driver: NAMES[d.factor]}));
   return Plot.plot({
+    width: Math.min(width, 900),
     height: 280, y: {label: "Rolling one-year beta", grid: true}, x: {label: null},
     color: {legend: true, domain: Object.values(NAMES), range: COLORS},
     marks: [Plot.ruleY([0]), Plot.line(rows, {x: "date", y: "beta", stroke: "driver"}),
@@ -176,6 +178,7 @@ Two baskets stand in for demand from the end users of copper and uranium: grid a
 demand_baskets.length === 0 ? pending("The theme-return chart") : (() => {
   const rows = demand_baskets.map(d => ({date: new Date(d.date), basket: d.basket === "grid" ? "Grid equipment" : "Nuclear build", v: Math.exp(d.cum) - 1}));
   return Plot.plot({
+    width: Math.min(width, 900),
     height: 280, y: {label: "Return beyond the S&P 500", tickFormat: "+.0%", grid: true}, x: {label: null},
     color: {legend: true, range: COLORS},
     marks: [Plot.ruleY([0]), Plot.line(rows, {x: "date", y: "v", stroke: "basket"}),

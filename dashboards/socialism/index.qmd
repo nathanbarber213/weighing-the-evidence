@@ -40,6 +40,7 @@ Size-weighted average of about 100 randomly drawn actions per administration. Th
 
 ```{ojs}
 Plot.plot({
+    width: Math.min(width, 900),
   height: 380, marginLeft: 50, marginBottom: 70, insetBottom: 18, insetTop: 14,
   x: {domain: order, label: null, tickRotate: -25},
   y: {label: "Size-weighted score", grid: true},
@@ -64,6 +65,7 @@ direction = by_admS.flatMap(d => [
   {administration: d.administration, direction: "No change", n: d.no_change},
   {administration: d.administration, direction: "Toward government", n: d.toward_government}])
 Plot.plot({
+    width: Math.min(width, 900),
   height: 330, marginBottom: 70,
   x: {domain: order, label: null, tickRotate: -25},
   y: {label: "Share of sampled actions (%)", grid: true, percent: true},
@@ -80,6 +82,7 @@ TYPES = [["executive_orders", "Executive orders (president alone)"], ["agency_ru
 byType = by_type.filter(d => shown(d.administration)).flatMap(d => TYPES.filter(([k]) => d[k] != null).map(([k, label]) =>
   ({administration: d.administration, type: label, score: d[k], n: d[k + "_n"], moved: d[k + "_moved"]})))
 Plot.plot({
+    width: Math.min(width, 900),
   height: 340, marginBottom: 60,
   fx: {domain: order, label: null, tickRotate: -20, padding: 0.15},
   x: {axis: null, domain: TYPES.map(t => t[1])},

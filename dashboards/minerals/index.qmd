@@ -65,8 +65,8 @@ Each dot links a mineral to a technology group; bigger dots mean the mineral is 
   const rows = tmap.filter(t => show.includes(t.group));
   const mins = [...new Set(GROUPS.flatMap(g => rows.filter(r => r.group === g).sort((a, b) => b.weight - a.weight).map(r => r.mineral)))];
   return Plot.plot({
-    width: Math.min(width, 900), height: 40 + mins.length * 19, marginLeft: 130, marginTop: 70,
-    x: {domain: GROUPS.filter(g => show.includes(g)), axis: "top", label: null, tickRotate: -18},
+    width: Math.min(width, 900), height: 40 + mins.length * 19, marginLeft: width < 600 ? 100 : 130, marginTop: width < 600 ? 80 : 70,
+    x: {domain: GROUPS.filter(g => show.includes(g)), axis: "top", label: null, tickRotate: width < 600 ? -45 : -18, tickFormat: g => width < 600 ? SHORT[g] : g},
     y: {domain: mins, label: null, tickFormat: id => nameOf.get(id) ?? id},
     r: {domain: [1, 3], range: [4, 9]},
     marks: [
@@ -160,7 +160,7 @@ Inputs.table(summ.filter(d => groupsOf(d.mineral).some(g => show.includes(g))), 
   header: {name: "Mineral", groups: "Used in", world_cagr_10: "Output growth, last 10 yrs (/yr)", world_cagr_prev: "Output growth, 20 yrs before (/yr)",
            price_vs_2015: "Real price vs 2015", price_vs_2000: "Real price vs 2000", top_country: "Top producer", top_share: "Its share", price_year: "Price through"},
   format: {groups: g => g.split("|").map(x => SHORT[x] ?? x).join(", "), world_cagr_10: v => v == null ? "–" : sp1(v), world_cagr_prev: v => v == null ? "–" : sp1(v),
-           price_vs_2015: v => v == null ? "–" : sp0(v), price_vs_2000: v => v == null ? "–" : sp0(v), top_share: v => v == null ? "–" : pct0(v), top_country: v => v ?? "–"},
+           price_vs_2015: v => v == null ? "–" : sp0(v), price_vs_2000: v => v == null ? "–" : sp0(v), top_share: v => v == null ? "–" : pct0(v), top_country: v => v ?? "–", price_year: v => v ?? "–"},
   sort: "world_cagr_10", reverse: true, rows: 30, select: false, width: {name: 110, groups: 150}
 })
 ```

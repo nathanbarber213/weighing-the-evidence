@@ -74,11 +74,11 @@ popColor = d3.scaleSequentialLog([0.02, 35], d3.interpolateRgb("rgb(232,224,201)
 ```
 
 ```{ojs}
-viewof xk = Inputs.select(axisOptions, {label: "X-axis", width: 480, value: "openness"})
-viewof yk = Inputs.select(axisOptions, {label: "Y-axis", width: 480, value: "diffusion"})
-viewof sk = Inputs.select(new Map([...axisOptions, ["% of U.S. Christians", "population"]]), {label: "Dot size", width: 480, value: "context"})
+viewof xk = Inputs.select(axisOptions, {label: "X-axis", width: Math.min(480, width), value: "openness"})
+viewof yk = Inputs.select(axisOptions, {label: "Y-axis", width: Math.min(480, width), value: "diffusion"})
+viewof sk = Inputs.select(new Map([...axisOptions, ["% of U.S. Christians", "population"]]), {label: "Dot size", width: Math.min(480, width), value: "context"})
 viewof cmode = Inputs.radio(new Map([["Theological leaning", "lean"], ["% of U.S. Christians", "pop"]]), {label: "Color", value: "lean"})
-viewof track = Inputs.select(["None", ...denoms.map(d => d.denomination)], {label: "Track", width: 320, value: "Roman Catholic"})
+viewof track = Inputs.select(["None", ...denoms.map(d => d.denomination)], {label: "Track", width: Math.min(320, width), value: "Roman Catholic"})
 viewof opts = Inputs.checkbox(["Show labels", "Show internal diversity", "Distinctive view"], {value: ["Show labels"]})
 timeActive = isTime(xk, resid) || isTime(yk, resid) || isTime(sk, resid)
 viewof yr = Inputs.range([1950, 2024], {label: "Year", step: 1, value: 2024})
@@ -118,7 +118,7 @@ halo = tracked && opts.includes("Show internal diversity") ? (() => {
 })() : null
 ends = k => (resid && FACTOR_OF[k] ? "relative to its factor: " : "") + AXES.get(k)
 Plot.plot({
-  width: 900, height: 600, marginLeft: 40, marginBottom: 46, marginTop: 30,
+  width: Math.min(width, 900), height: Math.max(380, Math.min(600, width * 0.75)), marginLeft: 40, marginBottom: 46, marginTop: 30,
   x: {domain: [0, 100], label: ends(xk), labelAnchor: "center", labelOffset: 38, grid: true, ticks: [0, 25, 50, 75, 100]},
   y: {domain: [0, 100], label: ends(yk), labelAnchor: "center", grid: true, ticks: [0, 25, 50, 75, 100]},
   marks: [
@@ -161,9 +161,9 @@ SETN = new Map([["Open to general revelation", "openness"], ["Horizontal moralit
   ["Inclusivist", "excl"], ["Realized eschatology", "escha"], ["Engaged with the world", "sect"], ["Egalitarian on women", "women"],
   ["Corporate / sacramental", "indiv"], ["High-context", "context"], ["Fast / decentralized", "diffusion"], ["Continuationist", "spirit"], ["God as companion", "godRel"]])
 setName = k => [...SETN].find(([, v]) => v === k)[0]
-viewof sA = Inputs.select(SETN, {label: "Set A", width: 320, value: "openness"})
-viewof sB = Inputs.select(SETN, {label: "Set B", width: 320, value: "diffusion"})
-viewof sC = Inputs.select(SETN, {label: "Set C", width: 320, value: "godJust"})
+viewof sA = Inputs.select(SETN, {label: "Set A", width: Math.min(320, width), value: "openness"})
+viewof sB = Inputs.select(SETN, {label: "Set B", width: Math.min(320, width), value: "diffusion"})
+viewof sC = Inputs.select(SETN, {label: "Set C", width: Math.min(320, width), value: "godJust"})
 viewof cut = Inputs.range([30, 70], {label: "Cutoff", step: 1, value: 50})
 viewof vyr = Inputs.range([1950, 2024], {label: "Year", step: 1, value: 2024})
 ```
@@ -227,11 +227,11 @@ order = ["openness", "excl", "godJust", "moral", "escha", "sect", "women", "indi
 NICE = ({openness: "Openness", excl: "Inclusivist", godJust: "God defends marginalized", moral: "Horizontal morality", escha: "Realized eschatology",
   sect: "Engaged", women: "Egalitarian", indiv: "Corporate", context: "High-context", diffusion: "Fast diffusion", spirit: "Continuationist", godRel: "God as companion"})
 Plot.plot({
-  width: 720, height: 640, marginLeft: 150, marginBottom: 120, padding: 0.03,
+  width: Math.min(width, 720), height: Math.min(640, width * 0.9), marginLeft: width < 500 ? 110 : 150, marginBottom: width < 500 ? 105 : 120, padding: 0.03,
   x: {domain: order, label: null, tickRotate: -40, tickFormat: k => NICE[k]}, y: {domain: order, label: null, tickFormat: k => NICE[k]},
   color: {type: "diverging", scheme: "RdBu", domain: [-1, 1], legend: true, label: "Correlation"},
   marks: [Plot.cell(corrLong, {x: "a", y: "b", fill: "v", tip: true, title: d => `${NICE[d.a]} × ${NICE[d.b]}: r = ${d.v}`}),
-          Plot.text(corrLong, {x: "a", y: "b", text: d => d.v.toFixed(2), fontSize: 8, fill: d => Math.abs(d.v) > 0.6 ? "white" : "black"})]
+          width >= 600 ? Plot.text(corrLong, {x: "a", y: "b", text: d => d.v.toFixed(2), fontSize: 8, fill: d => Math.abs(d.v) > 0.6 ? "white" : "black"}) : null]
 })
 ```
 

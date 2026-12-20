@@ -20,6 +20,20 @@ PAGES = {"lithium": "Lithium", "cobalt": "Cobalt", "nickel": "Nickel", "graphite
 LABEL = {"rare-earths": "Rare earths (neodymium)", "iron-ore": "Iron ore (hematite)", "uranium": "Uranium (uraninite)",
          "iron-and-steel": "Steel", "cement": "Cement"}
 
+def api(params):
+    """English Wikipedia API with polite retries (it answers 429 or an HTML page when rate-limited)."""
+    for i in range(5):
+        r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30,
+                         params={**params, "format": "json", "maxlag": 5})
+        try:
+            if r.status_code == 200:
+                return r.json()
+        except ValueError:
+            pass
+        time.sleep(5 * (i + 1))
+    raise RuntimeError(f"Wikipedia API failed: HTTP {r.status_code}")
+
+
 def strip(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).strip()
 
@@ -31,16 +45,17 @@ def main():
         if mid in meta and (OUT / meta[mid]["file"]).exists():
             continue
         try:
-            s = requests.get(f"https://en.wikipedia.org/api/rest_v1/page/summary/{title.replace(' ', '_')}", headers=UA, timeout=30).json()
-            orig = (s.get("originalimage") or {}).get("source")
-            if not orig:
+            q = api({"action": "query", "titles": title, "prop": "pageimages", "piprop": "name", "redirects": 1})
+            page = next(iter(q["query"]["pages"].values()))
+            fname = page.get("pageimage")
+            if not fname:
                 print("no image", mid); continue
-            fname = requests.utils.unquote(orig.split("/")[-1])
-            info = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
-                "action": "query", "titles": f"File:{fname}", "prop": "imageinfo", "iiprop": "url|extmetadata",
-                "iiurlwidth": 300, "format": "json"}).json()
-            page = next(iter(info["query"]["pages"].values()))
-            ii = page["imageinfo"][0]; em = ii.get("extmetadata", {})
+            # the English Wikipedia API also answers for files hosted on Commons
+            info = api({"action": "query", "titles": f"File:{fname}", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 300})
+            fp = next(iter(info["query"]["pages"].values()))
+            if "imageinfo" not in fp:
+                print("no imageinfo", mid, fname); continue
+            ii = fp["imageinfo"][0]; em = ii.get("extmetadata", {})
             lic = em.get("LicenseShortName", {}).get("value", "")
             if not re.search(r"CC|Public domain|PD", lic, re.I):
                 print("skip license", mid, lic); continue
@@ -48,7 +63,10 @@ def main():
             ext = Path(thumb.split("?")[0]).suffix.lower() or ".jpg"
             if ext not in (".jpg", ".jpeg", ".png", ".webp"):
                 ext = ".png"
-            img = requests.get(thumb, headers=UA, timeout=60)
+            for i in range(4):
+                img = requests.get(thumb, headers=UA, timeout=60)
+                if img.status_code == 200: break
+                time.sleep(5 * (i + 1))
             img.raise_for_status()
             (OUT / f"{mid}{ext}").write_bytes(img.content)
             meta[mid] = {"file": f"{mid}{ext}", "label": LABEL.get(mid, title), "title": fname,
@@ -58,7 +76,7 @@ def main():
             print("ok", mid, lic)
         except Exception as e:
             print("FAIL", mid, repr(e)[:120])
-        time.sleep(0.5)
+        time.sleep(2)
     meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False))
 
 if __name__ == "__main__":

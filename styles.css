@@ -58,3 +58,25 @@
 .mineral-head{font-size:1.15rem;margin-bottom:.3rem}
 .mineral-card .uses{margin:.3rem 0 .6rem;padding-left:1.1rem}
 .mineral-card h5{font-size:.95rem;margin:.8rem 0 .2rem}
+
+
+/* Phones and tablets */
+main code { overflow-wrap: anywhere; white-space: normal !important; word-break: break-word; }
+main .cell-output-display { max-width: 100%; overflow-x: auto; }
+html, body { overflow-x: hidden; }
+@media (max-width: 767.98px) {
+  .stat-tiles { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .stat-tile .value { font-size: 1.35rem; }
+  .stat-tile { padding: .55rem .7rem; }
+  .case-grid { grid-template-columns: 1fr; }
+  .side-table { font-size: .82rem; }
+  .ve-legend { font-size: .8rem; }
+  .parallel-card, .mineral-card { padding: .6rem .7rem; }
+  h1.title { font-size: 1.75rem; }
+  form[class^="oi-"], form[class*=" oi-"] { width: 100% !important; max-width: 100%; }
+  form[class^="oi-"] select, form[class^="oi-"] input[type=range] { max-width: 100%; }
+}
+@media (max-width: 420px) {
+  .stat-tiles { grid-template-columns: 1fr; }
+}
+.parallel-card, .mineral-card { overflow-x: auto; }

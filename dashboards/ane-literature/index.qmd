@@ -69,16 +69,16 @@ Older texts on the left, biblical texts on the right, each column in order of th
 
 ```{ojs}
 {
-  const W = Math.min(width, 900), rowH = 26;
+  const W = Math.min(width, 900), narrow = W < 640, rowH = narrow ? 24 : 26;
   const ane = texts.filter(d => d.corpus !== "Hebrew Bible").sort((a, b) => a.earliest - b.earliest);
   const bib = texts.filter(d => d.corpus === "Hebrew Bible").sort((a, b) => bibFrom(a.id) - bibFrom(b.id));
   const H = Math.max(ane.length, bib.length) * rowH + 40;
-  const xL = 245, xR = W - 230;
+  const xL = narrow ? Math.round(W * 0.4) : 245, xR = narrow ? Math.round(W * 0.6) : W - 230;
   const yL = new Map(ane.map((d, i) => [d.id, 30 + i * rowH * (Math.max(ane.length, bib.length) / ane.length)]));
   const yR = new Map(bib.map((d, i) => [d.id, 30 + i * rowH * (Math.max(ane.length, bib.length) / bib.length)]));
-  const svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).style("font", "12px var(--bs-body-font-family, sans-serif)").style("max-width", "100%");
+  const svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).style("font", `${narrow ? 10 : 12}px var(--bs-body-font-family, sans-serif)`).style("max-width", "100%");
   svg.append("text").attr("x", xL).attr("y", 14).attr("text-anchor", "end").attr("font-weight", 700).text("Ancient Near East");
-  svg.append("text").attr("x", xR).attr("y", 14).attr("font-weight", 700).text(`Hebrew Bible · ${camp}`);
+  svg.append("text").attr("x", xR).attr("y", 14).attr("font-weight", 700).text(narrow ? "Hebrew Bible" : `Hebrew Bible · ${camp}`);
   const rev = dirMode !== "Most scholars' view";
   const defs = svg.append("defs");
   const arrow = (id, col, rev, size = 12) => defs.append("marker").attr("id", id).attr("viewBox", "0 0 10 10").attr("refX", 9).attr("refY", 5)
@@ -109,9 +109,10 @@ Older texts on the left, biblical texts on the right, each column in order of th
       .append("title").text(`${d.title}\n${d.summary}`);
   };
   const g = svg.append("g");
-  const short = t => { t = t.split(" (")[0]; return t.length > 26 ? t.slice(0, 25) + "…" : t; };
-  ane.forEach(d => node(g, d, xL, yL.get(d.id), "end", `${short(d.title)} · ${yr(d.earliest)}`));
-  bib.forEach(d => node(g, d, xR, yR.get(d.id), "start", `${yr(bibFrom(d.id))} · ${short(d.title)}`));
+  const n = narrow ? Math.max(10, Math.floor((xL - 16) / 5.4)) : 26;
+  const short = t => { t = t.split(" (")[0]; return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+  ane.forEach(d => node(g, d, xL, yL.get(d.id), "end", narrow ? short(d.title) : `${short(d.title)} · ${yr(d.earliest)}`));
+  bib.forEach(d => node(g, d, xR, yR.get(d.id), "start", narrow ? short(d.title) : `${yr(bibFrom(d.id))} · ${short(d.title)}`));
   return svg.node();
 }
 ```
@@ -148,9 +149,9 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
     {y: "title", x1: d => d.from_year === d.to_year ? d.from_year - 8 : d.from_year, x2: d => d.from_year === d.to_year ? d.to_year + 8 : d.to_year,
      dy, stroke: color, strokeWidth: 5, strokeLinecap: "round", strokeOpacity: d => d.t.corpus === "Hebrew Bible" && d.camp !== camp ? 0.45 : 1}));
   return Plot.plot({
-    width: Math.min(width, 1000), height: order.length * 24 + 60, marginLeft: 290, marginRight: 20,
-    x: {domain: [-2400, -100], grid: true, label: null, tickFormat: yr},
-    y: {domain: order, label: null, tickFormat: t => t.length > 42 ? t.slice(0, 41) + "…" : t},
+    width: Math.min(width, 1000), height: order.length * 24 + 60, marginLeft: width < 600 ? 120 : 290, marginRight: 20,
+    x: {domain: [-2400, -100], grid: true, label: width < 600 ? "Years BCE" : null, tickFormat: width < 600 ? (v => -v) : yr, ticks: width < 600 ? 4 : undefined},
+    y: {domain: order, label: null, tickFormat: t => { const n = width < 600 ? 20 : 42; t = width < 600 ? t.split(" (")[0] : t; return t.length > n ? t.slice(0, n - 1) + "…" : t; }},
     marks: [
       Plot.ruleY([bib[0].title], {dy: -12, stroke: "#52514e", strokeWidth: 0.5}),
       ...marks,
@@ -175,11 +176,12 @@ html`<div class="ve-legend">
 {
   const rows = shownPar.slice().sort((a, b) => b.strength - a.strength || a.title.localeCompare(b.title));
   return Plot.plot({
-    width: Math.min(width, 900), height: rows.length * 26 + 50, marginLeft: 380, marginRight: 150,
-    x: {domain: [0, 5], ticks: [1, 2, 3, 4, 5], label: "Strength (1 = common theme, 5 = likely direct use) →", grid: true},
-    y: {domain: rows.map(d => d.title), label: null, tickFormat: t => t.length > 60 ? t.slice(0, 59) + "…" : t},
+    width: Math.min(width, 900), height: rows.length * (width < 600 ? 40 : 26) + 50, marginLeft: width < 600 ? 8 : 380, marginRight: width < 600 ? 20 : 150, marginTop: width < 600 ? 22 : 20,
+    x: {domain: [0, 5], ticks: [1, 2, 3, 4, 5], label: width < 600 ? "Strength →" : "Strength (1 = common theme, 5 = likely direct use) →", grid: true},
+    y: {domain: rows.map(d => d.title), label: null, axis: width < 600 ? null : "left", tickFormat: t => t.length > 60 ? t.slice(0, 59) + "…" : t},
     marks: [
-      Plot.barX(rows, {y: "title", x: "strength", fill: d => strColor(d.strength), insetTop: 4, insetBottom: 4}),
+      Plot.barX(rows, {y: "title", x: "strength", fill: d => strColor(d.strength), insetTop: width < 600 ? 16 : 4, insetBottom: 4}),
+      width < 600 ? Plot.text(rows, {y: "title", x: 0, text: d => `${d.title}${orderOf(d.id) === "Ancient Near East text first" ? "" : " *"}`, dy: -11, textAnchor: "start", fill: "currentColor", fontSize: 10.5}) :
       Plot.text(rows, {y: "title", x: "strength", text: d => `${d.strength_label}${orderOf(d.id) === "Ancient Near East text first" ? "" : " *"}`, dx: 6, textAnchor: "start", fill: "#52514e", fontSize: 11}),
       Plot.tip(rows, Plot.pointerY({y: "title", x: "strength", title: d => `${d.title}\n${d.types.replaceAll("|", ", ")}\n${d.summary}`}))
     ]
@@ -192,7 +194,7 @@ html`<div class="ve-legend">
 ### Side by side {#side-by-side}
 
 ```{ojs}
-viewof pick = Inputs.select(par.map(d => d.id), {label: "Parallel", value: "flood_gilg", format: id => par.find(d => d.id === id).title, width: 520})
+viewof pick = Inputs.select(par.map(d => d.id), {label: "Parallel", value: "flood_gilg", format: id => par.find(d => d.id === id).title, width: Math.min(520, width)})
 ```
 
 ```{ojs}
