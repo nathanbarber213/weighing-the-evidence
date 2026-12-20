@@ -31,7 +31,7 @@ AXES = new Map([
   ["indiv", "Individual / Revivalist → Corporate / Sacramental"],
   ["moral", "Vertical morality → Horizontal morality"],
   ["context", "Low-context worship → High-context worship"],
-  ["openness", "Revelation closed → General revelation authoritative"],
+  ["openness", "Scripture alone (sola scriptura) → Scripture with reason and experience"],
   ["diffusion", "Diffusion slow / centralized → Diffusion fast / decentralized"],
   ["godRel", "God as judge / lawgiver → God as companion / relational"],
   ["godJust", "God as guardian of order → God as defender of the marginalized"],
@@ -159,7 +159,7 @@ ${tracked ? html`<p style="margin-top:.6rem"><b>${tracked.name}.</b> ${tracked.n
 Pick three axes. A tradition is "in" a set when its score is at or above the cutoff. Dashed outlines are within 5 points of a cutoff, so their placement is fragile. Only openness and diffusion have a time series; every other axis is held fixed.
 
 ```{ojs}
-SETN = new Map([["Open to general revelation", "openness"], ["Horizontal morality", "moral"], ["God defends the marginalized", "godJust"],
+SETN = new Map([["Scripture with reason and experience", "openness"], ["Horizontal morality", "moral"], ["God defends the marginalized", "godJust"],
   ["Inclusivist", "excl"], ["Realized eschatology", "escha"], ["Engaged with the world", "sect"], ["Egalitarian on women", "women"],
   ["Corporate / sacramental", "indiv"], ["High-context", "context"], ["Fast / decentralized", "diffusion"], ["Continuationist", "spirit"], ["God as companion", "godRel"]])
 setName = k => [...SETN].find(([, v]) => v === k)[0]
@@ -226,7 +226,7 @@ Correlation between axes across the 15 traditions, 2024 scores. Values near ±1 
 ```{ojs}
 corrLong = correlations.flatMap(r => [...AXES.keys()].filter(k => k in r).map(k => ({a: r.axis, b: k, v: r[k]})))
 order = ["openness", "excl", "godJust", "moral", "escha", "sect", "women", "indiv", "context", "diffusion", "spirit", "godRel"]
-NICE = ({openness: "Openness", excl: "Inclusivist", godJust: "God defends marginalized", moral: "Horizontal morality", escha: "Realized eschatology",
+NICE = ({openness: "Scripture + reason/experience", excl: "Inclusivist", godJust: "God defends marginalized", moral: "Horizontal morality", escha: "Realized eschatology",
   sect: "Engaged", women: "Egalitarian", indiv: "Corporate", context: "High-context", diffusion: "Fast diffusion", spirit: "Continuationist", godRel: "God as companion"})
 Plot.plot({
   width: Math.min(width, 720), height: Math.min(640, width * 0.9), marginLeft: width < 500 ? 110 : 150, marginBottom: width < 500 ? 105 : 120, padding: 0.03,
@@ -267,9 +267,11 @@ How scored: based on the density of unexplained ritual in a typical Sunday servi
 
 Key observation: this axis correlates with but is not identical to the individual/corporate axis. Reformed (PCA) churches can be doctrinally very explicit (low-context in content) while using moderate liturgical structure.
 
-### Revelation: Closed ↔ Open
+### Scripture Alone ↔ Scripture with Reason and Experience
 
-This axis tracks how much authority a tradition grants to general revelation – reason, conscience, scientific consensus, moral intuition, lived experience – as an input that can reshape how scripture is interpreted. At the closed end, scripture is self-interpreting. At the open end, reason and experience function as genuine second sources.
+This axis tracks how much authority a tradition grants to general revelation – reason, conscience, scientific consensus, moral intuition, lived experience – as an input that can reshape how scripture is interpreted. At one end is *sola scriptura* ("scripture alone"), the Reformation principle that scripture is the only infallible authority and interprets itself. At the other, reason and experience function as genuine second sources beside scripture, as in the Methodist "Wesleyan Quadrilateral" (scripture, tradition, reason and experience), which still keeps scripture first. Elsewhere on this page the axis is called "openness" for short.
+
+Catholic and Orthodox traditions reject *sola scriptura* but pair scripture with church tradition and teaching authority rather than with reason and experience, which this axis does not measure. Their scores reflect only how far reason and experience shape interpretation (for Catholics, rising after Vatican II), so they sit toward the middle rather than at either end.
 
 How scored: based on formal doctrinal commitments (e.g. the Wesleyan Quadrilateral vs. Westminster's Scripture-interprets-Scripture principle) and historical record of which traditions permitted doctrinal change based on extra-scriptural reasoning.
 
@@ -428,14 +430,14 @@ print(quiz([
   dict(type="choice", q="Which of these traditions holds the largest share of U.S. Christians?", options=b_opts, answer=b_ans, target="Dashboard",
        explain=f"{big}: about {d.loc[big,'pop_share']:.0f}% (Pew). Set \"Dot size\" to \"% of U.S. Christians\" in the chart to compare them all."),
   dict(type="choice", q=f"From {y0} to {y1}, which tradition moved furthest toward letting sources beyond scripture, such as science, conscience or lived experience, shape how scripture is interpreted?", options=o_opts, answer=o_ans, target="Dashboard",
-       explain=f"{op_top}: up {op[op_top]:.0f} points on the page's 0–100 Revelation scale (closed to open). Drag the Year slider to watch the mainline churches move together."),
+       explain=f"{op_top}: up {op[op_top]:.0f} points on the page's 0–100 scale from scripture alone to scripture with reason and experience. Drag the Year slider to watch the mainline churches move together."),
   dict(type="choice", q=f"Over the same years, did Southern Baptists move toward that position or away from it?", options=["Toward it", "Little change", "Away from it"],
        answer=["Toward it", "Little change", "Away from it"].index(sbc_dir), target="Dashboard",
        explain=f"{sbc_dir}: {'down' if sbc < 0 else 'up'} {abs(sbc):.0f} points, reflecting the conservative resurgence of the 1980s, which reaffirmed scripture alone as the final authority. {int((op > 2).sum())} of {len(op)} traditions moved the other way."),
   dict(type="choice", q="Whose speed at spreading change through its churches rose the most?",
        hint="Fast diffusion means no central authority slows change down.", options=f_opts, answer=f_ans, target="Dashboard",
        explain=f"{df_top}: up {df[df_top]:.0f} points, with no denominational structure to slow new ideas or practices."),
-  dict(type="number", q="How much of all the variation across the twelve axes does the familiar liberal-vs-conservative divide explain?",
+  dict(type="number", q="This page compares the traditions on twelve measures. What share of their differences comes down to the familiar liberal–conservative divide?",
        min=0, max=100, step=1, unit="%", answer=round(f1), tolerance=8, target="How the axes relate",
        explain=f"About {f1:.0f}%. The rest is mostly institutional form (liturgical and centralized vs. informal) and experiential spirit, which cut across left and right."),
 ], title="Test your instincts first?",
