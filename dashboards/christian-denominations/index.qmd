@@ -1,6 +1,6 @@
 ---
-title: "Beyond Liberal and Conservative"
-subtitle: "How U.S. Christian traditions really differ, and how they branched"
+title: "Where Christians Really Differ"
+subtitle: "Is liberal vs. conservative the whole story? Fifteen U.S. traditions, and how they branched"
 description: "Fifteen U.S. Christian traditions mapped on twelve axes (revelation, morality, worship, God-image, women's ordination and more), grouped into three broad factors, with openness and diffusion tracked from 1950 to 2024."
 categories: [Theology]
 date: 2026-12-20
