@@ -5,6 +5,7 @@ description: "Dates, shared structures, wording and motifs linking about thirty 
 categories: [Theology]
 date: 2026-12-20
 include-after-body: genesis-margin.html
+resources: [margin-texts.js]
 ---
 
 ::: {.callout-note appearance="simple"}

@@ -1,43 +1,67 @@
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew&family=Noto+Sans+Cuneiform&family=Noto+Sans+Ugaritic&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap">
 <style>
-#genesis-margin{position:absolute;left:0;top:90px;overflow:hidden;pointer-events:none;user-select:none;z-index:0;
-  direction:rtl;text-align:right;font-family:"Noto Serif Hebrew","SBL Hebrew","Ezra SIL","Times New Roman",serif;
-  color:#d4d4d0;white-space:nowrap;padding-right:28px;box-sizing:border-box;
-  -webkit-mask-image:linear-gradient(to left,#000 35%,transparent 100%);mask-image:linear-gradient(to left,#000 35%,transparent 100%)}
-#genesis-margin div{line-height:1.55}
-body.quarto-dark #genesis-margin{color:#3a3f47}
-@media (max-width:1100px){#genesis-margin{display:none}}
+#ane-margin{position:absolute;left:0;overflow:hidden;z-index:0;box-sizing:border-box;padding:0 28px 0 14px;color:#cfcfca;pointer-events:none;user-select:none}
+#ane-margin .ane-lines div{line-height:1.5;overflow-wrap:anywhere}
+#ane-margin-pick{pointer-events:auto;font:12px/1.4 system-ui,sans-serif;color:#8a8a85;margin-bottom:14px;direction:ltr;text-align:left}
+#ane-margin-pick button{all:unset;cursor:pointer;margin-right:10px;border-bottom:1px solid transparent}
+#ane-margin-pick button[aria-pressed=true]{color:#555;border-bottom-color:#999}
+#ane-margin-pick button:focus-visible{outline:2px solid #2a78d6}
+#ane-margin-src{font-size:11px;color:#a5a5a0;margin-top:4px}
+body.quarto-dark #ane-margin{color:#3b4048}
+body.quarto-dark #ane-margin-pick button[aria-pressed=true]{color:#bbb}
+@media (max-width:1100px){#ane-margin{display:none}}
 </style>
-<div id="genesis-margin" aria-hidden="true" lang="he"></div>
+<div id="ane-margin">
+  <div id="ane-margin-pick" role="group" aria-label="Script shown in the margin"></div>
+  <div class="ane-lines" aria-hidden="true"></div>
+</div>
+<script src="margin-texts.js"></script>
 <script>
 (() => {
-  const v = [
-    "בראשית ברא אלהים את השמים ואת הארץ",
-    "והארץ היתה תהו ובהו וחשך על פני תהום ורוח אלהים מרחפת על פני המים",
-    "ויאמר אלהים יהי אור ויהי אור",
-    "וירא אלהים את האור כי טוב ויבדל אלהים בין האור ובין החשך",
-    "ויקרא אלהים לאור יום ולחשך קרא לילה ויהי ערב ויהי בקר יום אחד",
-    "ויאמר אלהים יהי רקיע בתוך המים ויהי מבדיל בין מים למים",
-    "ויעש אלהים את הרקיע ויבדל בין המים אשר מתחת לרקיע ובין המים אשר מעל לרקיע ויהי כן",
-    "ויקרא אלהים לרקיע שמים ויהי ערב ויהי בקר יום שני",
-    "ויאמר אלהים יקוו המים מתחת השמים אל מקום אחד ותראה היבשה ויהי כן",
-    "ויקרא אלהים ליבשה ארץ ולמקוה המים קרא ימים וירא אלהים כי טוב"
-  ];
-  const box = document.getElementById("genesis-margin");
+  const T = window.MARGIN_TEXTS, box = document.getElementById("ane-margin");
+  const pick = box.querySelector("#ane-margin-pick"), wrap = box.querySelector(".ane-lines");
   document.body.appendChild(box);
-  v.forEach((t, i) => {            // line 1 largest, each line smaller
-    const d = document.createElement("div");
-    d.textContent = t;
-    d.style.fontSize = (40 * Math.pow(0.86, i)).toFixed(1) + "px";
-    d.style.opacity = (1 - i * 0.05).toFixed(2);
-    box.appendChild(d);
-  });
-  const fit = () => {             // fill exactly the white gutter left of the content
+  let cur = "hebrew";
+  try { cur = localStorage.getItem("ane-margin") || cur; } catch (e) {}
+  if (!T[cur]) cur = "hebrew";
+  for (const [k, t] of Object.entries(T)) {
+    const b = document.createElement("button");
+    b.textContent = t.label; b.dataset.k = k;
+    b.onclick = () => { cur = k; try { localStorage.setItem("ane-margin", k); } catch (e) {} draw(); };
+    pick.appendChild(b);
+  }
+  const src = document.createElement("div"); src.id = "ane-margin-src"; pick.appendChild(src);
+
+  function draw() {
+    const t = T[cur];
+    pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === cur));
+    src.textContent = t.source;
+    wrap.lang = {hebrew: "he", akkadian: "akk", sumerian: "sux", ugaritic: "uga", egyptian: "egy"}[cur];
+    wrap.style.direction = t.dir; wrap.style.textAlign = t.dir === "rtl" ? "right" : "left";
+    wrap.style.fontFamily = t.font;
+    wrap.innerHTML = "";
+    const limit = box.clientHeight;
+    // first line largest, shrinking line by line to a floor; the text repeats if the page outlasts it
+    for (let i = 0; wrap.offsetHeight < limit && i < 5000; i++) {
+      const d = document.createElement("div");
+      d.textContent = t.lines[i % t.lines.length];
+      d.style.fontSize = Math.max(15, 42 * Math.pow(0.9, i)).toFixed(1) + "px";
+      wrap.appendChild(d);
+    }
+  }
+  function fit() {
     const main = document.querySelector("main") || document.querySelector("#quarto-content");
-    box.style.width = Math.max(0, main.getBoundingClientRect().left + window.scrollX) + "px";
     const head = document.querySelector("header");
-    box.style.top = ((head ? head.offsetHeight : 60) + 28) + "px";
-  };
-  fit(); addEventListener("resize", fit); addEventListener("load", fit);
+    const top = (head ? head.offsetHeight : 60) + 24;
+    const r = main.getBoundingClientRect();
+    box.style.top = top + "px";
+    box.style.width = Math.max(0, r.left + scrollX) + "px";
+    box.style.height = Math.max(0, r.bottom + scrollY - top) + "px";
+    draw();
+  }
+  let pend; const refit = () => { clearTimeout(pend); pend = setTimeout(fit, 150); };
+  addEventListener("resize", refit); addEventListener("load", fit);
+  new ResizeObserver(refit).observe(document.querySelector("main") || document.body);
+  fit();
 })();
 </script>
