@@ -1,0 +1,72 @@
+name: Run a dashboard pipeline
+
+# Reusable: runs one pipeline, commits its new data to main if anything changed,
+# and reports whether it did so the caller can publish the site.
+on:
+  workflow_call:
+    inputs:
+      dashboard:
+        description: Folder name under dashboards/ whose data/ the pipeline writes
+        required: true
+        type: string
+      command:
+        description: Command that runs the pipeline, from the repo root
+        required: true
+        type: string
+      requirements:
+        description: Extra requirements file for this pipeline
+        required: false
+        type: string
+        default: ""
+    secrets:
+      FRED_API_KEY:
+        required: false
+      EIA_API_KEY:
+        required: false
+    outputs:
+      changed:
+        description: "true if the pipeline changed the dashboard's data"
+        value: ${{ jobs.run.outputs.changed }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r pipelines/requirements.txt
+          if [ -n "${{ inputs.requirements }}" ]; then pip install -r "${{ inputs.requirements }}"; fi
+
+      - name: Run pipeline
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: ${{ inputs.command }}
+
+      - name: Commit new data
+        id: commit
+        run: |
+          git add "dashboards/${{ inputs.dashboard }}/data"
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh ${{ inputs.dashboard }} data"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi

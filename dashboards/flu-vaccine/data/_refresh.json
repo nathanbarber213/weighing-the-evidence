@@ -1,0 +1,8 @@
+{
+ "refreshed_at": "2026-12-20T14:00:05Z",
+ "sources": [
+  "CDC US Flu VE Network and published interim estimates (sources/seasons.csv)",
+  "CDC FluView weighted ILI via Delphi Epidata API"
+ ],
+ "note": "Weekly flu activity is added on the first pipeline run."
+}

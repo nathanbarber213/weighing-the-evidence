@@ -1,0 +1,14 @@
+---
+title: "Dashboards"
+description: "Interactive tools for exploring the data behind contested questions."
+toc: false
+listing:
+  contents: "*/index.qmd"
+  type: grid
+  grid-columns: 2
+  sort: "title"
+  categories: true
+  fields: [title, description, categories]
+---
+
+Each dashboard comes with its data sources, its methods, and a note on where the evidence is weakest or open to interpretation.

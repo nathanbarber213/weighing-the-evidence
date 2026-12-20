@@ -1,0 +1,32 @@
+---
+title: "Weighing the Evidence"
+subtitle: "Data first, then the argument."
+toc: false
+listing:
+  - id: dashboards
+    contents: dashboards/*/index.qmd
+    type: grid
+    grid-columns: 2
+    sort: "title"
+    fields: [title, description, categories]
+  - id: posts
+    contents: posts
+    type: default
+    sort: "date desc"
+    max-items: 5
+    fields: [date, title, description]
+---
+
+Contested questions in theology, politics, health and money get argued from conclusions backward. This site tries to go the other way: lay out the data, show the methods, flag where reasonable people disagree, and let readers check the work.
+
+## Dashboards
+
+::: {#dashboards}
+:::
+
+## Recent posts
+
+::: {#posts}
+:::
+
+[All posts →](blog.qmd)

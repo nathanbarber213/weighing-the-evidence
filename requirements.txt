@@ -1,0 +1,3 @@
+# Needed to render the site (each dashboard page reads its CSVs with pandas)
+jupyter
+pandas

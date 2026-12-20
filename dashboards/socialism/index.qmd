@@ -1,0 +1,168 @@
+---
+title: "Socialism"
+description: "A rubric for scoring how far a government action moves the economy toward government or toward markets, applied to random samples of actions from six administrations, with Reagan and FDR as benchmarks."
+categories: [Politics]
+date: 2026-12-20
+---
+
+::: {.callout-note appearance="simple"}
+**Question this explores:** When "socialist" is used as a label for a president's record, how much do the actions an administration actually takes move the economy toward government or collective control, or toward markets and private control?
+:::
+
+```{python}
+import sys; sys.path.insert(0, "../..")
+from site_helpers import load, refreshed
+from IPython.display import Markdown
+ojs_define(actions=load("actions.csv"), by_adm=load("by_administration.csv"),
+           by_type=load("by_action_type.csv"), by_cong=load("by_congress_control.csv"))
+Markdown(refreshed())
+```
+
+## Dashboard
+
+```{ojs}
+order = by_adm.map(d => d.administration)
+signed = v => v == null ? "n/a" : (v > 0 ? "+" : "") + v.toFixed(1)
+```
+
+### Overall score by administration
+
+Size-weighted average of about 100 randomly drawn actions per administration. The scale runs from −100 (toward markets) to +100 (toward government). Grey bars are the historical benchmarks.
+
+```{ojs}
+Plot.plot({
+  height: 360, marginLeft: 50, marginBottom: 50,
+  x: {domain: order, label: null, tickRotate: -20},
+  y: {label: "Size-weighted score", grid: true},
+  marks: [
+    Plot.barY(by_adm, {x: "administration", y: "size_weighted_avg", fill: d => d.group === "Modern" ? "#2a78d6" : "#898781"}),
+    Plot.text(by_adm.filter(d => d.size_weighted_avg >= 0), {x: "administration", y: "size_weighted_avg", text: d => signed(d.size_weighted_avg), dy: -8}),
+    Plot.text(by_adm.filter(d => d.size_weighted_avg < 0), {x: "administration", y: "size_weighted_avg", text: d => signed(d.size_weighted_avg), dy: 10}),
+    Plot.ruleY([0]),
+    Plot.tip(by_adm, Plot.pointerX({x: "administration", y: "size_weighted_avg",
+      title: d => `${d.administration} (${d.years})\nSize-weighted ${signed(d.size_weighted_avg)} · simple average ${signed(d.avg_score)}\n${d.actions_scored} actions scored`}))
+  ]
+})
+```
+
+### Which way did each action point?
+
+Most sampled actions are routine and move the economy neither way.
+
+```{ojs}
+direction = by_adm.flatMap(d => [
+  {administration: d.administration, direction: "Toward markets", n: d.toward_markets},
+  {administration: d.administration, direction: "No change", n: d.no_change},
+  {administration: d.administration, direction: "Toward government", n: d.toward_government}])
+Plot.plot({
+  height: 320, marginBottom: 50,
+  x: {domain: order, label: null, tickRotate: -20},
+  y: {label: "Actions", grid: true},
+  color: {legend: true, domain: ["Toward markets", "No change", "Toward government"], range: ["#eb6834", "#e1e0d9", "#2a78d6"]},
+  marks: [Plot.barY(direction, {x: "administration", y: "n", fill: "direction", order: ["Toward markets", "No change", "Toward government"], tip: true})]
+})
+```
+
+### Who acted: executive orders, agency rules or laws
+
+```{ojs}
+TYPES = [["executive_orders", "Executive orders (president alone)"], ["agency_rules", "Agency rules"], ["laws", "Laws (Congress + president)"]]
+byType = by_type.flatMap(d => TYPES.filter(([k]) => d[k] != null).map(([k, label]) =>
+  ({administration: d.administration, type: label, score: d[k], n: d[k + "_n"], moved: d[k + "_moved"]})))
+Plot.plot({
+  height: 340, marginBottom: 60,
+  fx: {domain: order, label: null, tickRotate: -20, padding: 0.15},
+  x: {axis: null, domain: TYPES.map(t => t[1])},
+  y: {label: "Size-weighted score", grid: true},
+  color: {legend: true, domain: TYPES.map(t => t[1]), range: ["#2a78d6", "#eb6834", "#52514e"]},
+  marks: [
+    Plot.barY(byType, {fx: "administration", x: "type", y: "score", fill: "type",
+      title: d => `${d.administration} · ${d.type}\n${signed(d.score)} (${d.moved} of ${d.n} moved)`, tip: true}),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+Reagan has no agency-rule sample and FDR is scored on executive orders only (see Limitations).
+
+### Who controlled Congress
+
+Size-weighted scores when the president's party held both chambers (unified), one (split) or neither (divided). Modern administrations only.
+
+```{ojs}
+Inputs.table(by_cong, {
+  columns: ["congress_control", "president", "laws_size_weighted", "laws_scored", "eos_size_weighted", "rules_size_weighted", "all_size_weighted", "all_scored"],
+  header: {congress_control: "Congress", president: "President", laws_size_weighted: "Laws", laws_scored: "Laws scored",
+           eos_size_weighted: "Exec. orders", rules_size_weighted: "Agency rules", all_size_weighted: "All actions", all_scored: "All scored"},
+  format: {laws_size_weighted: signed, eos_size_weighted: signed, rules_size_weighted: signed, all_size_weighted: signed},
+  select: false
+})
+```
+
+### Explore every scored action
+
+```{ojs}
+viewof adm = Inputs.select(["All", ...order], {label: "Administration"})
+viewof typ = Inputs.select(["All", "Executive order", "Significant rule", "Law"], {label: "Type"})
+viewof dir = Inputs.radio(["All", "Toward government", "No change", "Toward markets"], {label: "Direction", value: "All"})
+filtered = actions.filter(d => (adm === "All" || d.administration === adm) && (typ === "All" || d.type === typ) && (dir === "All" || d.direction === dir))
+viewof q = Inputs.search(filtered, {placeholder: "Search actions…"})
+short = n => d => d && d.length > n ? html`<span title=${d}>${d.slice(0, n - 1)}…</span>` : d
+Inputs.table(q, {
+  columns: ["action", "administration", "type", "score", "source"],
+  header: {action: "Action", administration: "Administration", date: "Date", type: "Type", score: "Score", scope: "Scope",
+           classification: "Classification", what_it_does: "What it does", source: "Source"},
+  format: {source: d => d ? html`<a href=${d} target="_blank" rel="noopener">link</a>` : "", score: signed,
+           action: short(46)},
+  rows: 15
+})
+```
+
+Hover over a shortened title to see it in full. The search box also matches each action's summary.
+
+[Download every scored action with all rubric scores (actions.csv)](data/actions.csv)
+
+## Definitions
+
+The rubric follows the standard technical distinction: socialism is defined mainly by collective or government ownership and control of production, and communism additionally by the abolition of private property and a classless, stateless end goal. Taxes, safety-net programs and regulation are scored as moves along the spectrum, not as socialism in themselves.
+
+| # | Criterion | Question | −4 | +4 |
+|---|---|---|---|---|
+| 1 | Ownership | Does it move productive assets between private hands and public, worker or community ownership? | Privatizes a whole sector | Full public or collective ownership |
+| 2 | Private property | Does it widen or narrow owners' rights over productive property? | Strongly expands owners' rights | Abolishes private productive property |
+| 3 | Control of production | Who decides what is produced and how? | Removes all worker and government say | Government or workers run production |
+| 4 | Planning vs markets | Does it add or remove rules, prices, mandates or trade barriers? | Removes most regulation in a sector | A central plan replaces markets |
+| 5 | Distribution | Does it shift income toward need or toward market earnings? | Ends major safety-net programs | Distribution by need replaces market income |
+| 6 | Pluralism | Does it strengthen or weaken elections, courts, press, oversight? | Major expansion of rights or checks | Single-party rule |
+| 7 | End goal | What long-term aim does it state? | Minimize government | A classless, stateless society |
+| S | Scope (0–4) | How much of the economy does it touch? (size weight only) | 0 technical | 4 whole economy |
+
+**Overall score:** weighted average of criteria 1–7 (weights 20/15/10/15/15/10/15), scaled to −100…+100. Bands: below −40 strongly market-expanding, −40 to −10 market-leaning, −10 to +10 neutral, +10 to +40 interventionist, +40 to +60 socialist-leaning, +60 and above socialist (communist if the private-property, pluralism and end-goal markers average 75 or more).
+
+## Data sources
+
+- **Executive orders and significant final rules:** Federal Register API (rules flagged significant under EO 12866).
+- **Public laws:** each Congress's list of public laws (govinfo.gov / Congress.gov). Purely ceremonial laws were skipped.
+- **Benchmarks:** Reagan and FDR executive-order titles from Wikipedia's lists and the American Presidency Project; Reagan laws from Congress.gov.
+- Every action in the table links to its source document.
+
+## Methods and assumptions
+
+- **Sample, not cherry-picked:** about 100 actions per administration (33 executive orders, 34–35 significant rules, 34 laws), drawn at random with fixed seeds (20261218–20261223), so anyone can redraw the same sample. The "sample draw" column in the data gives each item's position.
+- **Rules were partly drawn in blocks:** round 2 drew most rules as random blocks of five consecutive rules, which is cheaper but less precise than single draws.
+- **Congress control:** each action is tagged by the Congress in office on its date. Unified = president's party held both chambers; split = one each; divided = the other party held both.
+- **Benchmarks:** Reagan (50 executive orders + 51 laws) and FDR (50 executive orders) anchor the two ends of the scale. Rules weren't flagged "significant" before 1993, so neither has a rule sample.
+
+## The strongest case on each side
+
+- **"Recent administrations are moving the US toward socialism" (or "toward unregulated markets"):** the sample does show direction. Biden's agency rules (+3.0) and Trump's second-term actions (−1.3 overall, 31 of 102 toward markets) lean the way their critics say, and high-scope actions such as major regulations or deregulation orders matter more than routine ones.
+- **"The labels are mostly rhetoric":** roughly 70–75% of sampled actions don't move the economy either way, every modern administration sits within about two points of zero, and even FDR's sampled executive orders average only +10. By the technical definition, none of these records comes close to socialism.
+
+## Limitations and open questions
+
+- **One scorer.** Scoring was done from each action's title and summary by a single scorer who could see which administration it came from. A second, independent scorer would make this much stronger.
+- **Noise:** gaps of 1–2 points between administrations are within what chance alone could produce at this sample size.
+- **Statuses** (revoked, repealed, expired) are verified for only about 20 actions.
+- **Benchmarks aren't fully comparable:** compare type by type, not overall. FDR has no law sample because no reachable source lists 1933–45 public laws by number.
+- **Congress vs. president:** "Republican president with a Republican Congress" is mostly Trump's terms and Bush 2003–06, so the Congress view can't fully separate the two.
+- Trump's second term covers about 23 months.

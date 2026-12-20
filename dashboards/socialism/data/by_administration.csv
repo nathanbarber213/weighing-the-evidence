@@ -1,0 +1,9 @@
+administration,years,group,actions_scored,avg_score,size_weighted_avg,toward_government,no_change,toward_markets
+Clinton,1993–2001,Modern,101,0.0,0.1,13,76,12
+Bush,2001–2009,Modern,102,0.1,-0.1,14,78,10
+Obama,2009–2017,Modern,102,0.5,0.7,22,71,9
+Trump (1st term),2017–2021,Modern,102,-0.2,-0.6,12,72,18
+Biden,2021–2025,Modern,102,0.9,1.8,24,76,2
+Trump (2nd term),2025–,Modern,102,-0.7,-1.3,13,58,31
+Reagan (benchmark),1981–89,Benchmark,101,-0.3,-0.5,4,88,9
+FDR (benchmark),1933–45,Benchmark,50,1.5,10.2,7,43,0

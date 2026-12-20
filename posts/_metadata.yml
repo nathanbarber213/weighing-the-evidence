@@ -1,0 +1,4 @@
+# Applies to every post in this folder
+freeze: true
+title-block-banner: false
+toc: true

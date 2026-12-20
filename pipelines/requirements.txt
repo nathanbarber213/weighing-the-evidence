@@ -1,0 +1,3 @@
+# Shared by every pipeline. The ETF pipeline adds pipelines/etf/requirements.txt.
+pandas
+numpy

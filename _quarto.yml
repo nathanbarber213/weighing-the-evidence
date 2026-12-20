@@ -1,0 +1,53 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "dashboards/*/data/*.csv"   # publish each dashboard's data so readers can download it
+
+website:
+  title: "Weighing the Evidence"          # TODO: rename your site
+  description: "Data dashboards and short essays for more honest debate about faith, politics, health and money."
+  site-url: "https://nathanbarber213.github.io/weighing-the-evidence"
+  repo-url: "https://github.com/nathanbarber213/weighing-the-evidence"  # TODO
+  repo-actions: [source, issue]   # "View source" / "Report an issue" links on every page
+  open-graph: true
+  navbar:
+    left:
+      - text: Dashboards
+        menu:
+          - text: All dashboards
+            href: dashboards/index.qmd
+          - text: "---"
+          - text: ETF Explorer
+            href: dashboards/etf/index.qmd
+          - text: Flu Vaccine Efficacy
+            href: dashboards/flu-vaccine/index.qmd
+          - text: Socialism
+            href: dashboards/socialism/index.qmd
+          - text: Christian Denominations
+            href: dashboards/christian-denominations/index.qmd
+      - text: Blog
+        href: blog.qmd
+      - text: About
+        href: about.qmd
+    right:
+      - icon: github
+        href: "https://github.com/nathanbarber213/weighing-the-evidence"
+      - icon: rss
+        href: blog.xml
+  page-footer:
+    center: "Code and data for every page are public. Corrections welcome."
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    css: styles.css
+    toc: true
+    code-fold: true          # readers can expand code to check your work
+    code-tools: true
+
+execute:
+  freeze: false              # dashboards re-read their data on every build; heavy work happens in pipelines/
+  echo: false

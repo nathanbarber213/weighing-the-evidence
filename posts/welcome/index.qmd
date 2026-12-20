@@ -1,0 +1,11 @@
+---
+title: "Why this site exists"
+description: "A short note on using data to argue more honestly."
+date: 2026-12-20
+categories: [Meta]
+draft: true   # change to false (or delete this line) to publish
+---
+
+<!-- TODO: your first post. To start a new one, copy this folder, rename it, and edit the front matter above. -->
+
+You can link to a dashboard like this: see the [Flu Vaccine Efficacy dashboard](../../dashboards/flu-vaccine/index.qmd).

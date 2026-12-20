@@ -1,0 +1,401 @@
+---
+title: "Christian Denominations"
+description: "Fifteen U.S. Christian traditions mapped on twelve axes (revelation, morality, worship, God-image, women's ordination and more), grouped into three broad factors, with openness and diffusion tracked from 1950 to 2024."
+categories: [Theology]
+date: 2026-12-20
+---
+
+::: {.callout-note appearance="simple"}
+**Question this explores:** Where do U.S. Christian traditions actually differ, and which of those differences are really one divide in disguise? Is "liberal vs. conservative" the whole story, or do institutional form and experiential spirit cut across it?
+:::
+
+```{python}
+import sys; sys.path.insert(0, "../..")
+from site_helpers import load, refreshed
+from IPython.display import Markdown
+ojs_define(denoms=load("denominations.csv"), yearly=load("yearly.csv"), diversity=load("diversity.csv"),
+           correlations=load("correlations.csv"))
+Markdown(refreshed())
+```
+
+::: {.callout-warning appearance="simple"}
+All axis scores are the author's interpretive estimates, not survey measurements. Population shares come from Pew's Religious Landscape Study. See **Sources & Assumptions** below.
+:::
+
+## Dashboard
+
+```{ojs}
+AXES = new Map([
+  ["indiv", "Individual / Revivalist → Corporate / Sacramental"],
+  ["moral", "Vertical morality → Horizontal morality"],
+  ["context", "Low-context worship → High-context worship"],
+  ["openness", "Revelation closed → General revelation authoritative"],
+  ["diffusion", "Diffusion slow / centralized → Diffusion fast / decentralized"],
+  ["godRel", "God as judge / lawgiver → God as companion / relational"],
+  ["godJust", "God as guardian of order → God as defender of the marginalized"],
+  ["excl", "Exclusivist (faith in Christ required) → Inclusivist (salvation wider than the church)"],
+  ["escha", "Imminent / apocalyptic → Progressive / realized kingdom"],
+  ["sect", "Separatist / withdrawn → Engaged / transformationist"],
+  ["women", "Complementarian (men lead) → Egalitarian (women ordained)"],
+  ["spirit", "Cessationist / word-bound → Continuationist / charismatic"],
+  ["F1", "Conservation → Reform"],
+  ["F2", "Informal / decentralized → Liturgical / centralized"],
+  ["F3", "Restrained / cerebral → Experiential / intimate"]
+])
+GROUPS = [
+  ["Level 1 · broad factor", ["F1", "F2", "F3"]],
+  ["Reform / conservation", ["openness", "moral", "godJust", "excl", "escha", "sect", "women"]],
+  ["Institutional form", ["indiv", "context", "diffusion"]],
+  ["Experiential spirit", ["spirit", "godRel"]]
+]
+FACTORS = ({F1: {members: GROUPS[1][1], flip: []}, F2: {members: GROUPS[2][1], flip: ["diffusion"]}, F3: {members: GROUPS[3][1], flip: []}})
+FACTOR_OF = Object.fromEntries(Object.entries(FACTORS).flatMap(([f, F]) => F.members.map(m => [m, f])))
+TIMED = ["openness", "diffusion"]
+axisOptions = new Map(GROUPS.flatMap(([g, ks]) => ks.map(k => [`${g} — ${AXES.get(k).split(" → ")[1]}`, k])))
+LCOL = ({conservative: "#9B5C3E", liberal: "#3E6B9B", mixed: "#7D6B9B"})
+SHORT = ({"Pentecostal / Charismatic": "Pent", "Independent Baptist": "IndB", "Southern Baptist (SBC)": "SBC",
+  "Non-denominational Evangelical": "NonD", "Wesleyan / Methodist (UMC-adjacent)": "Wes", "PCA (conservative Presbyterian)": "PCA",
+  "PCUSA (mainline Presbyterian)": "PCUS", "ELCA Lutheran": "ELCA", "LCMS Lutheran": "LCMS", "Episcopal / Anglican (TEC)": "TEC",
+  "Roman Catholic": "RC", "Eastern Orthodox": "Orth", "United Church of Christ (UCC)": "UCC", "Quaker (Liberal)": "Qkr",
+  "Historically Black Protestant": "HBP"})
+info = new Map(denoms.map(d => [d.denomination, d]))
+rowAt = (name, yr) => yearly.find(r => r.denomination === name && r.year === yr)
+isTime = (k, resid) => TIMED.includes(k) || ((FACTORS[k] || (resid && FACTOR_OF[k])) && FACTORS[FACTORS[k] ? k : FACTOR_OF[k]].members.some(m => TIMED.includes(m)))
+// value of an axis for one tradition-year; the distinctive view re-centres a sub-axis on its factor's other members
+value = (r, k, resid) => {
+  if (k === "population") return info.get(r.denomination).pop_share;
+  if (FACTORS[k] || !resid || !FACTOR_OF[k]) return r[k];
+  const F = FACTORS[FACTOR_OF[k]], others = F.members.filter(m => m !== k);
+  const mean = d3.mean(others, m => F.flip.includes(m) ? 100 - r[m] : r[m]);
+  const flip = F.flip.includes(k), d = (flip ? 100 - r[k] : r[k]) - mean;
+  return Math.max(0, Math.min(100, flip ? 50 - d : 50 + d));
+}
+popColor = d3.scaleSequentialLog([0.02, 35], d3.interpolateRgb("rgb(232,224,201)", "rgb(25,87,92)")).clamp(true)
+```
+
+```{ojs}
+viewof xk = Inputs.select(axisOptions, {label: "X-axis", width: 480, value: "openness"})
+viewof yk = Inputs.select(axisOptions, {label: "Y-axis", width: 480, value: "diffusion"})
+viewof sk = Inputs.select(new Map([...axisOptions, ["% of U.S. Christians", "population"]]), {label: "Dot size", width: 480, value: "context"})
+viewof cmode = Inputs.radio(new Map([["Theological leaning", "lean"], ["% of U.S. Christians", "pop"]]), {label: "Color", value: "lean"})
+viewof track = Inputs.select(["None", ...denoms.map(d => d.denomination)], {label: "Track", width: 320, value: "Roman Catholic"})
+viewof opts = Inputs.checkbox(["Show labels", "Show internal diversity", "Distinctive view"], {value: ["Show labels"]})
+timeActive = isTime(xk, resid) || isTime(yk, resid) || isTime(sk, resid)
+viewof yr = Inputs.range([1950, 2024], {label: "Year", step: 1, value: 2024})
+timeActive ? html`` : html`<p class="small" style="opacity:.7;margin-top:-.4rem">The year changes the chart only when openness, diffusion, or a factor that contains them is on an axis or sets the dot size.</p>`
+```
+
+```{ojs}
+resid = opts.includes("Distinctive view")
+year = timeActive ? yr : 2024
+pts = denoms.map(d => {
+  const r = rowAt(d.denomination, year);
+  return {name: d.denomination, short: SHORT[d.denomination] || d.denomination.slice(0, 4), lean: d.lean, pop: d.pop_share, note: d.note,
+          bible: r.bible, x: value(r, xk, resid), y: value(r, yk, resid), z: value(r, sk, resid)};
+})
+rad = z => sk === "population" ? 4 + Math.sqrt(Math.max(0, z)) * 2.1 : 4 + z / 100 * 11
+color = d => cmode === "lean" ? LCOL[d.lean] : popColor(d.pop)
+tracked = pts.find(p => p.name === track)
+trail = tracked && (isTime(xk, resid) || isTime(yk, resid))
+  ? [1950, 1985, 2024].filter(y => y !== year).map(y => { const r = rowAt(track, y); return {year: y, x: value(r, xk, resid), y: value(r, yk, resid)}; })
+  : []
+spread = (name, k) => {
+  const rows = diversity.filter(d => d.denomination === name);
+  const get = a => rows.find(r => r.axis === a);
+  if (get(k) && get(k).spread != null) return get(k).spread;
+  const ks = FACTORS[k] ? FACTORS[k].members : ["indiv", "moral", "context", "openness", "diffusion", "godRel", "godJust"];
+  return d3.mean(ks, a => get(a) && get(a).spread != null ? get(a).spread : d3.mean(rows, r => r.spread));
+}
+offset = (name, k) => {
+  if (resid && !FACTORS[k]) return 0;
+  const o = a => { const r = diversity.find(d => d.denomination === name && d.axis === a); return r && r.populace_offset != null ? r.populace_offset : 0; };
+  return FACTORS[k] ? d3.mean(FACTORS[k].members, m => FACTORS[k].flip.includes(m) ? -o(m) : o(m)) : o(k);
+}
+halo = tracked && opts.includes("Show internal diversity") ? (() => {
+  const cx = tracked.x + offset(track, xk) / 2, cy = tracked.y + offset(track, yk) / 2;
+  const rx = spread(track, xk) / 2, ry = spread(track, yk) / 2;
+  return {cx, cy, ring: d3.range(0, 2 * Math.PI + 0.01, Math.PI / 40).map(t => ({x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t)}))};
+})() : null
+ends = k => (resid && FACTOR_OF[k] ? "relative to its factor: " : "") + AXES.get(k)
+Plot.plot({
+  width: 900, height: 600, marginLeft: 40, marginBottom: 46, marginTop: 30,
+  x: {domain: [0, 100], label: ends(xk), labelAnchor: "center", labelOffset: 38, grid: true, ticks: [0, 25, 50, 75, 100]},
+  y: {domain: [0, 100], label: ends(yk), labelAnchor: "center", grid: true, ticks: [0, 25, 50, 75, 100]},
+  marks: [
+    Plot.frame({stroke: "#E4DCCB"}),
+    Plot.ruleX([50], {stroke: "#C9BFA8", strokeDasharray: "3,3"}),
+    Plot.ruleY([50], {stroke: "#C9BFA8", strokeDasharray: "3,3"}),
+    halo ? Plot.line(halo.ring, {x: "x", y: "y", fill: color(tracked), fillOpacity: 0.15, stroke: color(tracked), strokeOpacity: 0.4, strokeDasharray: "2,3"}) : null,
+    halo ? Plot.link([{x1: tracked.x, y1: tracked.y, x2: halo.cx, y2: halo.cy}], {x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#2B2620", strokeOpacity: 0.4, strokeDasharray: "1,2"}) : null,
+    halo ? Plot.dot([halo], {x: "cx", y: "cy", r: 3, fill: "#2B2620", fillOpacity: 0.55}) : null,
+    Plot.dot(trail, {x: "x", y: "y", r: 4, stroke: "#2B2620", strokeOpacity: 0.35}),
+    Plot.text(trail, {x: "x", y: "y", text: d => String(d.year), dy: -10, fill: "#9A8F7D", fontSize: 9}),
+    tracked ? Plot.dot([tracked], {x: "x", y: "y", r: d => rad(d.z) + 5, stroke: "#2B2620", strokeWidth: 1.5}) : null,
+    Plot.dot(pts, {x: "x", y: "y", r: d => rad(d.z), fill: color, fillOpacity: 0.87, stroke: "#FBF8F2", strokeWidth: 1.5,
+      channels: {Tradition: "name", "U.S. Christians": d => `~${d.pop}%`}, tip: {format: {x: d => Math.round(d), y: d => Math.round(d), r: false, fill: false}}}),
+    opts.includes("Show labels") ? Plot.text(pts.filter(p => p.name !== track), {x: "x", y: "y", text: "short", dy: -15, fill: "#4A4339", fontSize: 10.5}) : null,
+    tracked ? Plot.text([tracked], {x: "x", y: "y", text: "name", dy: -24, fontWeight: "bold", fill: "#2B2620", fontSize: 11}) : null,
+    tracked ? Plot.text([tracked], {x: "x", y: "y", text: "bible", dy: -37, fontStyle: "italic", fill: "#6B6155", fontSize: 9.5}) : null
+  ].filter(Boolean),
+  r: {type: "identity"}
+})
+```
+
+```{ojs}
+html`<div class="small">
+${cmode === "lean"
+  ? Object.entries(LCOL).map(([k, c]) => html`<span style="display:inline-flex;align-items:center;margin-right:12px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:5px"></span>${k}</span>`)
+  : html`<span>Color: % of U.S. Christians, log scale (pale 0.02% → dark 35%)</span>`}
+<span style="opacity:.75"> · Dot size: ${sk === "population" ? "% of U.S. Christians" : AXES.get(sk).split(" → ")[1]}${resid ? " · Distinctive view: 50 = typical for the axis's factor" : ""}</span>
+${halo ? html`<div style="opacity:.75">Dashed halo: estimated spread of congregational and member views. Solid dot = official position. Small dark dot = estimated member average where documented divergence exists.</div>` : ""}
+${tracked ? html`<p style="margin-top:.6rem"><b>${tracked.name}.</b> ${tracked.note} <i>Preferred translation, ${year}: ${tracked.bible}.</i></p>` : ""}
+</div>`
+```
+
+### Set view: who shares which positions, over time
+
+Pick three axes. A tradition is "in" a set when its score is at or above the cutoff. Dashed outlines are within 5 points of a cutoff, so their placement is fragile. Only openness and diffusion have a time series; every other axis is held fixed.
+
+```{ojs}
+SETN = new Map([["Open to general revelation", "openness"], ["Horizontal morality", "moral"], ["God defends the marginalized", "godJust"],
+  ["Inclusivist", "excl"], ["Realized eschatology", "escha"], ["Engaged with the world", "sect"], ["Egalitarian on women", "women"],
+  ["Corporate / sacramental", "indiv"], ["High-context", "context"], ["Fast / decentralized", "diffusion"], ["Continuationist", "spirit"], ["God as companion", "godRel"]])
+setName = k => [...SETN].find(([, v]) => v === k)[0]
+viewof sA = Inputs.select(SETN, {label: "Set A", width: 320, value: "openness"})
+viewof sB = Inputs.select(SETN, {label: "Set B", width: 320, value: "diffusion"})
+viewof sC = Inputs.select(SETN, {label: "Set C", width: 320, value: "godJust"})
+viewof cut = Inputs.range([30, 70], {label: "Cutoff", step: 1, value: 50})
+viewof vyr = Inputs.range([1950, 2024], {label: "Year", step: 1, value: 2024})
+```
+
+```{ojs}
+regionOf = (name, y) => {
+  const r = rowAt(name, y); let code = "", edge = false;
+  for (const k of [sA, sB, sC]) { code += r[k] >= cut ? "1" : "0"; if (Math.abs(r[k] - cut) <= 5) edge = true; }
+  return {code, edge};
+}
+regionName = code => ["A", "B", "C"].filter((_, i) => code[i] === "1").join("+") || "none"
+venn = {
+  const VANCH = {"100": [140, 120], "010": [460, 120], "001": [300, 400], "110": [300, 105], "101": [218, 262], "011": [382, 262], "111": [300, 215], "000": [62, 420]};
+  const VCOL = ["#a8553a", "#2f6f95", "#5f8a3c"];
+  const svg = d3.create("svg").attr("viewBox", "0 0 600 470").attr("width", "100%").style("max-width", "640px").style("font-family", "inherit");
+  [[210, 175], [390, 175], [300, 300]].forEach(([cx, cy], i) =>
+    svg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 150).attr("fill", VCOL[i]).attr("fill-opacity", 0.1).attr("stroke", VCOL[i]).attr("stroke-width", 2));
+  [[20, 22, "start"], [580, 22, "end"], [300, 462, "middle"]].forEach(([x, y, a], i) =>
+    svg.append("text").attr("x", x).attr("y", y).attr("text-anchor", a).attr("fill", VCOL[i]).attr("font-size", 13).attr("font-weight", "bold")
+      .text(`${"ABC"[i]}: ${setName([sA, sB, sC][i])} ≥ ${cut}`));
+  const groups = d3.group(denoms.map(d => ({d, ...regionOf(d.denomination, vyr)})), o => o.code);
+  for (const [code, arr] of groups) {
+    const [ax, ay] = VANCH[code], per = arr.length > 6 ? 4 : 3, rows = Math.ceil(arr.length / per);
+    arr.forEach((o, i) => {
+      const row = Math.floor(i / per), inrow = Math.min(per, arr.length - row * per), col = i - row * per;
+      const x = ax + (col - (inrow - 1) / 2) * 34, y = ay + (row - (rows - 1) / 2) * 26;
+      const g = svg.append("g");
+      g.append("circle").attr("cx", x).attr("cy", y).attr("r", 13).attr("fill", LCOL[o.d.lean]).attr("fill-opacity", 0.85)
+        .attr("stroke", o.d.denomination === track ? "#000" : o.edge ? "#222" : "#fff")
+        .attr("stroke-width", o.d.denomination === track ? 3 : o.edge ? 1.5 : 1)
+        .attr("stroke-dasharray", o.edge && o.d.denomination !== track ? "3,2" : null);
+      g.append("text").attr("x", x).attr("y", y + 3).attr("text-anchor", "middle").attr("font-size", 8).attr("fill", "#fff").attr("font-weight", "bold").text(SHORT[o.d.denomination]);
+      g.append("title").text(`${o.d.denomination} (${regionName(code)})`);
+    });
+    svg.append("text").attr("x", ax).attr("y", ay - rows * 13 - 12).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", "#8a7d6b")
+      .text(`${code === "000" ? "none of the three" : regionName(code)} (${arr.length})`);
+  }
+  return svg.node();
+}
+```
+
+```{ojs}
+RCOL = ({"000": "#9a9a9a", "100": "#a8553a", "010": "#2f6f95", "001": "#5f8a3c", "110": "#7a6a8a", "101": "#a08a3a", "011": "#2f8a8a", "111": "#333"})
+grid = denoms.map(d => ({name: d.denomination, r: [1950, 1985, 2024].map(y => regionOf(d.denomination, y))}))
+  .sort((a, b) => d3.descending(a.r[2].code, b.r[2].code) || d3.ascending(a.name, b.name))
+moves = d3.sum(grid, g => (g.r[1].code !== g.r[0].code) + (g.r[2].code !== g.r[1].code))
+pill = (r, prev) => html`<span style="display:inline-block;padding:1px 8px;border-radius:999px;color:#fff;font-size:.8rem;background:${RCOL[r.code]};${prev && prev.code !== r.code ? "outline:2px solid #2B2620;outline-offset:1px;" : ""}">${regionName(r.code)}${r.edge ? "*" : ""}</span>`
+html`<table class="table table-sm small" style="max-width:640px">
+<thead><tr><th>Tradition</th><th>1950</th><th>1985</th><th>2024</th></tr></thead>
+<tbody>${grid.map(g => html`<tr><td>${g.name}</td>${g.r.map((r, i) => html`<td>${pill(r, i ? g.r[i - 1] : null)}</td>`)}</tr>`)}</tbody></table>
+<p class="small" style="opacity:.75">Outlined pills mark a change of region since the previous column (${moves} moves at this cutoff). * = within 5 points of a cutoff. Hover a dot in the diagram for its full name.</p>`
+```
+
+### How the axes relate
+
+Correlation between axes across the 15 traditions, 2024 scores. Values near ±1 mean two axes largely measure the same divide in this data.
+
+```{ojs}
+corrLong = correlations.flatMap(r => [...AXES.keys()].filter(k => k in r).map(k => ({a: r.axis, b: k, v: r[k]})))
+order = ["openness", "excl", "godJust", "moral", "escha", "sect", "women", "indiv", "context", "diffusion", "spirit", "godRel"]
+NICE = ({openness: "Openness", excl: "Inclusivist", godJust: "God defends marginalized", moral: "Horizontal morality", escha: "Realized eschatology",
+  sect: "Engaged", women: "Egalitarian", indiv: "Corporate", context: "High-context", diffusion: "Fast diffusion", spirit: "Continuationist", godRel: "God as companion"})
+Plot.plot({
+  width: 720, height: 640, marginLeft: 150, marginBottom: 120, padding: 0.03,
+  x: {domain: order, label: null, tickRotate: -40, tickFormat: k => NICE[k]}, y: {domain: order, label: null, tickFormat: k => NICE[k]},
+  color: {type: "diverging", scheme: "RdBu", domain: [-1, 1], legend: true, label: "Correlation"},
+  marks: [Plot.cell(corrLong, {x: "a", y: "b", fill: "v", tip: true, title: d => `${NICE[d.a]} × ${NICE[d.b]}: r = ${d.v}`}),
+          Plot.text(corrLong, {x: "a", y: "b", text: d => d.v.toFixed(2), fontSize: 8, fill: d => Math.abs(d.v) > 0.6 ? "white" : "black"})]
+})
+```
+
+[Download the scores](data/denominations.csv) · [openness and diffusion by year](data/yearly.csv) · [internal diversity estimates](data/diversity.csv)
+
+## How each axis is scored
+
+::: {.panel-tabset}
+
+### Individual ↔ Corporate
+
+This axis describes where a tradition locates the primary site of Christian identity and practice. At the individual/revivalist end, faith is fundamentally a personal transaction – a decision, a conversion moment, an ongoing private relationship with Jesus. At the corporate/sacramental end, identity is conferred through sacraments (especially baptism and Eucharist), and the community itself is the primary theological subject.
+
+How scored: based on whether confessions describe the church as constitutive of salvation or instrumental to it, whether initiation rites encode corporate or individual grammar, and how liturgy is structured.
+
+Key historical driver: Pietism (17th-18th c.) and the Great Awakenings pushed American Protestantism toward the individual end. Liturgical renewal movements of the 20th century pushed back in mainline and Catholic traditions.
+
+### Vertical ↔ Horizontal
+
+Vertical morality centers the drama on the individual's standing before a holy God – personal guilt, divine judgment, atonement. Horizontal morality centers the drama on right relationship between people – justice, neighbor-love, systemic sin, community restoration.
+
+How scored: based on what occupies the center of sermons, confessions, and official social teaching. The score reflects which functions as the organizing center; most traditions affirm both.
+
+Key distinction: the social gospel traditions (late 19th-early 20th c.) shifted mainline Protestantism toward the horizontal axis. Post-WWII evangelical reassertion of individual atonement theology consolidated the vertical emphasis in Baptist/Pentecostal traditions.
+
+### Low ↔ High Context
+
+Borrowed from Edward Hall's anthropological framework. Low-context worship is built to be fully intelligible to a first-time visitor – everything explained, minimal ritual. High-context worship assumes accumulated formation; meaning is carried by repeated gesture, symbol, and liturgical calendar.
+
+How scored: based on the density of unexplained ritual in a typical Sunday service – fixed liturgy, lectionary, vestments, liturgical calendar – and the degree to which the sermon shares meaning-making with other elements.
+
+Key observation: this axis correlates with but is not identical to the individual/corporate axis. Reformed (PCA) churches can be doctrinally very explicit (low-context in content) while using moderate liturgical structure.
+
+### Revelation: Closed ↔ Open
+
+This axis tracks how much authority a tradition grants to general revelation – reason, conscience, scientific consensus, moral intuition, lived experience – as an input that can reshape how scripture is interpreted. At the closed end, scripture is self-interpreting. At the open end, reason and experience function as genuine second sources.
+
+How scored: based on formal doctrinal commitments (e.g. the Wesleyan Quadrilateral vs. Westminster's Scripture-interprets-Scripture principle) and historical record of which traditions permitted doctrinal change based on extra-scriptural reasoning.
+
+Time dimension: 1950, 1985, and 2024 anchor points estimated from documented turning points – Vatican II for Catholicism, the conservative resurgence for SBC, the Seminex controversy for LCMS.
+
+### Diffusion: Slow ↔ Fast
+
+This axis tracks how quickly doctrinal or practical change spreads through a tradition – independent of openness. A tradition can be highly open to change but have slow diffusion (Catholicism: change requires magisterial ratification), or claim to be closed but diffuse change very fast (non-denominational: no central authority to slow anything down).
+
+How scored: based on governance structure – episcopal/magisterial polity (slow), connectional/synodical polity (medium), congregational/network polity (fast) – cross-referenced against historical case studies.
+
+Key insight: the openness-diffusion combination is the most predictive pairing. Centralized-open (Catholic) and decentralized-closed (non-denominational) are the two counterintuitive cases that most complicate simple liberal/conservative readings.
+
+### Bible Translation
+
+Preferred or officially promoted English translation at each era. This is a categorical variable shown as a step-function that snaps between three anchor years (1950, 1985, 2024) rather than interpolating.
+
+How determined: based on denominational publishing decisions (LifeWay/SBC promoting CSB; Crossway/Reformed promotion of ESV), lectionary adoption (NRSV in the Revised Common Lectionary), and congregation-level purchasing patterns from Pew and LifeWay Research surveys.
+
+Notable pattern: the 1978 NIV release is the clearest single translation watershed. By 1985 nearly every tradition had sorted into the post-NIV alignment – NIV/ESV for conservative evangelical, NRSV for mainline/ecumenical. KJV retention in Independent Baptist tradition is itself a doctrinal position (KJV-Onlyism), not inertia.
+
+### U.S. Population Share
+
+Rough estimate of each tradition's share of the U.S. Christian population (approx. 200 million people), based loosely on Pew Religious Landscape Study category sizes and LifeWay Research membership data.
+
+Key caveats: these figures are not mutually exclusive. Pentecostal/Charismatic cuts across Catholic and Protestant membership. Non-denominational evangelical (~14%) is arguably the fastest-growing category. Figures should not be read as summing to 100%.
+
+Key observation: cultural visibility and population share are dramatically mismatched. PCA, UCC, and Quaker communities together represent well under 1% of U.S. Christians but generate a disproportionate share of theological publishing and public religious discourse.
+
+### Internal Diversity Halo
+
+When 'Show internal diversity' is toggled on for a tracked denomination, a dashed ellipse appears around the official-position dot. The halo represents the estimated spread of actual congregational and adherent views, vs. the governing body's official position.
+
+How sized: tighter halos for centralized/magisterial traditions (Orthodox, LCMS, PCA); wider for decentralized traditions (non-denominational, UCC, Quaker).
+
+Populace offset: for five traditions with well-documented divergence, the halo center shifts away from the official dot. Catholic laity diverge toward the open end on contraception and divorce; PCUSA and ELCA clergy diverge toward the progressive end relative to their own pews.
+
+Limitation: illustrative estimates, not survey-derived distributions.
+
+### God: Judge ↔ Companion
+
+This axis describes how a tradition most characteristically pictures God's posture toward people. At one end, God is primarily lawgiver and judge: holy, sovereign, and concerned with righteousness and accountability. At the other end, God is primarily companion: intimate, forgiving, present, and relational.
+
+How scored: based on the dominant images of God in preaching, hymnody, confessions, and devotional literature. Most traditions affirm both; the score reflects which image sets the default tone.
+
+Research context: sociologists Paul Froese and Christopher Bader (America's Four Gods) found that Americans' images of God vary along two dimensions, how engaged God is in the world and how judgmental God is. This axis is closest to the judgment dimension, filtered through denominational teaching rather than individual survey answers.
+
+Note: this is not the same as the individual/corporate axis. A tradition can have an intimate, personal God and still emphasize strict moral law (much of evangelicalism), or have a more corporate worship style with a warmly relational God (Quakers, UCC).
+
+### God: Order ↔ Marginalized
+
+This axis describes what a tradition thinks God is chiefly concerned to protect or enforce. At one end, God is the guardian of natural, moral, and social order, and scripture is read largely as a source of law and the created structure of things. At the other end, God is the defender of the marginalized, and scripture is read through the exodus, the prophets, and the ministry of Jesus as a story of liberation and solidarity with the vulnerable.
+
+How scored: based on which biblical themes organize preaching, social teaching, and public witness: law, creation order, and moral boundaries versus justice, mercy, and care for the poor and excluded.
+
+Why it is separate from the previous axis: a God who is personally close does not necessarily side with the marginalized, and a God who judges may be judging injustice. Catholicism is a useful test case because it holds natural law and a preferential option for the poor together.
+
+Overlap with vertical/horizontal: related but distinct. Vertical/horizontal asks where sin and salvation are located (before God versus between people). This axis asks what God is like and what God cares about.
+
+### Hierarchy & Audit
+
+Why levels. In this dataset (15 U.S. traditions; every score is my interpretive estimate) the twelve axes are not twelve independent things. Clustering and principal-component analysis show three broad factors, each containing several closely related sub-axes.
+
+Level 1 factors:
+
+- Reform vs. conservation (about 58% of the variance). Openness, vertical/horizontal, God as defender of the marginalized, exclusivist/inclusivist, eschatology, church-world stance and women's ordination mostly move together across these traditions. This is the familiar liberal/conservative divide.
+- Institutional form (about 24%). Individual/corporate, context and diffusion. This is the liturgical-centralized vs. informal-decentralized divide. It is largely independent of the first factor: Catholic and Orthodox sit at one end, Pentecostal and non-denominational at the other, whichever side of the first factor they are on.
+- Experiential spirit (about 10%). Continuationist/cessationist and God as companion. Pentecostals and Quakers stand out.
+
+Level 2 is the individual sub-axes. The Distinctive view plots a sub-axis relative to the other members of its factor, so you can see what is particular to a tradition beyond the broad pattern.
+
+Tightly paired axes: individual/corporate and context (r = 0.95, and still 0.95 after removing the general factor); openness and exclusivism (r = 0.97). Openness and God as defender of the marginalized were r = 0.98 across the first 14 traditions but 0.89 once the historically Black Protestant tradition is included (see that tab).
+
+Why overall correlation can hide independence: eschatology correlates 0.86 with openness across all 15 traditions, but only 0.04 among the 7 conservative groups (dispensational Pentecostals and Baptists vs. amillennial PCA, LCMS and Orthodox) and 0.80 among the 5 liberal ones. Much of the overall correlation comes from the gap between the two camps, not from the two moving together inside each camp. With 5 to 7 cases per group, treat that as a lead to investigate, not a finding.
+
+Caveats: I scored all axes with the same general sense of each tradition, which inflates correlations. Latino Pentecostal and Catholic communities, Mormonism and others are still omitted.
+
+### Added: Black Protestant
+
+Historically Black Protestant is an umbrella for the National Baptist conventions, the AME and AME Zion churches, the Church of God in Christ and others. Pew's 2023-24 Religious Landscape Study puts the tradition at 5% of U.S. adults; with 62% of adults Christian, that is about 8% of U.S. Christians, the population share used here. The tradition is heterogeneous (COGIC is Pentecostal and episcopal, National Baptist bodies are congregational, AME is connectional), so treat the scores as a central tendency.
+
+Why it was added: the first 14 traditions could not test whether a justice-oriented, relational God-image is separable from doctrinal openness. This tradition is the natural test, because it pairs a strongly relational, liberation-oriented God-image and a long record of public engagement with doctrinally conservative, Bible-centered, experiential faith.
+
+What the scores show: given its openness score (38), the pattern in the other 14 traditions would predict God as defender of the marginalized at about 49; I scored it 90 (gap +41). God as companion (+29) and church-world engagement (+33) also sit well above prediction, while exclusivism sits 9 points below. With this tradition included, openness and God as defender of the marginalized drop from r = 0.98 to 0.89, so the justice orientation becomes a partly separate dimension; the three-factor structure (about 58/24/10% of variance) is otherwise essentially unchanged.
+
+Important limit: I chose these scores to reflect the combination of doctrinal conservatism and a justice-oriented tradition, so this shows what a case like this does to the structure, not independent confirmation. Pew's tradition page has chart items on the importance of the Bible, abortion, same-sex marriage and party affiliation that could replace my estimates with measured values.
+
+### Other Binaries (tested)
+
+Five further binaries were scored for all 15 traditions and tested against the existing axes.
+
+Church-world stance (separatist to engaged): does the tradition withdraw from the surrounding culture or try to transform it? Prediction: cuts across liberal/conservative. Result: mostly not in these scores (r = 0.86 with openness), though the Black Protestant tradition sits well above what that pattern predicts.
+
+Spirit (cessationist to continuationist): are miraculous gifts and direct spiritual guidance expected today? Prediction: independent. Result: confirmed, the only new axis with no strong tie to an existing one (strongest r = 0.64, with godRel). It carries its own small factor.
+
+Women's ordination (complementarian to egalitarian): the most observable and datable axis. Result: ties to the reform factor (r = 0.86 with openness) and also to governance (r = 0.67 with diffusion): centralized traditions such as Catholic, Orthodox and LCMS do not ordain women whatever else they believe. Its history is well documented (Methodist and Presbyterian full clergy rights 1956, Lutheran predecessor bodies 1970, Episcopal 1976), so it is the best candidate for a real time series.
+
+Eschatology (imminent and apocalyptic to progressive and realized): Prediction: partly independent. Result: collinear overall (r = 0.96 with vertical/horizontal) but not within the conservative group, where it separates dispensational from amillennial traditions.
+
+Salvation boundary (exclusivist to inclusivist): Prediction: overlaps openness. Result: confirmed (r = 0.97).
+
+So only one of five behaved as an independent axis. The caveat in the Hierarchy tab applies: these are my estimates, and survey items (Pew, General Social Survey, Baylor Religion Survey) could test several of them directly.
+
+### Sources & Assumptions
+
+Primary references:
+
+- Pew Research Center Religious Landscape Study (2014, 2023-24; historically Black Protestant tradition = 5% of U.S. adults, with 62% of U.S. adults Christian)
+- LifeWay Research / SBC Annual Church Profile
+- General Social Survey (NORC)
+- Mark Noll, The Scandal of the Evangelical Mind and America's God
+- Robert Wuthnow, The Restructuring of American Religion
+- Paul Froese and Christopher Bader, America's Four Gods (Baylor Religion Survey), basis for the God-image axes
+- H. Richard Niebuhr, Christ and Culture, and Ernst Troeltsch on church and sect (church-world stance)
+- James Davison Hunter, Culture Wars (alignment of religious differences along one divide)
+- Edward T. Hall, Beyond Culture (source of the high/low context framework)
+- John Henry Newman, An Essay on the Development of Christian Doctrine
+- Denominational constitutions and official statements (Westminster Standards, Book of Common Prayer, LCMS constitution, ELCA social statements, USCCB documents, etc.)
+
+General assumptions: all numeric scores are interpretive approximations, not outputs of a formal coding scheme. Denominations vary substantially by congregation and region. Time-varying dimensions (openness, diffusion) use three anchor points interpolated linearly – actual trajectories were rarely linear. Static dimensions are treated as time-invariant since structural ecclesiology changes on a decades-to-centuries timescale.
+
+:::
+
+## Limitations and open questions
+
+- **Every score is one person's interpretive estimate,** made with the same general sense of each tradition, which inflates correlations between axes.
+- **Traditions vary inside themselves.** The internal-diversity halo is an illustrative estimate, not a survey-derived distribution.
+- **Only openness and diffusion change over time,** and they use three anchor years with straight lines between them; real trajectories were rarely linear.
+- **Omitted traditions:** Latino Pentecostal and Catholic communities, Latter-day Saints and others.
+- **Population shares overlap** (Pentecostal/charismatic cuts across Catholic and Protestant membership) and should not be read as summing to 100%.
+- **Next step:** Pew, General Social Survey and Baylor Religion Survey items could replace several estimates with measured values. Edit `pipelines/christian-denominations/sources/` and cite the source.

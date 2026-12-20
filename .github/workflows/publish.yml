@@ -1,0 +1,55 @@
+name: Publish site
+
+# Builds the Quarto site and deploys it to GitHub Pages.
+# Runs on pushes to main (site or dashboard changes), by hand from the Actions tab,
+# and at the end of every pipeline run that changed data (see etl-*.yml).
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "pipelines/**"          # pipeline changes publish through their own workflow
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false     # queue builds so a pipeline's publish is never dropped
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main               # always build the latest data, including commits made by a pipeline run
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render site
+        run: quarto render
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

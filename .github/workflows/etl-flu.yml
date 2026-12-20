@@ -1,0 +1,27 @@
+name: "Pipeline: flu vaccine"
+
+# Weekly during flu season (October–May) for current flu activity, and whenever
+# pipelines/flu/sources/seasons.csv is edited (for example, when CDC publishes new VE estimates).
+on:
+  schedule:
+    - cron: "17 14 * 10-12,1-5 1"   # Mondays 14:17 UTC, October through May
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/flu/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: flu-vaccine
+      command: python pipelines/flu/pipeline.py
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml

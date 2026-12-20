@@ -1,0 +1,46 @@
+denomination,year,openness,diffusion,bible
+Pentecostal / Charismatic,1950,15,35,KJV
+Pentecostal / Charismatic,1985,20,55,NIV
+Pentecostal / Charismatic,2024,25,70,NIV / NKJV
+Independent Baptist,1950,8,30,KJV
+Independent Baptist,1985,9,40,KJV
+Independent Baptist,2024,10,55,KJV
+Southern Baptist (SBC),1950,28,35,KJV
+Southern Baptist (SBC),1985,18,38,NIV
+Southern Baptist (SBC),2024,22,40,CSB
+Non-denominational Evangelical,1950,18,25,KJV
+Non-denominational Evangelical,1985,18,50,NIV
+Non-denominational Evangelical,2024,20,80,ESV
+Wesleyan / Methodist (UMC-adjacent),1950,45,45,KJV
+Wesleyan / Methodist (UMC-adjacent),1985,52,55,RSV
+Wesleyan / Methodist (UMC-adjacent),2024,55,65,NRSV
+PCA (conservative Presbyterian),1950,20,25,KJV
+PCA (conservative Presbyterian),1985,18,28,NASB
+PCA (conservative Presbyterian),2024,18,30,ESV
+PCUSA (mainline Presbyterian),1950,35,30,KJV
+PCUSA (mainline Presbyterian),1985,55,45,RSV
+PCUSA (mainline Presbyterian),2024,70,60,NRSV
+ELCA Lutheran,1950,32,28,KJV
+ELCA Lutheran,1985,50,42,RSV
+ELCA Lutheran,2024,68,58,NRSV
+LCMS Lutheran,1950,18,18,KJV
+LCMS Lutheran,1985,14,18,NIV
+LCMS Lutheran,2024,15,20,ESV
+Episcopal / Anglican (TEC),1950,38,32,KJV
+Episcopal / Anglican (TEC),1985,58,48,RSV
+Episcopal / Anglican (TEC),2024,75,65,NRSV
+Roman Catholic,1950,30,8,Douay-Rheims
+Roman Catholic,1985,55,12,NAB
+Roman Catholic,2024,60,15,NABRE
+Eastern Orthodox,1950,18,6,KJV
+Eastern Orthodox,1985,19,7,NKJV
+Eastern Orthodox,2024,20,8,Orthodox Study Bible (NKJV)
+United Church of Christ (UCC),1950,45,40,KJV
+United Church of Christ (UCC),1985,68,60,RSV
+United Church of Christ (UCC),2024,85,75,NRSV
+Quaker (Liberal),1950,60,35,KJV
+Quaker (Liberal),1985,72,42,RSV
+Quaker (Liberal),2024,80,50,NRSV
+Historically Black Protestant,1950,25,38,KJV
+Historically Black Protestant,1985,32,42,KJV
+Historically Black Protestant,2024,38,45,KJV / NIV

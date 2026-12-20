@@ -1,0 +1,135 @@
+---
+title: "Flu Vaccine Efficacy"
+description: "How well the US flu shot has worked each season since 2014–15, how a simple pre-season forecast would have done, and an estimate for 2026–27."
+categories: [Health]
+date: 2026-12-20
+---
+
+::: {.callout-note appearance="simple"}
+**Question this explores:** How well has the flu shot worked season by season, and what does the data suggest about this coming season?
+:::
+
+```{python}
+import sys; sys.path.insert(0, "../..")
+from site_helpers import load, refreshed
+from IPython.display import Markdown
+ojs_define(seasons=load("seasons.csv"), ili=load("ili_weekly.csv"))
+Markdown(refreshed())
+```
+
+## Dashboard
+
+```{ojs}
+past = seasons.filter(d => !d.forecast)
+measured = past.filter(d => d.actual != null)
+fc = seasons.find(d => d.forecast)
+early = measured.filter(d => d.season < "2022")
+avg = d3.mean(early, d => d.actual)
+mae = d3.mean(past.filter(d => d.miss != null), d => Math.abs(d.miss))
+pct = v => v == null ? "–" : `${Math.round(v)}%`
+tile = (label, value, note) => html`<div class="stat-tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`
+
+html`<div class="stat-tiles">
+  ${tile("Typical season, 2014–22", `~${Math.round(avg)}%`, "Average of CDC end-of-season estimates")}
+  ${tile("Best recent seasons", "50–60%", "2015–16, 2023–24, 2024–25 (good strain match)")}
+  ${tile("Typical forecast miss", `±${Math.round(mae)} pts`, "Four-season average vs. actual")}
+  ${tile(`Estimate for ${fc.season}`, `${fc.ve_lo}–${fc.ve_hi}%`, `Central guess ~${fc.ve}%`)}
+</div>`
+```
+
+### Effectiveness by season, against a simple pre-season forecast
+
+```{ojs}
+Plot.plot({
+  height: 380, marginLeft: 44,
+  x: {label: null, domain: seasons.map(d => d.season), tickRotate: -30},
+  y: {label: "Vaccine effectiveness (%)", domain: [0, 70], grid: true},
+  color: {legend: true, domain: ["Measured", "Children only", "Pre-season forecast", "Estimate"],
+          range: ["#2a78d6", "#2a78d6", "#eb6834", "#eb6834"]},
+  marks: [
+    Plot.ruleY([avg], {stroke: "#898781", strokeDasharray: "4 4"}),
+    Plot.text([{x: seasons[0].season, y: avg}], {x: "x", y: "y", dy: -8, dx: -10, text: () => `2014–22 average ≈ ${Math.round(avg)}%`, textAnchor: "start", fill: "#52514e"}),
+    Plot.ruleX(seasons.filter(d => d.ve_lo != null), {x: "season", y1: "ve_lo", y2: "ve_hi", strokeWidth: 10, strokeLinecap: "round",
+      stroke: d => d.forecast ? "#eb6834" : "#2a78d6", strokeOpacity: 0.25}),
+    Plot.line(seasons.filter(d => d.baseline_forecast != null), {x: "season", y: "baseline_forecast", stroke: "#eb6834", strokeWidth: 2}),
+    Plot.dot(seasons.filter(d => d.baseline_forecast != null && !d.forecast), {x: "season", y: "baseline_forecast", stroke: "#eb6834", fill: "white", r: 4}),
+    Plot.dot(past.filter(d => d.ve != null), {x: "season", y: "ve", r: 6,
+      fill: d => d.partial ? "white" : "#2a78d6", stroke: "#2a78d6", strokeWidth: 2}),
+    Plot.dot([fc], {x: "season", y: "ve", r: 6, fill: "#eb6834"}),
+    Plot.tip(seasons, Plot.pointerX({x: "season", y: d => d.actual ?? d.ve ?? 0,
+      title: d => [d.season, d.forecast ? `Estimate ~${d.ve}% (${d.ve_lo}–${d.ve_hi}%)` : d.actual == null ? "Not estimated" : `Effectiveness ${pct(d.actual)}${d.partial ? " (children only)" : ""}`,
+        d.baseline_forecast != null ? `Pre-season forecast ${d.baseline_forecast}%${d.miss != null ? ` (miss ${d.miss > 0 ? "+" : ""}${d.miss})` : ""}` : "",
+        d.note].filter(Boolean).join("\n")}))
+  ]
+})
+```
+
+Shaded bars show ranges across age groups or outcomes; for those seasons the midpoint counts as the actual. Open circles are children-only figures.
+
+### Flu activity this season and past seasons
+
+```{ojs}
+ili.length === 0
+  ? html`<p class="text-muted"><em>Weekly flu activity appears after the first run of the flu pipeline.</em></p>`
+  : (() => {
+      const current = d3.max(ili, d => d.season);
+      return Plot.plot({
+        height: 320, marginLeft: 44,
+        x: {label: "Week of flu season (week 1 = early October)"},
+        y: {label: "Doctor visits for flu-like illness (%)", grid: true},
+        color: {legend: true},
+        marks: [
+          Plot.line(ili.filter(d => d.season !== current), {x: "season_week", y: "wili", z: "season", stroke: "#c3c2b7", strokeWidth: 1}),
+          Plot.line(ili.filter(d => d.season === current), {x: "season_week", y: "wili", stroke: "#2a78d6", strokeWidth: 3}),
+          Plot.tip(ili, Plot.pointer({x: "season_week", y: "wili", title: d => `${d.season}, week of ${d.date}\n${d.wili.toFixed(1)}% of visits`}))
+        ]
+      });
+    })()
+```
+
+The bold line is the current season; grey lines are the previous five.
+
+### Data
+
+```{ojs}
+Inputs.table(seasons, {
+  columns: ["season", "ve", "ve_lo", "ve_hi", "baseline_forecast", "miss", "verified", "note"],
+  header: {season: "Season", ve: "VE %", ve_lo: "Low", ve_hi: "High", baseline_forecast: "Pre-season forecast", miss: "Miss (pts)", verified: "Checked vs CDC", note: "Notes"},
+  width: {note: 360}, rows: 14
+})
+```
+
+[Download seasons.csv](data/seasons.csv)
+
+## Forecast for 2026–27
+
+My estimate is **moderate effectiveness, about 40–55% against outpatient flu (central guess ~45%)**, better than last season and around or slightly above the long-run average. It is a judgment, not a model output.
+
+- **Better H3N2 match.** Last season's vaccine missed H3N2 "subclade K", which pulled VE down to about 35%. In February 2026 the WHO updated the H3N2 component to an A/Darwin/1454/2025-like virus, chosen after subclade K spread. The H1N1 component was also updated (A/Missouri/11/2025-like).
+- **Southern Hemisphere hint.** Mid-season 2026 data from six Latin American and Caribbean countries show about 37% protection against hospitalization overall and about 45% against influenza B. Their vaccine was picked before subclade K had fully spread, so it is a weak guide.
+- **Biggest risk: drift.** If a new subclade escapes the updated strain, VE could fall back to 25–35%. If H1N1 or influenza B dominates, VE tends to come in higher, around 50–60%.
+- **When we'll know.** The CDC usually publishes interim VE in February or March.
+
+## Data sources
+
+- **2014–15 to 2021–22:** CDC US Flu Vaccine Effectiveness Network end-of-season estimates, all ages, against medically attended illness. *Entered from memory; still to be checked against CDC's published table of past-season estimates.* <!-- TODO: verify, set verified=yes in pipelines/flu/sources/seasons.csv, and add the link -->
+- **2022–23 onward:** interim or subgroup estimates: [CDC MMWR interim 2023–24](https://www.cdc.gov/mmwr/volumes/73/wr/mm7308a3.htm), [Healio (pediatric 2021–24)](https://www.healio.com/news/pediatrics/20260423/flu-vaccines-reduced-pediatric-hospitalizations-outpatient-visits-in-recent-seasons), [Contemporary Pediatrics (2024–25)](https://www.contemporarypediatrics.com/view/seasonal-influenza-vaccine-effective-reducing-hospitalizations), [JAMA Network Open (2025–26)](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2850461), [Canada interim 2025/26](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12881843/).
+- **2026–27 estimate inputs:** [WHO vaccine composition for 2026–27](https://www.who.int/news/item/27-02-2026-recommendations-for-influenza-vaccine-composition-for-the-2026-2027-northern-hemisphere-season), [PAHO REVELAC-i mid-season 2026](https://www.paho.org/en/documents/revelac-i-influenza-vaccine-effectiveness-report-mid-season-2026).
+- **Weekly flu activity:** CDC FluView weighted influenza-like illness, national, via the [Delphi Epidata API](https://cmu-delphi.github.io/delphi-epidata/).
+
+## Methods and assumptions
+
+- **What VE means here:** the reduction in risk of flu bad enough to see a doctor, vaccinated vs. unvaccinated, from test-negative studies.
+- **Baseline forecast:** each season's forecast is the average VE of the four seasons before it, seeded with 2010–11 to 2013–14 (60%, 47%, 49%, 52%). It uses only information available before the season.
+- **Ranges:** where a season is reported only as a range across age groups or outcomes, the midpoint counts as the actual.
+
+## Limitations and open questions
+
+- The pre-2022 figures are unverified until checked against CDC's own table.
+- Seasons from 2022–23 mix interim, pediatric-only and outcome-specific numbers, so they are not strictly comparable with earlier all-ages finals.
+- A four-season average ignores strain match, the main driver of VE. A forecast that used early strain surveillance would likely do better.
+- 2020–21 has no estimate because almost no flu circulated.
+
+::: {.callout-warning appearance="simple"}
+This dashboard is for education and discussion. For decisions about your own health, talk to a doctor or pharmacist.
+:::

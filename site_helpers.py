@@ -1,0 +1,36 @@
+"""Helpers used by every dashboard page's Python cell.
+
+The pattern on each page: Python reads the pipeline's CSVs from ./data, hands them to Observable JS
+with ojs_define(), and the charts and controls are drawn in the reader's browser.
+"""
+import json
+from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
+
+DATA = Path("data")  # pages render with their own folder as the working directory
+
+
+def load(file: str) -> list[dict]:
+    """A CSV from ./data as a list of row dicts (empty if the pipeline hasn't produced it yet)."""
+    p = DATA / file
+    if not p.exists():
+        return []
+    df = pd.read_csv(p)
+    return df.astype(object).where(df.notna(), None).to_dict("records")
+
+
+def refreshed() -> str:
+    """One line for the page: when the data was last refreshed and from what."""
+    p = DATA / "_refresh.json"
+    if not p.exists():
+        return "*Data not refreshed yet.*"
+    r = json.loads(p.read_text())
+    when = datetime.strptime(r["refreshed_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%b %-d, %Y %H:%M UTC")
+    line = f"**Data refreshed:** {when}"
+    if r.get("latest_close"):
+        line += f" · latest close {r['latest_close']}"
+    if r.get("note"):
+        line += f" · {r['note']}"
+    return line

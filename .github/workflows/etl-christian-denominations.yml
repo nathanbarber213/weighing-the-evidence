@@ -1,0 +1,25 @@
+name: "Pipeline: Christian denominations"
+
+# On demand: runs when files in pipelines/christian-denominations/ change (new sources or re-scored rows)
+# or when started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/christian-denominations/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: christian-denominations
+      command: python pipelines/christian-denominations/pipeline.py
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml

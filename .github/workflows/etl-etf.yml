@@ -1,0 +1,31 @@
+name: "Pipeline: ETF"
+
+# Weekdays after the US market close: new prices, refit models, new trade-planner numbers.
+# Needs repository secrets FRED_API_KEY and EIA_API_KEY.
+on:
+  schedule:
+    - cron: "40 22 * * 1-5"     # 22:40 UTC = 5:40pm EST / 6:40pm EDT
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/etf/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: etf
+      command: bash pipelines/etf/run.sh
+      requirements: pipelines/etf/requirements.txt
+    secrets:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml

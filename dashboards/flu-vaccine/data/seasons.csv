@@ -1,0 +1,14 @@
+season,ve,ve_lo,ve_hi,partial,forecast,verified,note,actual,baseline_forecast,miss
+2014–15,19.0,,,False,False,no,H3N2 drifted away from the vaccine strain. Worst season of the decade.,19.0,52.0,-33.0
+2015–16,48.0,,,False,False,no,Mostly H1N1; good match.,48.0,41.8,6.2
+2016–17,40.0,,,False,False,no,H3N2-dominant season.,40.0,42.0,-2.0
+2017–18,38.0,,,False,False,no,Severe H3N2 season; VE only ~22–25% against H3N2.,38.0,39.8,-1.8
+2018–19,29.0,,,False,False,no,A late H3N2 wave was poorly matched.,29.0,36.2,-7.2
+2019–20,39.0,,,False,False,no,"Mixed B/Victoria and H1N1 season, cut short by COVID.",39.0,38.8,0.2
+2020–21,,,,False,False,no,Not estimated. Almost no flu circulated during COVID.,,,
+2021–22,36.0,,,False,False,no,"Small, late H3N2 season.",36.0,36.5,-0.5
+2022–23,51.0,,,True,False,no,No all-ages figure found. ~51% in children (pediatric network study).,51.0,35.5,15.5
+2023–24,,25.0,67.0,False,False,no,"Interim. Children 59–67%, adults 18–64 25–52% (outpatient). Hospitalization: children 52–61%, adults 40–49%.",46.0,38.8,7.2
+2024–25,,32.0,60.0,False,False,no,"Children 32–60%, adults 36–54% (outpatient). Hospitalization: children 63–78%, adults 41–55%.",46.0,43.0,3.0
+2025–26,35.0,22.0,40.0,False,False,no,"Interim. ~35% vs ER/urgent care, ~27% vs hospitalization. Adults ~22–34%; Canada ~40% vs H3N2. Vaccine mismatched to H3N2 subclade K.",35.0,44.8,-9.8
+2026–27,45.0,40.0,55.0,False,True,,Forecast (author's estimate). Updated H3N2 strain should match better; drift could still pull it to 25–35%.,,44.5,

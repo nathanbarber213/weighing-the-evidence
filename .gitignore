@@ -1,0 +1,9 @@
+/.quarto/
+/_site/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+_freeze/
+
+**/*.quarto_ipynb

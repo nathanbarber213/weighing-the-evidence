@@ -1,0 +1,9 @@
+{
+ "refreshed_at": "2026-12-20T14:09:12Z",
+ "sources": [
+  "Author's interpretive scores (sources/*.csv)",
+  "Pew Research Center Religious Landscape Study (population shares)"
+ ],
+ "note": "Axis scores are interpretive estimates, not survey measurements.",
+ "traditions": 15
+}

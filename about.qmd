@@ -1,0 +1,13 @@
+---
+title: "About"
+toc: false
+---
+
+<!-- TODO: write a short intro about yourself -->
+
+## How this site works
+
+- **Data before conclusions.** Every dashboard lists its sources and links to the code that produced it.
+- **Methods in the open.** Assumptions, definitions and modeling choices are written down so you can disagree with them specifically.
+- **Disagreement is mapped, not hidden.** Each page has a section on where the evidence is thin or where reasonable people read it differently.
+- **Corrections welcome.** Use the "Report an issue" link at the bottom of any page.
