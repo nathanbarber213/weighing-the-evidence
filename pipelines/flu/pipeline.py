@@ -111,7 +111,6 @@ def burden() -> tuple[pd.DataFrame, str]:
         live["preliminary"] = live.season.map(dict(zip(src.season, src.preliminary))).fillna(True)
         src = live
     except Exception as e:
-        note = "CDC's past-season file couldn't be downloaded; using the saved copy."
         print(f"  burden fetch failed ({e}); using sources/burden.csv")
     pop = pd.read_csv(source_dir("flu") / "population.csv").set_index("season").population
     cur = pd.read_csv(source_dir("flu") / "burden_current.csv")
