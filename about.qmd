@@ -7,6 +7,8 @@ toc: false
 
 Friends and family often bring me questions, or at least raise them around me, because I can be a safe place to ask: vaccines, politics, faith, energy, money, really anything. It's not because I'm an expert in all of those; far from it. As a scientist, engineer and problem solver, I know the paths to reliable sources and have a good sense of how strong a study, or a body of studies, really is. I try to leave room for tension and disagreement, in the form of honest uncertainty in the answer, and to stay alert to my own bias. I don't always manage that, but I try.
 
+Two other things keep me at it. First, if a topic exists, I probably find it interesting and worth researching. Second, I enjoy taking complex or non-mainstream topics and making them appealing to learn, through visuals and interaction.
+
 Around the time I started this site I read about the idea of a "living paper" in the age of AI (the project that got me thinking was [Paper2Agent](https://arxiv.org/abs/2509.06917), which turns research papers into interactive AI agents): a piece of research that isn't frozen on the day it's published, but keeps updating as new data and new arguments come in. That matched how these questions, and their answers, actually work. The answer to "does the flu shot work?" depends on this year's season, and on a lot of follow-up questions.
 
 So when someone asks me something, or a question catches my interest enough to research it, I try to turn the answer into a living paper here, in the form of a dashboard. Each one is built to stay current and to be explored rather than just read:
