@@ -13,7 +13,7 @@ date: 2026-12-20
 import sys; sys.path.insert(0, "../..")
 from site_helpers import load, refreshed
 from IPython.display import Markdown
-ojs_define(seasons=load("seasons.csv"), ili=load("ili_weekly.csv"), evidence=load("evidence.csv"))
+ojs_define(seasons=load("seasons.csv"), ili=load("ili_weekly.csv"), evidence=load("evidence.csv"), burden=load("burden.csv"))
 Markdown(refreshed())
 ```
 
@@ -84,6 +84,47 @@ Plot.plot({
 
 The forecast line is drawn through 2026–27 too, so you can compare the four-season average (44.5%) with my judgment-based estimate.
 
+### How many people get flu each season
+
+The CDC estimates how many Americans got sick with flu each season, saw a doctor, were hospitalized or died, using hospital surveillance and models. Dividing by the US population gives the share of people affected. These figures cover everyone, vaccinated or not.
+
+```{ojs}
+viewof outcome = Inputs.radio(new Map([["Got sick", "illnesses"], ["Saw a doctor", "visits"], ["Hospitalized", "hosp"], ["Died", "deaths"]]), {value: "illnesses", label: "Outcome"})
+```
+
+```{ojs}
+{
+  const rows = burden.filter(d => d.measure === outcome);
+  const unit = rows[0].unit, pctUnit = unit === "%";
+  const fmt = v => pctUnit ? `${v.toFixed(1)}%` : `${Math.round(v)}`;
+  const past = rows.filter(d => !d.status.startsWith("so far"));
+  const med = d3.median(past, d => d.value);
+  const col = d => d.status === "final" ? "#2a78d6" : d.status === "preliminary" ? "#8fb8ea" : "#eb6834";
+  const sea = [...new Set([...rows.map(d => d.season), "2020–21", "2025–26"])].sort();
+  return html`<div class="ve-legend">
+      <span class="ve-key"><svg width="14" height="14"><rect width="14" height="14" fill="#2a78d6"/></svg>Final estimate</span>
+      <span class="ve-key"><svg width="14" height="14"><rect width="14" height="14" fill="#8fb8ea"/></svg>Preliminary</span>
+      <span class="ve-key"><svg width="14" height="14"><rect width="14" height="14" fill="#eb6834"/></svg>This season so far (range)</span>
+      <span class="ve-key"><svg width="22" height="14"><line x1="11" x2="11" y1="0" y2="14" stroke="#52514e" stroke-width="1.5"/></svg>95% range</span>
+    </div>${Plot.plot({
+    height: 360, marginLeft: 50, marginBottom: 55,
+    x: {label: null, domain: sea, tickRotate: -30},
+    y: {label: pctUnit ? "Share of US population (%)" : "Per 100,000 people", grid: true, zero: true},
+    marks: [
+      Plot.ruleY([med], {stroke: "#898781", strokeDasharray: "2 3"}),
+      Plot.text([med], {x: () => sea[0], y: d => d, text: d => `median ${fmt(d)}`, dy: -7, textAnchor: "start", dx: -12, fill: "#52514e"}),
+      Plot.barY(past, {x: "season", y: "value", fill: col, insetLeft: 4, insetRight: 4}),
+      Plot.ruleX(past, {x: "season", y1: "lo", y2: "hi", stroke: "#52514e", strokeWidth: 1.2}),
+      Plot.barY(rows.filter(d => d.status.startsWith("so far")), {x: "season", y1: "lo", y2: "hi", fill: "#eb6834", insetLeft: 4, insetRight: 4}),
+      Plot.text(sea.filter(s => s === "2020–21" || s === "2025–26").map(s => ({s})), {x: "s", y: 0, text: d => d.s === "2020–21" ? "almost no flu" : "not yet published", rotate: -90, textAnchor: "start", dx: -4, fill: "#898781", fontSize: 10}),
+      Plot.tip(rows, Plot.pointerX({x: "season", y: "value", title: d => `${d.season} (${d.status})\n${fmt(d.value)}${pctUnit ? " of Americans" : " per 100,000"}${d.count ? ` (~${d3.format(".2s")(d.count).replace("M", " million").replace("k", ",000")})` : ""}\n95% range ${fmt(d.lo)} to ${fmt(d.hi)}`}))
+    ]
+  })}`;
+}
+```
+
+In a typical season about **9% of Americans** get sick with flu, ranging from about 3% in a mild season to 15% in 2024–25, the worst since at least 2010. The orange bar for 2026–27 covers only the season so far and will grow until spring. The ranges are wide because most flu is never tested; the low end is better supported than the high end.
+
 ### Flu activity this season and past seasons
 
 The CDC counts each flu season from **week 40 of the year (the Sunday nearest October 1) to week 39 of the next year**. Most activity falls between December and March. Past seasons are lined up by week of season, so each month label refers to the current season's calendar.
@@ -130,7 +171,18 @@ Inputs.table(seasons, {
 VE answers one narrow question. Most people want to know three other things, and the evidence for each is different.
 
 ```{ojs}
-viewof risk = Inputs.range([0.5, 20], {value: 2.3, step: 0.1, label: "Risk if unvaccinated (%)", width: 420})
+sick = burden.filter(d => d.measure === "illnesses")
+sickPast = sick.filter(d => !d.status.startsWith("so far"))
+sickNow = sick.find(d => d.status.startsWith("so far"))
+presets = new Map([
+  [`Typical season (${d3.median(sickPast, d => d.value).toFixed(1)}%)`, +d3.median(sickPast, d => d.value).toFixed(1)],
+  [`Mild season, 2011–12 (${sickPast.find(d => d.season === "2011–12").value.toFixed(1)}%)`, +sickPast.find(d => d.season === "2011–12").value.toFixed(1)],
+  [`Bad season, 2024–25 (${sickPast.find(d => d.season === "2024–25").value.toFixed(1)}%)`, +sickPast.find(d => d.season === "2024–25").value.toFixed(1)],
+  [`${sickNow.season} so far (${sickNow.value.toFixed(1)}%)`, +sickNow.value.toFixed(1)],
+  ["Vaccine-trial placebo groups (2.3%)", 2.3]
+])
+viewof preset = Inputs.radio(presets, {value: presets.values().next().value, label: "Start from"})
+viewof risk = Inputs.range([0.5, 25], {value: preset, step: 0.1, label: "Risk if unvaccinated (%)", width: 420})
 viewof veIn = Inputs.range([0, 80], {value: fc.ve, step: 1, label: "Vaccine effectiveness (%)", width: 420})
 ```
 
@@ -146,7 +198,7 @@ viewof veIn = Inputs.range([0, 80], {value: fc.ve, step: 1, label: "Vaccine effe
 }
 ```
 
-The starting risk of 2.3% is what the placebo groups in the randomized trials averaged. It runs higher in bad seasons, in children and in crowded households. Move the sliders to see how much the absolute benefit depends on how much flu is going around.
+The presets come from the CDC estimates above. They count vaccinated and unvaccinated people together, so an unvaccinated person's own risk is somewhat higher. If about half of people are vaccinated and the vaccine is about 40% effective, it is roughly a quarter higher. Children catch flu more often than adults. Move the sliders to see how much the benefit depends on how much flu is going around.
 
 ```{ojs}
 forest = q => {
@@ -198,6 +250,7 @@ My estimate is **moderate effectiveness, about 40–55% against outpatient flu (
 - **2022–23 onward:** interim or subgroup estimates: [CDC MMWR interim 2023–24](https://www.cdc.gov/mmwr/volumes/73/wr/mm7308a3.htm), [Healio (pediatric 2021–24)](https://www.healio.com/news/pediatrics/20260423/flu-vaccines-reduced-pediatric-hospitalizations-outpatient-visits-in-recent-seasons), [Contemporary Pediatrics (2024–25)](https://www.contemporarypediatrics.com/view/seasonal-influenza-vaccine-effective-reducing-hospitalizations), [JAMA Network Open (2025–26)](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2850461), [Canada interim 2025/26](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12881843/).
 - **2026–27 estimate inputs:** [WHO vaccine composition for 2026–27](https://www.who.int/news/item/27-02-2026-recommendations-for-influenza-vaccine-composition-for-the-2026-2027-northern-hemisphere-season), [PAHO REVELAC-i mid-season 2026](https://www.paho.org/en/documents/revelac-i-influenza-vaccine-effectiveness-report-mid-season-2026).
 - **What it means for you:** each study is linked in [evidence.csv](data/evidence.csv): [Cochrane review of trials in healthy adults](https://www.cochrane.org/CD001269/ARI_vaccines-prevent-influenza-healthy-adults), [Ferdinands et al. 2021 on severity](https://journalclub.wustl.edu/2021/06/06/does-influenza-vaccination-attenuate-the-severity-of-breakthrough-infections-a-narrative-review-and-recommendations-for-further-research/), [Marques et al. 2026 on older adults](https://strathprints.strath.ac.uk/97206/1/Marques-etal-ERV-2026-Association-between-influenza-vaccination-and-severe-outcomes.pdf), [McMaster meta-analysis 2025](https://news.mcmaster.ca/seasonal-flu-shots-prevent-severe-disease-and-death-mcmaster-study-shows/), [US household study 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11582933/), [Hong Kong household trial 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6328591), [Michigan household study 2013](https://pubmed.ncbi.nlm.nih.gov/23413420/).
+- **How many people get flu:** [CDC estimated flu disease burden, past seasons](https://www.cdc.gov/flu-burden/php/data-vis/index.html) (2023–24 and 2024–25 preliminary) and [preliminary in-season estimates](https://www.cdc.gov/flu-burden/php/data-vis/inseason.html), divided by approximate Census mid-year US population. [Tokars et al. 2018](https://pubmed.ncbi.nlm.nih.gov/29206909) found a similar long-run average of about 8% with a different method.
 - **Weekly flu activity:** CDC FluView weighted influenza-like illness, national, via the [Delphi Epidata API](https://cmu-delphi.github.io/delphi-epidata/).
 
 ## Methods and assumptions
@@ -212,6 +265,7 @@ My estimate is **moderate effectiveness, about 40–55% against outpatient flu (
 - Seasons from 2022–23 mix interim, pediatric-only and outcome-specific numbers, so they are not strictly comparable with earlier all-ages finals.
 - A four-season average ignores strain match, the main driver of VE. A forecast that used early strain surveillance would likely do better.
 - 2020–21 has no estimate because almost no flu circulated.
+- The CDC's season totals are model estimates, not counts. This season's figure is entered by hand from CDC's weekly page (it is only published as an interactive chart), so it can lag by a week or more.
 - The trial evidence on getting sick is mostly from 1969–2009 and from healthy adults; it says less about children, older adults or today's vaccines.
 - The evidence on severity and spread comes from different studies, places and seasons, so the numbers are not directly comparable with each other.
 

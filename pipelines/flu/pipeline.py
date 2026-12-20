@@ -76,17 +76,78 @@ def ili():
     return df[["season", "season_week", "epiweek", "date", "wili"]]
 
 
+BURDEN_CSV = "https://www.cdc.gov/flu-burden/media/files/flu-disease-burden-past-season-rounded-estimates-all-ages.csv"
+MEASURES = {"illnesses": "Symptomatic Illnesses", "visits": "Medical Visits", "hosp": "Hospitalizations", "deaths": "Deaths"}
+
+
+def fetch_burden() -> pd.DataFrame:
+    """Try CDC's own CSV; return wide frame like sources/burden.csv, or raise."""
+    import io
+    raw = urllib.request.urlopen(urllib.request.Request(BURDEN_CSV, headers={"User-Agent": "weighing-the-evidence"}), timeout=60).read()
+    df = pd.read_csv(io.BytesIO(raw), encoding="utf-8-sig")
+    cols = {c.lower().strip(): c for c in df.columns}
+    season_col = next(c for k, c in cols.items() if "season" in k)
+    out = pd.DataFrame({"season": df[season_col].astype(str).str.strip()})
+    for key, label in MEASURES.items():
+        lab = label.lower()
+        est = next(c for k, c in cols.items() if k == lab or (k.startswith(lab) and "bound" not in k and "ui" not in k))
+        lo = next(c for k, c in cols.items() if k.startswith(lab) and "lower" in k)
+        hi = next(c for k, c in cols.items() if k.startswith(lab) and "upper" in k)
+        for name, col in [(key, est), (f"{key}_lo", lo), (f"{key}_hi", hi)]:
+            out[name] = pd.to_numeric(df[col].astype(str).str.replace(",", ""), errors="coerce")
+    out = out[out.season.str.match(r"^\d{4}-\d{4}$")].dropna(subset=["illnesses"])
+    out["season"] = [f"{a}–{b[2:]}" for a, b in out.season.str.split("-")]
+    if len(out) < 10:
+        raise ValueError(f"only {len(out)} seasons parsed")
+    return out
+
+
+def burden() -> tuple[pd.DataFrame, str]:
+    """Share of the US population with each outcome, by season, plus this season so far."""
+    src = pd.read_csv(source_dir("flu") / "burden.csv")
+    note = ""
+    try:
+        live = fetch_burden()
+        live["preliminary"] = live.season.map(dict(zip(src.season, src.preliminary))).fillna(True)
+        src = live
+    except Exception as e:
+        note = "CDC's past-season file couldn't be downloaded; using the saved copy."
+        print(f"  burden fetch failed ({e}); using sources/burden.csv")
+    pop = pd.read_csv(source_dir("flu") / "population.csv").set_index("season").population
+    cur = pd.read_csv(source_dir("flu") / "burden_current.csv")
+    rows = []
+    for key in MEASURES:
+        scale, unit = (100, "%") if key in ("illnesses", "visits") else (100_000, "per 100,000")
+        for r in src.itertuples():
+            n = pop.get(r.season)
+            if n is None:
+                continue
+            rows.append(dict(season=r.season, measure=key, unit=unit, value=getattr(r, key) / n * scale,
+                             lo=getattr(r, f"{key}_lo") / n * scale, hi=getattr(r, f"{key}_hi") / n * scale,
+                             count=getattr(r, key), status="preliminary" if str(r.preliminary) == "True" else "final"))
+        for r in cur.itertuples():
+            n = pop[r.season]
+            lo, hi = getattr(r, f"{key}_lo") / n * scale, getattr(r, f"{key}_hi") / n * scale
+            rows.append(dict(season=r.season, measure=key, unit=unit, value=(lo + hi) / 2, lo=lo, hi=hi,
+                             count=None, status=f"so far (to {r.as_of})"))
+    out = pd.DataFrame(rows)
+    out[["value", "lo", "hi"]] = out[["value", "lo", "hi"]].round(3)
+    return out, note
+
+
 def main():
     write_csv(seasons(), NAME, "seasons.csv")
     write_csv(pd.read_csv(source_dir("flu") / "evidence.csv"), NAME, "evidence.csv")
-    note = ""
+    b, note = burden()
+    write_csv(b, NAME, "burden.csv")
     try:
         write_csv(ili(), NAME, "ili_weekly.csv")
     except Exception as e:  # keep the last good file rather than failing the whole refresh
-        note = "Weekly flu activity couldn't be downloaded on this run; showing the last saved data."
+        note = (note + " " if note else "") + "Weekly flu activity couldn't be downloaded on this run; showing the last saved data."
         print(f"  ILI fetch failed ({e}); kept previous data")
     record_refresh(NAME, ["CDC US Flu VE Network and published interim estimates (sources/seasons.csv)",
-                          "CDC FluView weighted ILI via Delphi Epidata API"], note=note)
+                          "CDC FluView weighted ILI via Delphi Epidata API",
+                          "CDC estimated flu disease burden, past seasons and in-season (sources/burden*.csv)"], note=note)
 
 
 if __name__ == "__main__":

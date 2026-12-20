@@ -26,7 +26,7 @@ dashboards/<name>/
 | Dashboard | Pipeline | When it runs | Needs |
 |---|---|---|---|
 | ETF Explorer | `pipelines/etf/run.sh`: Yahoo Finance prices, FRED and EIA demand data, volatility and driver models, trade planner | Weekdays 22:40 UTC (after the US close), and when `pipelines/etf/` changes | Secrets `FRED_API_KEY`, `EIA_API_KEY` |
-| Flu vaccine | `pipelines/flu/pipeline.py`: VE estimates from `sources/seasons.csv`, weekly flu activity from CDC FluView | Mondays, October–May, and when `pipelines/flu/` changes | — |
+| Flu vaccine | `pipelines/flu/pipeline.py`: VE estimates from `sources/seasons.csv`, weekly flu activity from CDC FluView, season-by-season burden from CDC's past-seasons CSV (falls back to `sources/burden.csv`) | Mondays, October–May, and when `pipelines/flu/` changes | — |
 | Socialism | `pipelines/socialism/pipeline.py`: recomputes scores and summaries from `sources/actions.csv` | When `pipelines/socialism/` changes | — |
 | Christian denominations | `pipelines/christian-denominations/pipeline.py`: checks the hand-kept scores, fills in every year 1950–2024, computes the three broad factors and the axis correlations | When `pipelines/christian-denominations/` changes | — |
 
@@ -54,6 +54,7 @@ git add . && git commit -m "Re-score two actions" && git push
 
 - **Socialism:** edit or add rows in `pipelines/socialism/sources/actions.csv` and push. The pipeline recomputes scores and summaries and republishes.
 - **Flu:** when CDC publishes new VE estimates (interim in Feb–Mar, final after the season), update `pipelines/flu/sources/seasons.csv` and push. Set `verified` to `yes` once a figure is checked against CDC's table.
+  - **This season's burden so far** is only published as an interactive chart on [CDC's in-season page](https://www.cdc.gov/flu-burden/php/data-vis/inseason.html), so it is entered by hand: copy the illness, visit, hospitalization and death ranges and the "data through" date into `pipelines/flu/sources/burden_current.csv` and push. When CDC publishes a finished season, add it to `sources/burden.csv` (the pipeline also tries CDC's CSV automatically) and add its population to `sources/population.csv`.
 - **Christian denominations:** edit `pipelines/christian-denominations/sources/` (`scores.csv` for the fixed axes, `history.csv` for openness, diffusion and Bible translation by anchor year, `diversity.csv` for the halo) and push. The pipeline stops with a clear message if a score is out of range or a name doesn't match.
 - **ETF:** runs by itself. To change funds or models, edit the scripts in `pipelines/etf/`.
 
