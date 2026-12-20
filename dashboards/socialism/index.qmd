@@ -207,7 +207,7 @@ print(quiz([
   dict(type="choice", q=f"{span}, which president's executive orders, agency rules and signed laws did the most, on average, to shift the economy from markets toward government ownership, control or redistribution?", options=names, answer=names.index(gov),
        target="Overall score by administration",
        explain=f"{gov}, with a size-weighted score of {m.loc[gov,'size_weighted_avg']:+.1f} on the page's scale. {m.loc[gov,'toward_government']:.0f}% of its sampled actions pointed toward government."),
-  dict(type="number", q="Out of every 100 sampled actions by recent presidents, about how many moved the economy neither way?",
+  dict(type="number", q=f"{span}, on average, about how many of every 100 presidential actions (executive orders, agency rules and signed laws) moved the economy neither toward government nor toward markets?",
        min=0, max=100, step=1, unit="", answer=round(quiet), tolerance=8, target="Which way did each action point?",
        explain=f"About {quiet:.0f} in 100. Most actions are routine: appropriations, renamings, technical fixes. The differences between presidents come from the remaining minority."),
   dict(type="choice", q=f"{span}, which president had the largest share of actions shifting the economy from government toward markets, such as deregulation, privatization or tax cuts?", options=names, answer=names.index(mkt),
