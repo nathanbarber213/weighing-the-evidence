@@ -301,7 +301,7 @@ print(quiz([
        hint="0% means no protection; 100% means complete protection.",
        min=0, max=100, step=1, unit="%", answer=round(avg), tolerance=8, target="Effectiveness by season",
        explain=f"About {avg:.0f}%. Only {lo_n} of {n} seasons reached 50%; the best was {past.actual.max():.0f}% and the worst {past.actual.min():.0f}%."),
-  dict(type="choice", q="In which season did the flu shot work worst?", options=w_opts, answer=w_ans, target="Effectiveness by season",
+  dict(type="choice", q="In which season was the flu shot least effective?", options=w_opts, answer=w_ans, target="Effectiveness by season",
        explain=f"{worst.season}: {worst.actual:.0f}% effective. {worst.note if isinstance(worst.note, str) else ''}".strip()),
   dict(type="number", q="In a typical season, what share of Americans come down with flu?",
        min=0, max=30, step=0.5, decimals=1, unit="%", answer=round(ill.median(), 1), tolerance=2.5, target="How many people get flu",
