@@ -1,0 +1,315 @@
+{
+ "item": {
+  "link": {
+   "rel": "self",
+   "url": "https://www.sciencebase.gov/catalog/item/6798fd34d34ea8c18376e8ee"
+  },
+  "relatedItems": {
+   "link": {
+    "url": "https://www.sciencebase.gov/catalog/itemLinks?itemId=6798fd34d34ea8c18376e8ee",
+    "rel": "related"
+   }
+  },
+  "id": "6798fd34d34ea8c18376e8ee",
+  "title": "Mineral Commodity Summaries 2025 - World Production, Capacity, and Reserves Commodity Data Release",
+  "summary": "This data release contains the world production data extracted from the commodity chapters in the USGS Mineral Commodity Summaries 2025.",
+  "body": "This data release contains the world production data extracted from the commodity chapters in the USGS Mineral Commodity Summaries 2025.",
+  "citation": "National Minerals Information Center, 2025, U.S. Geological Survey Mineral Commodity Summaries 2025 Data Release (ver. 2.0, April 2025): U.S. Geological Survey data release, https://doi.org/10.5066/P13XCP3R.",
+  "purpose": "Published on an annual basis, the USGS Mineral Commodity Summaries report is the earliest Government publication to furnish estimates covering nonfuel mineral industry data. Data sheets contain information on the domestic industry structure, Government programs, tariffs, and 5-year salient statistics for over 90 individual minerals and materials.",
+  "provenance": {
+   "dataSource": "Input directly",
+   "dateCreated": "2025-01-28T15:52:20Z",
+   "lastUpdated": "2025-04-08T22:14:13Z"
+  },
+  "maintenanceUpdateFrequency": "Annually",
+  "hasChildren": false,
+  "parentId": "677eaf95d34e760b392c4970",
+  "contacts": [
+   {
+    "name": "Elizabeth Sangine",
+    "type": "Point of Contact",
+    "contactType": "person",
+    "email": "escottsangine@usgs.gov",
+    "jobTitle": "Chief Mineral Commodities",
+    "organization": {
+     "displayText": "USGS - Northeast Region"
+    },
+    "primaryLocation": {
+     "officePhone": "703-648-7720",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "National Center,John W Powell FB",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20192"
+     }
+    }
+   },
+   {
+    "name": "USGS - Northeast Region",
+    "type": "Point of Contact",
+    "contactType": "organization",
+    "email": "escottsangine@usgs.gov",
+    "jobTitle": "Chief Mineral Commodities",
+    "organization": {},
+    "primaryLocation": {
+     "officePhone": "703-648-7720",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "National Center,John W Powell FB",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20192"
+     }
+    }
+   },
+   {
+    "name": "National Minerals Information Center",
+    "type": "Originator",
+    "organization": {},
+    "primaryLocation": {
+     "streetAddress": {},
+     "mailAddress": {}
+    }
+   },
+   {
+    "name": "U.S. Geological Survey, Northeast Region",
+    "type": "Metadata Contact",
+    "contactType": "organization",
+    "organizationsPerson": "Robert M Callaghan",
+    "email": "rcallaghan@usgs.gov",
+    "jobTitle": "Physical Scientist",
+    "organization": {},
+    "primaryLocation": {
+     "officePhone": "703-648-7709",
+     "faxPhone": "703-648-7757",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "Mail Stop 989, 12201 Sunrise Valley Dr",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20202",
+      "country": "US"
+     }
+    }
+   },
+   {
+    "name": "Robert M Callaghan",
+    "type": "Metadata Contact",
+    "contactType": "person",
+    "email": "rcallaghan@usgs.gov",
+    "jobTitle": "Physical Scientist",
+    "organization": {
+     "displayText": "U.S. Geological Survey, Northeast Region"
+    },
+    "primaryLocation": {
+     "officePhone": "703-648-7709",
+     "faxPhone": "703-648-7757",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "Mail Stop 989, 12201 Sunrise Valley Dr",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20202",
+      "country": "US"
+     }
+    }
+   },
+   {
+    "name": "U.S. Geological Survey - ScienceBase",
+    "oldPartyId": 70157,
+    "type": "Distributor",
+    "contactType": "organization",
+    "onlineResource": "https://www.sciencebase.gov",
+    "email": "sciencebase@usgs.gov",
+    "organization": {},
+    "primaryLocation": {
+     "name": "U.S. Geological Survey - ScienceBase - Location",
+     "officePhone": "18882758747",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "Denver Federal Center",
+      "line2": "Building 810",
+      "mailStopCode": "302",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80225",
+      "country": "United States"
+     }
+    }
+   }
+  ],
+  "webLinks": [
+   {
+    "type": "Online Link",
+    "uri": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+    "rel": "related",
+    "hidden": false
+   },
+   {
+    "type": "Online Link",
+    "uri": "https://doi.org/10.5066/P9WCYUI6",
+    "rel": "related",
+    "hidden": false
+   }
+  ],
+  "browseCategories": [
+   "Data"
+  ],
+  "tags": [
+   {
+    "type": "Theme",
+    "scheme": "USGS Metadata Identifier",
+    "name": "USGS:63d1a485d34e06fef150072f"
+   },
+   {
+    "type": "Place",
+    "scheme": "Common geographic areas",
+    "name": "United States"
+   },
+   {
+    "type": "Theme",
+    "name": "mineral commodity world production"
+   },
+   {
+    "type": "Theme",
+    "name": "mineral reserves"
+   },
+   {
+    "type": "Theme",
+    "name": "global production"
+   },
+   {
+    "type": "Theme",
+    "name": "global capacity"
+   },
+   {
+    "type": "Theme",
+    "name": "mine production"
+   },
+   {
+    "type": "Theme",
+    "name": "refinery production"
+   }
+  ],
+  "dates": [
+   {
+    "type": "Publication",
+    "dateString": "2025-01-31",
+    "label": "Publication Date"
+   },
+   {
+    "type": "Start",
+    "dateString": "2020",
+    "label": ""
+   },
+   {
+    "type": "End",
+    "dateString": "2024",
+    "label": ""
+   }
+  ],
+  "spatial": {
+   "boundingBox": {
+    "minX": -180.0,
+    "maxX": 180.0,
+    "minY": -90.0,
+    "maxY": 90.0
+   }
+  },
+  "files": [
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2025_World_Data.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__92/f6/90/92f690853b1b1dc6a8000c1da24a7bbfd9f670d0",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 134507,
+    "dateUploaded": "2025-01-29T15:25:54Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "535be88dd70beac4d112035fc6622cbc",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__92%2Ff6%2F90%2F92f690853b1b1dc6a8000c1da24a7bbfd9f670d0",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__92%2Ff6%2F90%2F92f690853b1b1dc6a8000c1da24a7bbfd9f670d0",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__92%2Ff6%2F90%2F92f690853b1b1dc6a8000c1da24a7bbfd9f670d0&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2025_World_Data.xml",
+    "title": null,
+    "contentType": "application/fgdc+xml",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__48/b6/8f/48b68f47febd8cb4e60182a70d93653e637cba88",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 18863,
+    "dateUploaded": "2025-04-08T22:11:54Z",
+    "originalMetadata": true,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "138503c81703550daa055af885371171",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__48%2Fb6%2F8f%2F48b68f47febd8cb4e60182a70d93653e637cba88",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__48%2Fb6%2F8f%2F48b68f47febd8cb4e60182a70d93653e637cba88",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__48%2Fb6%2F8f%2F48b68f47febd8cb4e60182a70d93653e637cba88&allowOpen=true",
+    "metadataHtmlViewUri": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee?f=__disk__48%2Fb6%2F8f%2F48b68f47febd8cb4e60182a70d93653e637cba88&transform=1"
+   }
+  ],
+  "distributionLinks": [
+   {
+    "uri": "https://www.sciencebase.gov/catalog/file/get/6798fd34d34ea8c18376e8ee",
+    "title": "Download Attached Files",
+    "type": "downloadLink",
+    "typeLabel": "Download Link",
+    "rel": "alternate",
+    "name": "MineralCommodit.zip",
+    "files": [
+     {
+      "name": "MCS2025_World_Data.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 134507,
+      "checksum": {
+       "value": "535be88dd70beac4d112035fc6622cbc",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2025_World_Data.xml",
+      "title": null,
+      "contentType": "application/fgdc+xml",
+      "size": 18863,
+      "checksum": {
+       "value": "138503c81703550daa055af885371171",
+       "type": "MD5"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "children": []
+}

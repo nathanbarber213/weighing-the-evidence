@@ -1,0 +1,727 @@
+{
+ "item": {
+  "link": {
+   "rel": "self",
+   "url": "https://www.sciencebase.gov/catalog/item/69837ec8b66b01367d7ec7d9"
+  },
+  "relatedItems": {
+   "link": {
+    "url": "https://www.sciencebase.gov/catalog/itemLinks?itemId=69837ec8b66b01367d7ec7d9",
+    "rel": "related"
+   }
+  },
+  "id": "69837ec8b66b01367d7ec7d9",
+  "title": "Mineral Commodity Summaries 2026 Data Release - Mineral Industry Trends and Salient Statistics",
+  "summary": "This data release contains the U.S. salient statistics and world production data extracted from the tables and figures of the USGS Mineral Commodity Summaries 2026 that give an overview of the U.S. mineral industry in 2025.",
+  "body": "This data release contains the U.S. salient statistics and world production data extracted from the tables and figures of the USGS Mineral Commodity Summaries 2026 that give an overview of the U.S. mineral industry in 2025.",
+  "citation": "National Minerals Information Center, 2026, U.S. Geological Survey Mineral Commodity Summaries 2026 Data Release: U.S. Geological Survey data release, https://doi.org/10.5066/P1WKQ63T.",
+  "purpose": "Published on an annual basis, the USGS Mineral Commodity Summaries report is the earliest Government publication to furnish estimates covering nonfuel mineral industry data. Data sheets contain information on the domestic industry structure, Government programs, tariffs, and 5-year salient statistics for over 90 individual minerals and materials.",
+  "provenance": {
+   "dataSource": "Input directly",
+   "dateCreated": "2026-02-04T17:15:52Z",
+   "lastUpdated": "2026-05-27T15:15:42Z"
+  },
+  "maintenanceUpdateFrequency": "Annually",
+  "hasChildren": false,
+  "parentId": "696a75d5d4be0228872d3bf8",
+  "contacts": [
+   {
+    "name": "Robert M Callaghan",
+    "type": "Point of Contact",
+    "contactType": "person",
+    "email": "rcallaghan@usgs.gov",
+    "jobTitle": "Physical Scientist",
+    "organization": {
+     "displayText": "USGS"
+    },
+    "primaryLocation": {
+     "officePhone": "703-648-7709",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "National Center, John W Powell FB",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20192"
+     }
+    }
+   },
+   {
+    "name": "USGS",
+    "type": "Point of Contact",
+    "email": "rcallaghan@usgs.gov",
+    "jobTitle": "Physical Scientist",
+    "organization": {},
+    "primaryLocation": {
+     "officePhone": "703-648-7709",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "National Center, John W Powell FB",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20192"
+     }
+    }
+   },
+   {
+    "name": "National Minerals Information Center",
+    "type": "Originator",
+    "organization": {},
+    "primaryLocation": {
+     "streetAddress": {},
+     "mailAddress": {}
+    }
+   },
+   {
+    "name": "Robert C Goodin",
+    "type": "Metadata Contact",
+    "contactType": "person",
+    "email": "rgoodin@usgs.gov",
+    "jobTitle": "Physical Scientist",
+    "organization": {
+     "displayText": "USGS"
+    },
+    "primaryLocation": {
+     "officePhone": "703-648-7710",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "National Center, John W Powell FB",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20192"
+     }
+    }
+   },
+   {
+    "name": "USGS",
+    "type": "Metadata Contact",
+    "email": "rgoodin@usgs.gov",
+    "jobTitle": "Physical Scientist",
+    "organization": {},
+    "primaryLocation": {
+     "officePhone": "703-648-7710",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "National Center, John W Powell FB",
+      "city": "Reston",
+      "state": "VA",
+      "zip": "20192"
+     }
+    }
+   },
+   {
+    "name": "U.S. Geological Survey - ScienceBase",
+    "oldPartyId": 70157,
+    "type": "Distributor",
+    "contactType": "organization",
+    "onlineResource": "https://www.sciencebase.gov",
+    "email": "sciencebase@usgs.gov",
+    "organization": {},
+    "primaryLocation": {
+     "name": "U.S. Geological Survey - ScienceBase - Location",
+     "officePhone": "18882758747",
+     "streetAddress": {},
+     "mailAddress": {
+      "line1": "Denver Federal Center",
+      "line2": "Building 810",
+      "mailStopCode": "302",
+      "city": "Denver",
+      "state": "CO",
+      "zip": "80225",
+      "country": "United States"
+     }
+    }
+   }
+  ],
+  "webLinks": [
+   {
+    "uri": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+    "title": "USGS National Minerals Information Center's Mineral Commodity Summaries Webpage",
+    "hidden": false
+   },
+   {
+    "type": "Related_Primary_Publication",
+    "typeLabel": "Related Primary Publication",
+    "uri": "https://doi.org/10.3133/mcs2026",
+    "title": "U.S. Geological Survey, 2026, Mineral commodity summaries 2026 (ver. 1.3, May 2026): U.S. Geological Survey, 222 p., https://doi.org/10.3133/mcs2026.",
+    "hidden": false
+   }
+  ],
+  "browseCategories": [
+   "Data"
+  ],
+  "tags": [
+   {
+    "type": "Theme",
+    "scheme": "ISO 19115 Topic Category",
+    "name": "economy"
+   },
+   {
+    "type": "Theme",
+    "scheme": "ISO 19115 Topic Category",
+    "name": "geoscientificInformation"
+   },
+   {
+    "type": "Theme",
+    "scheme": "USGS Thesaurus",
+    "name": "business and economics"
+   },
+   {
+    "type": "Theme",
+    "scheme": "USGS Thesaurus",
+    "name": "materials flow (commodities)"
+   },
+   {
+    "type": "Place",
+    "scheme": "Common geographic areas",
+    "name": "United States"
+   }
+  ],
+  "dates": [
+   {
+    "type": "Publication",
+    "dateString": "2026-02-06",
+    "label": "Publication Date"
+   },
+   {
+    "type": "Start",
+    "dateString": "2021",
+    "label": ""
+   },
+   {
+    "type": "End",
+    "dateString": "2025",
+    "label": ""
+   }
+  ],
+  "spatial": {
+   "boundingBox": {
+    "minX": -170.0,
+    "maxX": -65.0,
+    "minY": 20.0,
+    "maxY": 72.0
+   }
+  },
+  "files": [
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig1_Minerals_in_Economy.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__71/83/a1/7183a1e94d95e7a4346920a73787a3f7509550bd",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 1835,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "0fb9b279635c256788aca80d31063f07",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__71%2F83%2Fa1%2F7183a1e94d95e7a4346920a73787a3f7509550bd",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__71%2F83%2Fa1%2F7183a1e94d95e7a4346920a73787a3f7509550bd",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__71%2F83%2Fa1%2F7183a1e94d95e7a4346920a73787a3f7509550bd&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig2_Net_Import_Reliance.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__e8/ea/c2/e8eac272416293ccbb00be9271ecd07a4d549456",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 7584,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "ac4593283060f39d39caa2af2bcd37c9",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e8%2Fea%2Fc2%2Fe8eac272416293ccbb00be9271ecd07a4d549456",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e8%2Fea%2Fc2%2Fe8eac272416293ccbb00be9271ecd07a4d549456",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e8%2Fea%2Fc2%2Fe8eac272416293ccbb00be9271ecd07a4d549456&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig3_Major_Import_Sources.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__ce/72/ae/ce72ae30205494334a5bfe2195781ae2d5747bc9",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 7095,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "013c72116dcbc3e492f17bf5fcef965f",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__ce%2F72%2Fae%2Fce72ae30205494334a5bfe2195781ae2d5747bc9",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__ce%2F72%2Fae%2Fce72ae30205494334a5bfe2195781ae2d5747bc9",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__ce%2F72%2Fae%2Fce72ae30205494334a5bfe2195781ae2d5747bc9&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig4_Value_by_Type.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__e2/89/24/e2892445882ff11c34a185e0a0c987b08c51ade9",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 227,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "49148c715ec320b3361a92593088c376",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e2%2F89%2F24%2Fe2892445882ff11c34a185e0a0c987b08c51ade9",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e2%2F89%2F24%2Fe2892445882ff11c34a185e0a0c987b08c51ade9",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__e2%2F89%2F24%2Fe2892445882ff11c34a185e0a0c987b08c51ade9&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig10_Price_Growth_Rates.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__57/d7/20/57d720358dd4fc92b788ecb0929b80e65c527d90",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 11714,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "df763736bf5b4a4f3f845a4da6eb3f33",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__57%2Fd7%2F20%2F57d720358dd4fc92b788ecb0929b80e65c527d90",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__57%2Fd7%2F20%2F57d720358dd4fc92b788ecb0929b80e65c527d90",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__57%2Fd7%2F20%2F57d720358dd4fc92b788ecb0929b80e65c527d90&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig11_Pch_Consump_2024_2025.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__d2/8a/df/d28adf8c27e4726013a7643feba2150b5256f519",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 1553,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "fd401d722b627edf641e493f4e20b111",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__d2%2F8a%2Fdf%2Fd28adf8c27e4726013a7643feba2150b5256f519",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__d2%2F8a%2Fdf%2Fd28adf8c27e4726013a7643feba2150b5256f519",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__d2%2F8a%2Fdf%2Fd28adf8c27e4726013a7643feba2150b5256f519&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig12_Pch_Consump_2021_2025.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__52/ff/48/52ff48de56690e565749fd82fde1f1e2c676e864",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 1586,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "16642e849419325c28b488ee43ca4b2f",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__52%2Fff%2F48%2F52ff48de56690e565749fd82fde1f1e2c676e864",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__52%2Fff%2F48%2F52ff48de56690e565749fd82fde1f1e2c676e864",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__52%2Fff%2F48%2F52ff48de56690e565749fd82fde1f1e2c676e864&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Fig13_Scrap.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__9c/6a/0d/9c6a0db5f42c6f83a0131848d1914b5ee521d8ab",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 938,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "689d4085fe8b5fad93ff00f8b82de362",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__9c%2F6a%2F0d%2F9c6a0db5f42c6f83a0131848d1914b5ee521d8ab",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__9c%2F6a%2F0d%2F9c6a0db5f42c6f83a0131848d1914b5ee521d8ab",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__9c%2F6a%2F0d%2F9c6a0db5f42c6f83a0131848d1914b5ee521d8ab&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Mineral_Industry_Trends_and_Salient_Statistics.zip",
+    "title": null,
+    "contentType": "application/zip",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__2f/1d/a8/2f1da894db5bd03ba3edd4e74792e161547886dc",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 18582,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "72d911359632d522702e29fc5f47eedf",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__2f%2F1d%2Fa8%2F2f1da894db5bd03ba3edd4e74792e161547886dc",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__2f%2F1d%2Fa8%2F2f1da894db5bd03ba3edd4e74792e161547886dc"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_T1_Mineral_Industry_Trends.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__21/94/98/219498f495f273c5098ede404b91a6c9efe837f5",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 783,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "b7d7893f2083a5ac7cad6cf379c8cd7c",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__21%2F94%2F98%2F219498f495f273c5098ede404b91a6c9efe837f5",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__21%2F94%2F98%2F219498f495f273c5098ede404b91a6c9efe837f5",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__21%2F94%2F98%2F219498f495f273c5098ede404b91a6c9efe837f5&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_T2_Mineral_Economic_Trends.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__eb/46/9c/eb469cbd96b9f151aa13dcbdc0e2f355712395dc",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 1243,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "b7a8543ad460216c1f8371d46ff6a7e7",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__eb%2F46%2F9c%2Feb469cbd96b9f151aa13dcbdc0e2f355712395dc",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__eb%2F46%2F9c%2Feb469cbd96b9f151aa13dcbdc0e2f355712395dc",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__eb%2F46%2F9c%2Feb469cbd96b9f151aa13dcbdc0e2f355712395dc&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_T3_State_Value_Rank.csv",
+    "title": null,
+    "contentType": "text/csv",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__b7/ef/a1/b7efa114a2116eafd262e493a1b40dd0716400b3",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 9086,
+    "dateUploaded": "2026-02-04T17:14:58Z",
+    "originalMetadata": false,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "6612f94d3ef24586cbbc311ec33c4b5b",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__b7%2Fef%2Fa1%2Fb7efa114a2116eafd262e493a1b40dd0716400b3",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__b7%2Fef%2Fa1%2Fb7efa114a2116eafd262e493a1b40dd0716400b3",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__b7%2Fef%2Fa1%2Fb7efa114a2116eafd262e493a1b40dd0716400b3&allowOpen=true"
+   },
+   {
+    "cuid": null,
+    "key": null,
+    "bucket": null,
+    "published": false,
+    "node": null,
+    "name": "MCS2026_Mineral_Industry_Trends_and_Salient_Statistics.xml",
+    "title": null,
+    "contentType": "application/fgdc+xml",
+    "contentEncoding": null,
+    "pathOnDisk": "__disk__14/8e/be/148ebe9d29837e6ba8a2503bbf96b12ed4c445ac",
+    "processed": false,
+    "processToken": null,
+    "imageWidth": null,
+    "imageHeight": null,
+    "size": 75001,
+    "dateUploaded": "2026-02-06T16:49:58Z",
+    "originalMetadata": true,
+    "useForPreview": false,
+    "movedToS3": false,
+    "s3Object": null,
+    "checksum": {
+     "value": "b2b8ca980b9ca002621eeb212925054b",
+     "type": "MD5"
+    },
+    "url": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__14%2F8e%2Fbe%2F148ebe9d29837e6ba8a2503bbf96b12ed4c445ac",
+    "downloadUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__14%2F8e%2Fbe%2F148ebe9d29837e6ba8a2503bbf96b12ed4c445ac",
+    "viewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__14%2F8e%2Fbe%2F148ebe9d29837e6ba8a2503bbf96b12ed4c445ac&allowOpen=true",
+    "metadataHtmlViewUri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9?f=__disk__14%2F8e%2Fbe%2F148ebe9d29837e6ba8a2503bbf96b12ed4c445ac&transform=1"
+   }
+  ],
+  "distributionLinks": [
+   {
+    "uri": "https://www.sciencebase.gov/catalog/file/get/69837ec8b66b01367d7ec7d9",
+    "title": "Download Attached Files",
+    "type": "downloadLink",
+    "typeLabel": "Download Link",
+    "rel": "alternate",
+    "name": "MineralCommodit.zip",
+    "files": [
+     {
+      "name": "MCS2026_Fig1_Minerals_in_Economy.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 1835,
+      "checksum": {
+       "value": "0fb9b279635c256788aca80d31063f07",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Fig2_Net_Import_Reliance.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 7584,
+      "checksum": {
+       "value": "ac4593283060f39d39caa2af2bcd37c9",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Fig3_Major_Import_Sources.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 7095,
+      "checksum": {
+       "value": "013c72116dcbc3e492f17bf5fcef965f",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Fig4_Value_by_Type.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 227,
+      "checksum": {
+       "value": "49148c715ec320b3361a92593088c376",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Fig10_Price_Growth_Rates.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 11714,
+      "checksum": {
+       "value": "df763736bf5b4a4f3f845a4da6eb3f33",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Fig11_Pch_Consump_2024_2025.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 1553,
+      "checksum": {
+       "value": "fd401d722b627edf641e493f4e20b111",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Fig12_Pch_Consump_2021_2025.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 1586,
+      "checksum": {
+       "value": "16642e849419325c28b488ee43ca4b2f",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Fig13_Scrap.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 938,
+      "checksum": {
+       "value": "689d4085fe8b5fad93ff00f8b82de362",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Mineral_Industry_Trends_and_Salient_Statistics.zip",
+      "title": null,
+      "contentType": "application/zip",
+      "size": 18582,
+      "checksum": {
+       "value": "72d911359632d522702e29fc5f47eedf",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_T1_Mineral_Industry_Trends.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 783,
+      "checksum": {
+       "value": "b7d7893f2083a5ac7cad6cf379c8cd7c",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_T2_Mineral_Economic_Trends.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 1243,
+      "checksum": {
+       "value": "b7a8543ad460216c1f8371d46ff6a7e7",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_T3_State_Value_Rank.csv",
+      "title": null,
+      "contentType": "text/csv",
+      "size": 9086,
+      "checksum": {
+       "value": "6612f94d3ef24586cbbc311ec33c4b5b",
+       "type": "MD5"
+      }
+     },
+     {
+      "name": "MCS2026_Mineral_Industry_Trends_and_Salient_Statistics.xml",
+      "title": null,
+      "contentType": "application/fgdc+xml",
+      "size": 75001,
+      "checksum": {
+       "value": "b2b8ca980b9ca002621eeb212925054b",
+       "type": "MD5"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "children": []
+}
