@@ -3,4 +3,5 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 python "$HERE/fetch.py"
+python "$HERE/fetch_images.py" || echo "image download failed; keeping existing images"
 if [ -f "$HERE/pipeline.py" ]; then python "$HERE/pipeline.py"; else mkdir -p "$HERE/../../dashboards/minerals/data"; date -u > "$HERE/../../dashboards/minerals/data/.fetched"; fi

@@ -4,6 +4,8 @@ subtitle: "Mineral prices and world production since 1900 as a long-run read on 
 description: "Real prices and world production for 29 minerals since 1900, linked to the batteries, reactors, grids and chips that use them, with an industrial baseline for comparison."
 categories: [Energy]
 date: 2026-12-20
+include-after-body: mineral-margin.html
+resources: [images/*]
 ---
 
 ::: {.callout-note appearance="simple"}
@@ -227,6 +229,19 @@ Downloads: [annual.csv](data/annual.csv) · [summary.csv](data/summary.csv) · [
 - **One technology at a time is not the same as a market share.** The map says which technologies use a mineral, not how much of its demand they account for.
 - **Rounding.** USGS rounds world production (for example to the nearest thousand tonnes) and withholds some company data, so the latest years and the top-producer shares are approximate.
 - **Indexes hide composition.** A group average can rise because one mineral soars; check the single-mineral view before reading too much into a group line.
+
+## Image credits
+
+```{python}
+import json
+from pathlib import Path
+p = Path("images/images.json")
+imgs = json.loads(p.read_text()) if p.exists() else {}
+Markdown("The mineral photos in the margin come from Wikimedia Commons, shown at half opacity:\n\n" + "\n".join(
+    f"- **{v['label']}:** [{v['title']}]({v['page']}) by {v['artist']}, [{v['license']}]({v['license_url']})" if v.get("license_url") else
+    f"- **{v['label']}:** [{v['title']}]({v['page']}) by {v['artist']}, {v['license']}"
+    for v in imgs.values()) if imgs else "*Images are downloaded on the next pipeline run.*")
+```
 
 ::: {.callout-warning appearance="simple"}
 This dashboard is for education and discussion, not investment advice. For trading the related funds, see [ETF Trading Tools](../etf/index.qmd).

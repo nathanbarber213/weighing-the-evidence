@@ -22,7 +22,7 @@ jobs:
       dashboard: minerals
       command: bash pipelines/minerals/run.sh
       requirements: pipelines/minerals/requirements.txt
-      commit_paths: pipelines/minerals/raw
+      commit_paths: pipelines/minerals/raw dashboards/minerals/images
     secrets:
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
   publish:
