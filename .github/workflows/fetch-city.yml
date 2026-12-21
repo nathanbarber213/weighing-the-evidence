@@ -1,0 +1,20 @@
+name: "Fetch: NYC benchmark frames"
+
+# On demand: downloads the New York City executive orders and adopted rules used to draw the
+# Adams (2025) and Mamdani (2026) samples for the socialism page.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/socialism/city/fetch_city.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: socialism
+      command: python pipelines/socialism/city/fetch_city.py
+      commit_paths: pipelines/socialism/city/raw
