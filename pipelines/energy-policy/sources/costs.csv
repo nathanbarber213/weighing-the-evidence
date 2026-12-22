@@ -1,0 +1,9 @@
+series,tech,year,value,unit,source,note,verified
+bess_pack,bess,2018,176,$/kWh,https://about.bnef.com/blog/behind-scenes-take-lithium-ion-battery-prices/,BNEF survey average across all segments as published that year,yes
+bess_pack,bess,2019,156,$/kWh,https://cleantechnica.com/2019/12/04/powering-the-ev-revolution-battery-packs-now-at-156-kwh-13-lower-than-2018-finds-bnef/,BNEF survey average as published that year,yes
+bess_pack,bess,2020,137,$/kWh,https://about.bnef.com/insights/clean-energy/battery-pack-prices-cited-below-100-kwh-for-the-first-time-in-2020-while-market-average-sits-at-137-kwh/,BNEF survey average as published that year,yes
+bess_pack,bess,2021,132,$/kWh,https://about.bnef.com/insights/clean-energy/battery-pack-prices-fall-to-an-average-of-132-kwh-but-rising-commodity-prices-start-to-bite/,BNEF survey average as published that year (real 2021 $),yes
+bess_pack,bess,2022,151,$/kWh,https://about.bnef.com/blog/lithium-ion-battery-pack-prices-rise-for-first-time-to-an-average-of-151-kwh/,BNEF survey average as published that year; first annual rise,yes
+bess_pack,bess,2023,139,$/kWh,https://www.energy-storage.news/li-ion-battery-pack-prices-fell-8-since-last-year-despite-metals-prices-rising-bloombergnef-says/,BNEF survey average as published that year,yes
+bess_pack,bess,2024,115,$/kWh,https://www.energy-storage.news/li-ion-battery-pack-prices-fell-8-since-last-year-despite-metals-prices-rising-bloombergnef-says/,BNEF survey average as published that year,yes
+bess_pack,bess,2025,108,$/kWh,https://about.bnef.com/insights/commodities/lithium-ion-battery-pack-prices/,BNEF survey average; stationary-storage packs alone averaged $70/kWh,yes

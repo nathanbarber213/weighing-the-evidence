@@ -1,0 +1,5 @@
+series,tech,date,value,unit,source,note,verified
+pv_module_mfg,pv,2022-06-30,7,GW per year,https://pv-magazine.com/?p=284626,SEIA/Wood Mackenzie: about 7 GW at end of Q2 2022 just before the IRA,yes
+pv_module_mfg,pv,2024-03-31,26,GW per year,https://seia.org/?p=5116,SEIA/Wood Mackenzie: exceeded 26 GW after a record Q1 2024,yes
+pv_module_mfg,pv,2024-12-31,42.5,GW per year,https://www.pv-magazine.com/?p=335118,Wood Mackenzie year-end 2024,yes
+pv_module_mfg,pv,2025-12-31,65.5,GW per year,https://www.seia.org/research-resources/us-solar-market-insight,SEIA/Wood Mackenzie year-end 2025,yes

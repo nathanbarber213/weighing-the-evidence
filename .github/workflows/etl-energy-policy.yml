@@ -1,0 +1,29 @@
+name: "Pipeline: Policy and the Energy Market"
+
+# Monthly (EIA and Census publish monthly), when pipelines/energy-policy/ changes, or by hand.
+on:
+  schedule:
+    - cron: "41 10 12 * *"     # 12th of each month, 10:41 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/energy-policy/**", "!pipelines/energy-policy/raw/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: energy-policy
+      command: bash pipelines/energy-policy/run.sh
+      commit_paths: pipelines/energy-policy/raw
+    secrets:
+      EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml
