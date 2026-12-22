@@ -6,5 +6,8 @@ hh_price,gas,price,Henry Hub natural gas spot price,$ per MMBtu,monthly,EIA natu
 lng_exports,gas,supply,U.S. LNG exports,Bcf per month,monthly,EIA natural gas exports via EIA API,,2000-01-01,2026-09-01
 gas_share,gas,deployment,Gas share of U.S. electricity generation,% of generation,monthly,EIA Electric Power Monthly via EIA API,"Natural gas generation divided by total generation, all sectors.",2001-01-01,2026-09-01
 solar_share,pv,deployment,Solar share of U.S. electricity generation,% of generation,monthly,EIA Electric Power Monthly via EIA API,All solar including small-scale rooftop,2014-01-01,2026-09-01
+pv_cells_imp,pv,supply,Solar cell imports,$ million per month,monthly,U.S. Census Bureau international trade API,"General imports, customs value, all countries.",2022-01-01,2026-10-01
+pv_cells_china,pv,supply,Solar cell imports: share from China,% of import value,monthly,U.S. Census Bureau international trade API,China including Hong Kong and Macau.,2022-01-01,2026-10-01
+pv_cells_sea,pv,supply,"Solar cell imports: share from Cambodia, Malaysia, Thailand and Vietnam",% of import value,monthly,U.S. Census Bureau international trade API,,2022-01-01,2026-10-01
 bess_pack,bess,price,Lithium-ion battery pack price (BNEF survey average),$ per kWh,annual,BloombergNEF annual battery price surveys (press releases),"Average across all segments, as published in each year's survey (real dollars of that year).",2018-07-01,2025-07-01
 pv_module_mfg,pv,supply,U.S. solar module manufacturing capacity,GW per year,point estimates,SEIA/Wood Mackenzie US Solar Market Insight,Nameplate factory capacity.,2022-06-30,2025-12-31
