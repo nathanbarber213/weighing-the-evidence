@@ -72,14 +72,12 @@ value = (r, k, resid) => {
   const flip = F.flip.includes(k), d = (flip ? 100 - r[k] : r[k]) - mean;
   return Math.max(0, Math.min(100, flip ? 50 - d : 50 + d));
 }
-popColor = d3.scaleSequentialLog([0.02, 35], d3.interpolateRgb("rgb(232,224,201)", "rgb(25,87,92)")).clamp(true)
 ```
 
 ```{ojs}
 viewof xk = Inputs.select(axisOptions, {label: "X-axis", width: Math.min(480, width), value: "openness"})
 viewof yk = Inputs.select(axisOptions, {label: "Y-axis", width: Math.min(480, width), value: "diffusion"})
-viewof sk = Inputs.select(new Map([...axisOptions, ["% of U.S. Christians", "population"]]), {label: "Dot size", width: Math.min(480, width), value: "context"})
-viewof cmode = Inputs.radio(new Map([["Theological leaning", "lean"], ["% of U.S. Christians", "pop"]]), {label: "Color", value: "lean"})
+viewof sk = Inputs.select(new Map([...axisOptions, ["% of U.S. Christians", "population"]]), {label: "Dot size", width: Math.min(480, width), value: "population"})
 viewof track = Inputs.select(["None", ...denoms.map(d => d.denomination)], {label: "Track", width: Math.min(320, width), value: "Roman Catholic"})
 viewof opts = Inputs.checkbox(["Show labels", "Show internal diversity", "Distinctive view"], {value: ["Show labels"]})
 timeActive = isTime(xk, resid) || isTime(yk, resid) || isTime(sk, resid)
@@ -96,7 +94,7 @@ pts = denoms.map(d => {
           bible: r.bible, x: value(r, xk, resid), y: value(r, yk, resid), z: value(r, sk, resid)};
 })
 rad = z => sk === "population" ? 4 + Math.sqrt(Math.max(0, z)) * 2.1 : 4 + z / 100 * 11
-color = d => cmode === "lean" ? LCOL[d.lean] : popColor(d.pop)
+color = d => LCOL[d.lean]
 tracked = pts.find(p => p.name === track)
 trail = tracked && (isTime(xk, resid) || isTime(yk, resid))
   ? [1950, 1985, 2024].filter(y => y !== year).map(y => { const r = rowAt(track, y); return {year: y, x: value(r, xk, resid), y: value(r, yk, resid)}; })
@@ -145,9 +143,7 @@ Plot.plot({
 
 ```{ojs}
 html`<div class="small">
-${cmode === "lean"
-  ? Object.entries(LCOL).map(([k, c]) => html`<span style="display:inline-flex;align-items:center;margin-right:12px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:5px"></span>${k}</span>`)
-  : html`<span>Color: % of U.S. Christians, log scale (pale 0.02% → dark 35%)</span>`}
+<span style="opacity:.75">Color: theological leaning · </span>${Object.entries(LCOL).map(([k, c]) => html`<span style="display:inline-flex;align-items:center;margin-right:12px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:5px"></span>${k}</span>`)}
 <span style="opacity:.75"> · Dot size: ${sk === "population" ? "% of U.S. Christians" : AXES.get(sk).split(" → ")[1]}${resid ? " · Distinctive view: 50 = typical for the axis's factor" : ""}</span>
 ${halo ? html`<div style="opacity:.75">Dashed halo: estimated spread of congregational and member views. Solid dot = official position. Small dark dot = estimated member average where documented divergence exists.</div>` : ""}
 ${tracked ? html`<p style="margin-top:.6rem"><b>${tracked.name}.</b> ${tracked.note} <i>Preferred translation, ${year}: ${tracked.bible}.</i></p>` : ""}
@@ -502,7 +498,7 @@ ev = np.linalg.eigvalsh(np.corrcoef(y[y.year == y1][AX].astype(float).T.values))
 f1 = ev[0] / ev.sum() * 100
 print(quiz([
   dict(type="choice", q="Which of these traditions holds the largest share of U.S. Christians?", options=b_opts, answer=b_ans, target="Dashboard",
-       explain=f"{big}: about {d.loc[big,'pop_share']:.0f}% (Pew). Set \"Dot size\" to \"% of U.S. Christians\" in the chart to compare them all."),
+       explain=f"{big}: about {d.loc[big,'pop_share']:.0f}% (Pew). Dot size in the chart shows each tradition's share of U.S. Christians."),
   dict(type="choice", q=f"From {y0} to {y1}, which tradition moved furthest toward letting sources beyond scripture, such as science, conscience or lived experience, shape how scripture is interpreted?", options=o_opts, answer=o_ans, target="Dashboard",
        explain=f"{op_top}: up {op[op_top]:.0f} points on the page's 0–100 scale from scripture alone to scripture with reason and experience. Drag the Year slider to watch the mainline churches move together."),
   dict(type="choice", q=f"Over the same years, did Southern Baptists move toward that position or away from it?", options=["Toward it", "Little change", "Away from it"],
