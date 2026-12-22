@@ -152,7 +152,7 @@ ${tracked ? html`<p style="margin-top:.6rem"><b>${tracked.name}.</b> ${tracked.n
 
 ### Set view: who shares which positions, over time
 
-Pick three axes. A tradition is "in" a set when its score is at or above the cutoff. Dashed outlines are within 5 points of a cutoff, so their placement is fragile. Only openness and diffusion have a time series; every other axis is held fixed.
+Pick three axes. A tradition is "in" a set when its score is at or above the cutoff. Dashed outlines are within 5 points of a cutoff, so their placement is fragile. The cutoff can be set anywhere from 10 to 90, but the diagram is most informative between roughly 30 and 70: below that range nearly every tradition falls inside every set, and above it most sets contain only one or two traditions, or none at all (women's ordination is the main exception, with several traditions scoring above 90). Only openness and diffusion have a time series; every other axis is held fixed.
 
 ```{ojs}
 SETN = new Map([["Scripture with reason and experience", "openness"], ["Horizontal morality", "moral"], ["God defends the marginalized", "godJust"],
@@ -162,7 +162,7 @@ setName = k => [...SETN].find(([, v]) => v === k)[0]
 viewof sA = Inputs.select(SETN, {label: "Set A", width: Math.min(320, width), value: "openness"})
 viewof sB = Inputs.select(SETN, {label: "Set B", width: Math.min(320, width), value: "diffusion"})
 viewof sC = Inputs.select(SETN, {label: "Set C", width: Math.min(320, width), value: "godJust"})
-viewof cut = Inputs.range([30, 70], {label: "Cutoff", step: 1, value: 50})
+viewof cut = Inputs.range([10, 90], {label: "Cutoff", step: 1, value: 50})
 viewof vyr = Inputs.range([1950, 2024], {label: "Year", step: 1, value: 2024})
 ```
 
