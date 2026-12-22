@@ -19,10 +19,12 @@ CRITERIA = ["ownership", "private_property", "control_of_production", "planning_
             "distribution", "pluralism", "end_goal"]
 WEIGHTS = np.array([20, 15, 10, 15, 15, 10, 15])
 ORDER = ["Clinton", "Bush", "Obama", "Trump (1st term)", "Biden", "Trump (2nd term)",
-         "Reagan (benchmark)", "FDR (benchmark)", "Attlee, UK (benchmark)"]
+         "Reagan (benchmark)", "FDR (benchmark)", "Attlee, UK (benchmark)",
+         "Adams, NYC 2025", "Mamdani, NYC 2026"]
 YEARS = {"Clinton": "1993–2001", "Bush": "2001–2009", "Obama": "2009–2017", "Trump (1st term)": "2017–2021",
          "Biden": "2021–2025", "Trump (2nd term)": "2025–", "Reagan (benchmark)": "1981–89",
-         "FDR (benchmark)": "1933–45", "Attlee, UK (benchmark)": "1945–51"}
+         "FDR (benchmark)": "1933–45", "Attlee, UK (benchmark)": "1945–51",
+         "Adams, NYC 2025": "2025", "Mamdani, NYC 2026": "2026"}
 DEM = {"Clinton", "Obama", "Biden", "FDR (benchmark)"}
 TYPES = {"Executive order": "executive_orders", "Significant rule": "agency_rules", "Law": "laws"}
 
@@ -42,8 +44,11 @@ def score(df):
     df["communist_markers"] = np.round(df[["private_property", "pluralism", "end_goal"]].mean(axis=1) / 4 * 100)
     df["direction"] = np.select([df.score > 0, df.score < 0], ["Toward government", "Toward markets"], "No change")
     df["classification"] = [classify(s, m) for s, m in zip(df.score, df.communist_markers)]
-    df["president_party"] = np.select([df.administration.str.startswith("Attlee"), df.administration.isin(DEM)], ["UK Labour government", "Democratic president"], "Republican president")
-    df["group"] = np.where(df.administration.str.contains("benchmark"), "Benchmark", "Modern")
+    df["president_party"] = np.select([df.administration.str.startswith("Attlee"), df.administration.str.contains("NYC"),
+                                       df.administration.isin(DEM)],
+                                      ["UK Labour government", "Democratic mayor (NYC)", "Democratic president"], "Republican president")
+    df["group"] = np.select([df.administration.str.contains("NYC"), df.administration.str.contains("benchmark")],
+                            ["City", "Benchmark"], "Modern")
     return df
 
 
@@ -94,7 +99,8 @@ def main():
     write_csv(by_cong, NAME, "by_congress_control.csv")
     record_refresh(NAME, ["Federal Register API (executive orders, significant rules)",
                           "govinfo.gov / Congress.gov (public laws)",
-                          "American Presidency Project, Wikipedia (benchmark executive-order titles)"],
+                          "American Presidency Project, Wikipedia (benchmark executive-order titles)",
+                          "NYC Council Legistar data (local laws), rules.cityofnewyork.us, nyc.gov (mayoral executive orders)"],
                    note="Scores are hand-assigned in sources/actions.csv; this run recomputes the summaries.",
                    actions=len(df))
 

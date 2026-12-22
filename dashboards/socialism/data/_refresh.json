@@ -1,10 +1,11 @@
 {
- "refreshed_at": "2026-12-22T00:06:46Z",
+ "refreshed_at": "2026-12-22T00:15:34Z",
  "sources": [
   "Federal Register API (executive orders, significant rules)",
   "govinfo.gov / Congress.gov (public laws)",
-  "American Presidency Project, Wikipedia (benchmark executive-order titles)"
+  "American Presidency Project, Wikipedia (benchmark executive-order titles)",
+  "NYC Council Legistar data (local laws), rules.cityofnewyork.us, nyc.gov (mayoral executive orders)"
  ],
  "note": "Scores are hand-assigned in sources/actions.csv; this run recomputes the summaries.",
- "actions": 812
+ "actions": 912
 }

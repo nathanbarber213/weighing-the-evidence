@@ -2,7 +2,7 @@
 title: "Toward Government or Markets?"
 include-after-body: doc-margin.html
 subtitle: "Scoring what presidents actually do against a definition of socialism"
-description: "A rubric for scoring how far a government action moves the economy toward government or toward markets, applied to random samples of actions from six administrations, with Reagan, FDR and Britain's Attlee government as optional benchmarks."
+description: "A rubric for scoring how far a government action moves the economy toward government or toward markets, applied to random samples of actions from six administrations, with Reagan, FDR, Britain's Attlee government and New York City's mayors as optional benchmarks."
 categories: [Politics]
 date: 2026-12-20
 ---
@@ -53,21 +53,21 @@ print("\n```{=html}\n<script type=\"application/json\" id=\"margin-docs\">" + js
 ## Dashboard
 
 ```{ojs}
-viewof bench = Inputs.checkbox(new Map([["US benchmarks (Reagan, FDR)", "us"], ["Socialist benchmark (Attlee, UK 1945–51)", "uk"]]), {label: "Also show", value: []})
+viewof bench = Inputs.checkbox(new Map([["US benchmarks (Reagan, FDR)", "us"], ["Socialist benchmark (Attlee, UK 1945–51)", "uk"], ["City benchmark (New York: Adams 2025, Mamdani 2026)", "city"]]), {label: "Also show", value: []})
 ```
 
 ```{ojs}
-kind = a => a.startsWith("Attlee") ? "uk" : a.includes("benchmark") ? "us" : "modern"
+kind = a => a.includes("NYC") ? "city" : a.startsWith("Attlee") ? "uk" : a.includes("benchmark") ? "us" : "modern"
 shown = a => kind(a) === "modern" || bench.includes(kind(a))
 by_admS = by_adm.filter(d => shown(d.administration))
 order = by_admS.map(d => d.administration)
-barColor = a => ({modern: "#2a78d6", us: "#898781", uk: "#a8321c"})[kind(a)]
+barColor = a => a.startsWith("Mamdani") ? "#6b4ca5" : a.startsWith("Adams") ? "#b3a3d3" : ({modern: "#2a78d6", us: "#898781", uk: "#a8321c"})[kind(a)]
 signed = v => v == null ? "n/a" : (v > 0 ? "+" : "") + v.toFixed(1)
 ```
 
 ### Overall score by administration
 
-Size-weighted average of about 100 randomly drawn actions per administration. The scale runs from −100 (toward markets) to +100 (toward government). Use the boxes above to add the benchmarks: grey for the US benchmarks, dark red for Britain's Attlee government, which called itself socialist and nationalized coal, rail, steel, aviation and the Bank of England.
+Size-weighted average of about 100 randomly drawn actions per administration. The scale runs from −100 (toward markets) to +100 (toward government). Use the boxes above to add the benchmarks: grey for the US benchmarks, dark red for Britain's Attlee government, which called itself socialist and nationalized coal, rail, steel, aviation and the Bank of England, and purple for New York City, where democratic socialist Zohran Mamdani (dark purple) is compared with his predecessor Eric Adams's last year (light purple). The city bars are scored against the city's own economy, so compare the two mayors with each other rather than with the presidents.
 
 ```{ojs}
 Plot.plot({
@@ -127,7 +127,7 @@ Plot.plot({
 })
 ```
 
-With benchmarks on: Reagan has no agency-rule sample, FDR is scored on executive orders only, and the Attlee government on Acts of Parliament only (Britain has no equivalent of executive orders or significant rules). Compare like with like: Attlee's Acts against each president's laws.
+With benchmarks on: Reagan has no agency-rule sample, FDR is scored on executive orders only, and the Attlee government on Acts of Parliament only (Britain has no equivalent of executive orders or significant rules). Compare like with like: Attlee's Acts against each president's laws. For New York, "executive orders" are the mayor's, "agency rules" are all adopted city rules, and "laws" are local laws passed by the City Council, most of which take effect without the mayor's signature.
 
 ### Who controlled Congress
 
@@ -188,6 +188,7 @@ The rubric follows the standard technical distinction: socialism is defined main
 - **Executive orders and significant final rules:** Federal Register API (rules flagged significant under EO 12866).
 - **Public laws:** each Congress's list of public laws (govinfo.gov / Congress.gov). Purely ceremonial laws were skipped.
 - **Benchmarks:** Reagan and FDR executive-order titles from Wikipedia's lists and the American Presidency Project; Reagan laws from Congress.gov.
+- **New York City:** mayoral executive orders from nyc.gov; local laws and their official summaries from the City Council's Legistar records (mirrored at [github.com/jehiah/nyc_legislation](https://github.com/jehiah/nyc_legislation)); adopted agency rules from [rules.cityofnewyork.us](https://rules.cityofnewyork.us/recently-adopted-rules/). The scripts that build the city samples are in `pipelines/socialism/city/`.
 - Every action in the table links to its source document.
 
 ## Methods and assumptions
@@ -196,6 +197,7 @@ The rubric follows the standard technical distinction: socialism is defined main
 - **Rules were partly drawn in blocks:** round 2 drew most rules as random blocks of five consecutive rules, which is cheaper but less precise than single draws.
 - **Congress control:** each action is tagged by the Congress in office on its date. Unified = president's party held both chambers; split = one each; divided = the other party held both.
 - **Benchmarks:** Reagan (50 executive orders + 51 laws) and FDR (50 executive orders) anchor the two ends of the US scale. Rules weren't flagged "significant" before 1993, so neither has a rule sample.
+- **City benchmark (New York City):** Zohran Mamdani, who calls himself a democratic socialist, in his first year as mayor (January to mid-December 2026), against Eric Adams's last full year (2025) scored the same way. Each mayor's sample is 50 actions: 17 of his regular executive orders (Adams issued 18 in 2025, Mamdani 26 in 2026; routine five-day extensions of the jail and shelter emergency orders are left out), 17 local laws and 16 adopted agency rules, drawn with seeds 20261225 (Adams) and 20261226 (Mamdani). Local laws come from the Council's Legistar records and are assigned to the mayor they were sent to, so end-of-session bills sent to Adams in December 2025 count as his even if they took effect in January. Rules come from the city's adopted-rules list, by effective date (about 30 days after adoption). Scope is judged against the city's economy rather than the nation's. Decisions by boards the mayor appoints count when the city publishes them as rules: Mamdani's random draw happened to include the Rent Guidelines Board's 2026 rent freeze on about 1 million stabilized apartments, scored +15 with scope 3, the largest action in either city sample.
 - **Socialist benchmark:** Clement Attlee's Labour government (July 1945 – October 1951). Labour's constitution then committed it to common ownership of the means of production, and it is the standard example of a democratic socialist government. The frame is all 413 Public General Acts passed in the six sessions of its two Parliaments (Wikipedia's chronological lists, by session and chapter number); 50 were drawn at random with seed 20261224 and scored on the same rubric. legislation.gov.uk was not used as the frame because it holds only some pre-1988 Acts and would miss many that were later repealed, such as steel nationalization.
 
 ## The strongest case on each side
@@ -213,6 +215,7 @@ The rubric follows the standard technical distinction: socialism is defined main
 - **The UK sample is smaller** (50 Acts), so its score carries more chance error than the modern samples. Its biggest Acts (rail, electricity, gas, steel, the NHS) happened not to be drawn; a different seed could score noticeably higher.
 - **Congress vs. president:** "Republican president with a Republican Congress" is mostly Trump's terms and Bush 2003–06, so the Congress view can't fully separate the two.
 - Trump's second term covers about 23 months.
+- **The city benchmark measures what a mayor can do, not only what he wants.** A mayor cannot nationalize industries, set income tax rates or regulate trade, and several of Mamdani's best-known pledges (free buses, higher taxes on top earners) need approval from the state, so they don't appear as city actions. City government is also regulation-heavy under any mayor: both samples lean toward government mainly through routine rules on waste collection, lead paint, emissions and consumer protection. The executive-order samples cover nearly every order issued (17 of 18 for Adams, 17 of 26 for Mamdani), but 50 actions is still a small sample, and a different draw of rules could move either score by several points.
 
 ```{python}
 #| output: asis
