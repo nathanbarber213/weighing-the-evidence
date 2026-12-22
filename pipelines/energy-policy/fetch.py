@@ -43,7 +43,17 @@ def get(url: str, params: list[tuple[str, str]], tries: int = 3, timeout: int = 
         try:
             with urllib.request.urlopen(q, timeout=timeout) as r:
                 body = r.read()
-                return json.loads(body) if body else None
+            if not body:
+                return None
+            try:
+                return json.loads(body)
+            except ValueError:
+                txt = body[:300].decode("utf-8", "replace")
+                for k in (KEY, CKEY):
+                    if k:
+                        txt = txt.replace(k, "***")
+                log(f"    non-JSON reply: {' '.join(txt.split())}")
+                return "ERROR"
         except Exception as e:  # noqa: BLE001
             msg = str(e)
             for k in (KEY, CKEY):
@@ -160,6 +170,9 @@ def imports():
                                     ("time", f"from {y}-01 to {y}-12"), ("key", CKEY)])
             if d == "ERROR":
                 FAIL.append(f"Census {product} {code} {y}")
+                if sum(f.startswith("Census") for f in FAIL) >= 3 and len(out) == len([r for r in have if int(r["time"][:4]) < this_year - 1]):
+                    log("  three Census failures and no successes: stopping the Census step")
+                    break
                 continue
             if not d:
                 log(f"  {product} {code} {y}: no data")
