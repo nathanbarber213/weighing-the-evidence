@@ -6,9 +6,6 @@ ok    fred/PTINUSDM.json  57,782 B  <- https://api.stlouisfed.org/fred/series/ob
 ok    fred/PLEADUSDM.json  57,681 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=PLEADUSDM&
 ok    fred/PIORECRUSDM.json  55,845 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=PIORECRUSDM&
 ok    fred/PURANUSDM.json  56,166 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=PURANUSDM&
-FAIL  fred/PCOBAUSDM.json  HTTP 400, 77 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=PCOBAUSDM&
-FAIL  fred/PLITHUSDM.json  HTTP 400, 77 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=PLITHUSDM&
-FAIL  fred/PMOLYUSDM.json  HTTP 400, 77 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=PMOLYUSDM&
 ok    fred/CPIAUCNS.json  131,241 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=CPIAUCNS&
 ok    fred/INDPRO.json  126,885 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=INDPRO&
 ok    fred/PALLFNFINDEXM.json  45,466 B  <- https://api.stlouisfed.org/fred/series/observations?series_id=PALLFNFINDEXM&
