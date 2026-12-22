@@ -241,33 +241,25 @@ Plot.plot({
 
 ## How each axis is scored
 
+Every axis runs from 0 to 100, from the position named first to the position named second. The headings below use the same labels as the chart menus.
+
+### Level 1 · broad factors
+
+Clustering and principal-component analysis of the scores show that the twelve axes are not twelve independent things (15 U.S. traditions; every score is my interpretive estimate). They fall into three broad factors. These are the "Level 1 · broad factor" options in the chart menus, and each is the average of its sub-axes below.
+
+- **Conservation → Reform** (about 58% of the variance). Built from the seven *Reform / conservation* sub-axes. This is the familiar liberal/conservative divide.
+- **Informal / decentralized → Liturgical / centralized** (about 24%). Built from the three *Institutional form* sub-axes, with diffusion reversed so that higher means more centralized. It is largely independent of the first factor: Catholic and Orthodox sit at one end, Pentecostal and non-denominational at the other, whichever side of the first factor they are on.
+- **Restrained / cerebral → Experiential / intimate** (about 10%). Built from the two *Experiential spirit* sub-axes. Pentecostals and Quakers stand out.
+
+Level 2 is the individual sub-axes, grouped below under their factor. The Distinctive view in the chart plots a sub-axis relative to the other members of its factor, so you can see what is particular to a tradition beyond the broad pattern.
+
+### Level 2 · Reform / conservation
+
+The seven sub-axes of the **Conservation → Reform** factor. Across these traditions they mostly move together.
+
 ::: {.panel-tabset}
 
-### Individual ↔ Corporate
-
-This axis describes where a tradition locates the primary site of Christian identity and practice. At the individual/revivalist end, faith is fundamentally a personal transaction – a decision, a conversion moment, an ongoing private relationship with Jesus. At the corporate/sacramental end, identity is conferred through sacraments (especially baptism and Eucharist), and the community itself is the primary theological subject.
-
-How scored: based on whether confessions describe the church as constitutive of salvation or instrumental to it, whether initiation rites encode corporate or individual grammar, and how liturgy is structured.
-
-Key historical driver: Pietism (17th-18th c.) and the Great Awakenings pushed American Protestantism toward the individual end. Liturgical renewal movements of the 20th century pushed back in mainline and Catholic traditions.
-
-### Vertical ↔ Horizontal
-
-Vertical morality centers the drama on the individual's standing before a holy God – personal guilt, divine judgment, atonement. Horizontal morality centers the drama on right relationship between people – justice, neighbor-love, systemic sin, community restoration.
-
-How scored: based on what occupies the center of sermons, confessions, and official social teaching. The score reflects which functions as the organizing center; most traditions affirm both.
-
-Key distinction: the social gospel traditions (late 19th-early 20th c.) shifted mainline Protestantism toward the horizontal axis. Post-WWII evangelical reassertion of individual atonement theology consolidated the vertical emphasis in Baptist/Pentecostal traditions.
-
-### Low ↔ High Context
-
-Borrowed from Edward Hall's anthropological framework. Low-context worship is built to be fully intelligible to a first-time visitor – everything explained, minimal ritual. High-context worship assumes accumulated formation; meaning is carried by repeated gesture, symbol, and liturgical calendar.
-
-How scored: based on the density of unexplained ritual in a typical Sunday service – fixed liturgy, lectionary, vestments, liturgical calendar – and the degree to which the sermon shares meaning-making with other elements.
-
-Key observation: this axis correlates with but is not identical to the individual/corporate axis. Reformed (PCA) churches can be doctrinally very explicit (low-context in content) while using moderate liturgical structure.
-
-### Scripture Alone ↔ Scripture with Reason and Experience
+#### Scripture alone (sola scriptura) → Scripture with reason and experience
 
 This axis tracks how much authority a tradition grants to general revelation – reason, conscience, scientific consensus, moral intuition, lived experience – as an input that can reshape how scripture is interpreted. At one end is *sola scriptura* ("scripture alone"), the Reformation principle that scripture is the only infallible authority and interprets itself. At the other, reason and experience function as genuine second sources beside scripture, as in the Methodist "Wesleyan Quadrilateral" (scripture, tradition, reason and experience), which still keeps scripture first. Elsewhere on this page the axis is called "openness" for short.
 
@@ -277,51 +269,15 @@ How scored: based on formal doctrinal commitments (e.g. the Wesleyan Quadrilater
 
 Time dimension: 1950, 1985, and 2024 anchor points estimated from documented turning points – Vatican II for Catholicism, the conservative resurgence for SBC, the Seminex controversy for LCMS.
 
-### Diffusion: Slow ↔ Fast
+#### Vertical morality → Horizontal morality
 
-This axis tracks how quickly doctrinal or practical change spreads through a tradition – independent of openness. A tradition can be highly open to change but have slow diffusion (Catholicism: change requires magisterial ratification), or claim to be closed but diffuse change very fast (non-denominational: no central authority to slow anything down).
+Vertical morality centers the drama on the individual's standing before a holy God – personal guilt, divine judgment, atonement. Horizontal morality centers the drama on right relationship between people – justice, neighbor-love, systemic sin, community restoration.
 
-How scored: based on governance structure – episcopal/magisterial polity (slow), connectional/synodical polity (medium), congregational/network polity (fast) – cross-referenced against historical case studies.
+How scored: based on what occupies the center of sermons, confessions, and official social teaching. The score reflects which functions as the organizing center; most traditions affirm both.
 
-Key insight: the openness-diffusion combination is the most predictive pairing. Centralized-open (Catholic) and decentralized-closed (non-denominational) are the two counterintuitive cases that most complicate simple liberal/conservative readings.
+Key distinction: the social gospel traditions (late 19th-early 20th c.) shifted mainline Protestantism toward the horizontal axis. Post-WWII evangelical reassertion of individual atonement theology consolidated the vertical emphasis in Baptist/Pentecostal traditions.
 
-### Bible Translation
-
-Preferred or officially promoted English translation at each era. This is a categorical variable shown as a step-function that snaps between three anchor years (1950, 1985, 2024) rather than interpolating.
-
-How determined: based on denominational publishing decisions (LifeWay/SBC promoting CSB; Crossway/Reformed promotion of ESV), lectionary adoption (NRSV in the Revised Common Lectionary), and congregation-level purchasing patterns from Pew and LifeWay Research surveys.
-
-Notable pattern: the 1978 NIV release is the clearest single translation watershed. By 1985 nearly every tradition had sorted into the post-NIV alignment – NIV/ESV for conservative evangelical, NRSV for mainline/ecumenical. KJV retention in Independent Baptist tradition is itself a doctrinal position (KJV-Onlyism), not inertia.
-
-### U.S. Population Share
-
-Rough estimate of each tradition's share of the U.S. Christian population (approx. 200 million people), based loosely on Pew Religious Landscape Study category sizes and LifeWay Research membership data.
-
-Key caveats: these figures are not mutually exclusive. Pentecostal/Charismatic cuts across Catholic and Protestant membership. Non-denominational evangelical (~14%) is arguably the fastest-growing category. Figures should not be read as summing to 100%.
-
-Key observation: cultural visibility and population share are dramatically mismatched. PCA, UCC, and Quaker communities together represent well under 1% of U.S. Christians but generate a disproportionate share of theological publishing and public religious discourse.
-
-### Internal Diversity Halo
-
-When 'Show internal diversity' is toggled on for a tracked denomination, a dashed ellipse appears around the official-position dot. The halo represents the estimated spread of actual congregational and adherent views, vs. the governing body's official position.
-
-How sized: tighter halos for centralized/magisterial traditions (Orthodox, LCMS, PCA); wider for decentralized traditions (non-denominational, UCC, Quaker).
-
-Populace offset: for five traditions with well-documented divergence, the halo center shifts away from the official dot. Catholic laity diverge toward the open end on contraception and divorce; PCUSA and ELCA clergy diverge toward the progressive end relative to their own pews.
-
-Limitation: illustrative estimates, not survey-derived distributions.
-
-### God: Judge ↔ Companion
-
-This axis describes how a tradition most characteristically pictures God's posture toward people. At one end, God is primarily lawgiver and judge: holy, sovereign, and concerned with righteousness and accountability. At the other end, God is primarily companion: intimate, forgiving, present, and relational.
-
-How scored: based on the dominant images of God in preaching, hymnody, confessions, and devotional literature. Most traditions affirm both; the score reflects which image sets the default tone.
-
-Research context: sociologists Paul Froese and Christopher Bader (America's Four Gods) found that Americans' images of God vary along two dimensions, how engaged God is in the world and how judgmental God is. This axis is closest to the judgment dimension, filtered through denominational teaching rather than individual survey answers.
-
-Note: this is not the same as the individual/corporate axis. A tradition can have an intimate, personal God and still emphasize strict moral law (much of evangelicalism), or have a more corporate worship style with a warmly relational God (Quakers, UCC).
-
-### God: Order ↔ Marginalized
+#### God as guardian of order → God as defender of the marginalized
 
 This axis describes what a tradition thinks God is chiefly concerned to protect or enforce. At one end, God is the guardian of natural, moral, and social order, and scripture is read largely as a source of law and the created structure of things. At the other end, God is the defender of the marginalized, and scripture is read through the exodus, the prophets, and the ministry of Jesus as a story of liberation and solidarity with the vulnerable.
 
@@ -331,17 +287,135 @@ Why it is separate from the previous axis: a God who is personally close does no
 
 Overlap with vertical/horizontal: related but distinct. Vertical/horizontal asks where sin and salvation are located (before God versus between people). This axis asks what God is like and what God cares about.
 
-### Hierarchy & Audit
+#### Exclusivist (faith in Christ required) → Inclusivist (salvation wider than the church)
 
-Why levels. In this dataset (15 U.S. traditions; every score is my interpretive estimate) the twelve axes are not twelve independent things. Clustering and principal-component analysis show three broad factors, each containing several closely related sub-axes.
+Does a tradition hold that explicit faith in Christ, or membership in the church, is required for salvation, or does it expect God's salvation to reach wider than the visible church?
 
-Level 1 factors:
+How scored: based on official statements on salvation outside the church and on other religions, and on how missions and interfaith work are framed.
 
-- Reform vs. conservation (about 58% of the variance). Openness, vertical/horizontal, God as defender of the marginalized, exclusivist/inclusivist, eschatology, church-world stance and women's ordination mostly move together across these traditions. This is the familiar liberal/conservative divide.
-- Institutional form (about 24%). Individual/corporate, context and diffusion. This is the liturgical-centralized vs. informal-decentralized divide. It is largely independent of the first factor: Catholic and Orthodox sit at one end, Pentecostal and non-denominational at the other, whichever side of the first factor they are on.
-- Experiential spirit (about 10%). Continuationist/cessationist and God as companion. Pentecostals and Quakers stand out.
+Result in these scores: it overlaps almost completely with the scripture-and-reason axis (r = 0.97), so it adds little independent information.
 
-Level 2 is the individual sub-axes. The Distinctive view plots a sub-axis relative to the other members of its factor, so you can see what is particular to a tradition beyond the broad pattern.
+#### Imminent / apocalyptic → Progressive / realized kingdom
+
+How a tradition pictures the end of history. At one end, an imminent, often dispensational expectation of Christ's return and judgment; at the other, a progressive or "realized" view in which God's kingdom is already breaking in through the church and through justice in the world.
+
+How scored: based on official teaching on the end times (dispensational, premillennial, amillennial, postmillennial) and on how often it shapes preaching.
+
+Result in these scores: collinear with the reform factor overall (r = 0.96 with vertical/horizontal morality), but not within the conservative group, where it separates dispensational Pentecostals and Baptists from amillennial PCA, LCMS and Orthodox.
+
+#### Separatist / withdrawn → Engaged / transformationist
+
+Does the tradition withdraw from the surrounding culture to preserve its purity, or engage it and try to transform it? The terms follow H. Richard Niebuhr's Christ and Culture and Ernst Troeltsch's church–sect distinction.
+
+How scored: based on teaching about the world, public and political engagement, and institutional presence in schools, hospitals and social services.
+
+Result in these scores: mostly moves with the reform factor (r = 0.86 with openness), though the historically Black Protestant tradition sits well above what that pattern predicts.
+
+#### Complementarian (men lead) → Egalitarian (women ordained)
+
+Whether women may be ordained and lead. At the complementarian end, ordained leadership is reserved for men; at the egalitarian end, women are ordained on equal terms.
+
+How scored: official policy on ordination and senior leadership, which is well documented and datable: Methodist and Presbyterian full clergy rights in 1956, Lutheran predecessor bodies of the ELCA in 1970, Episcopal in 1976.
+
+Result in these scores: ties to the reform factor (r = 0.86 with openness) and also to governance (r = 0.67 with diffusion): centralized traditions such as Catholic, Orthodox and LCMS do not ordain women whatever else they believe. It is the best candidate for a measured time series.
+
+:::
+
+### Level 2 · Institutional form
+
+The three sub-axes of the **Informal / decentralized → Liturgical / centralized** factor: how a tradition is organized and worships, largely independent of how liberal or conservative it is.
+
+::: {.panel-tabset}
+
+#### Individual / Revivalist → Corporate / Sacramental
+
+This axis describes where a tradition locates the primary site of Christian identity and practice. At the individual/revivalist end, faith is fundamentally a personal transaction – a decision, a conversion moment, an ongoing private relationship with Jesus. At the corporate/sacramental end, identity is conferred through sacraments (especially baptism and Eucharist), and the community itself is the primary theological subject.
+
+How scored: based on whether confessions describe the church as constitutive of salvation or instrumental to it, whether initiation rites encode corporate or individual grammar, and how liturgy is structured.
+
+Key historical driver: Pietism (17th-18th c.) and the Great Awakenings pushed American Protestantism toward the individual end. Liturgical renewal movements of the 20th century pushed back in mainline and Catholic traditions.
+
+#### Low-context worship → High-context worship
+
+Borrowed from Edward Hall's anthropological framework. Low-context worship is built to be fully intelligible to a first-time visitor – everything explained, minimal ritual. High-context worship assumes accumulated formation; meaning is carried by repeated gesture, symbol, and liturgical calendar.
+
+How scored: based on the density of unexplained ritual in a typical Sunday service – fixed liturgy, lectionary, vestments, liturgical calendar – and the degree to which the sermon shares meaning-making with other elements.
+
+Key observation: this axis correlates with but is not identical to the individual/corporate axis. Reformed (PCA) churches can be doctrinally very explicit (low-context in content) while using moderate liturgical structure.
+
+#### Diffusion slow / centralized → Diffusion fast / decentralized
+
+This axis tracks how quickly doctrinal or practical change spreads through a tradition – independent of openness. A tradition can be highly open to change but have slow diffusion (Catholicism: change requires magisterial ratification), or claim to be closed but diffuse change very fast (non-denominational: no central authority to slow anything down).
+
+How scored: based on governance structure – episcopal/magisterial polity (slow), connectional/synodical polity (medium), congregational/network polity (fast) – cross-referenced against historical case studies.
+
+Key insight: the openness-diffusion combination is the most predictive pairing. Centralized-open (Catholic) and decentralized-closed (non-denominational) are the two counterintuitive cases that most complicate simple liberal/conservative readings.
+
+:::
+
+### Level 2 · Experiential spirit
+
+The two sub-axes of the **Restrained / cerebral → Experiential / intimate** factor.
+
+::: {.panel-tabset}
+
+#### Cessationist / word-bound → Continuationist / charismatic
+
+Are miraculous gifts (healing, prophecy, speaking in tongues) and direct spiritual guidance expected today? At the cessationist end, such gifts ended with the apostles and God speaks through scripture; at the continuationist end, they continue and are part of ordinary church life.
+
+How scored: based on official teaching on spiritual gifts and on worship practice.
+
+Result in these scores: the only one of the later-added axes with no strong tie to an existing one (strongest r = 0.64, with God as companion). With God as companion it forms its own small factor.
+
+#### God as judge / lawgiver → God as companion / relational
+
+This axis describes how a tradition most characteristically pictures God's posture toward people. At one end, God is primarily lawgiver and judge: holy, sovereign, and concerned with righteousness and accountability. At the other end, God is primarily companion: intimate, forgiving, present, and relational.
+
+How scored: based on the dominant images of God in preaching, hymnody, confessions, and devotional literature. Most traditions affirm both; the score reflects which image sets the default tone.
+
+Research context: sociologists Paul Froese and Christopher Bader (America's Four Gods) found that Americans' images of God vary along two dimensions, how engaged God is in the world and how judgmental God is. This axis is closest to the judgment dimension, filtered through denominational teaching rather than individual survey answers.
+
+Note: this is not the same as the individual/corporate axis. A tradition can have an intimate, personal God and still emphasize strict moral law (much of evangelicalism), or have a more corporate worship style with a warmly relational God (Quakers, UCC).
+
+:::
+
+### Other measures
+
+::: {.panel-tabset}
+
+#### Bible Translation
+
+Preferred or officially promoted English translation at each era. This is a categorical variable shown as a step-function that snaps between three anchor years (1950, 1985, 2024) rather than interpolating.
+
+How determined: based on denominational publishing decisions (LifeWay/SBC promoting CSB; Crossway/Reformed promotion of ESV), lectionary adoption (NRSV in the Revised Common Lectionary), and congregation-level purchasing patterns from Pew and LifeWay Research surveys.
+
+Notable pattern: the 1978 NIV release is the clearest single translation watershed. By 1985 nearly every tradition had sorted into the post-NIV alignment – NIV/ESV for conservative evangelical, NRSV for mainline/ecumenical. KJV retention in Independent Baptist tradition is itself a doctrinal position (KJV-Onlyism), not inertia.
+
+#### U.S. Population Share
+
+Rough estimate of each tradition's share of the U.S. Christian population (approx. 200 million people), based loosely on Pew Religious Landscape Study category sizes and LifeWay Research membership data.
+
+Key caveats: these figures are not mutually exclusive. Pentecostal/Charismatic cuts across Catholic and Protestant membership. Non-denominational evangelical (~14%) is arguably the fastest-growing category. Figures should not be read as summing to 100%.
+
+Key observation: cultural visibility and population share are dramatically mismatched. PCA, UCC, and Quaker communities together represent well under 1% of U.S. Christians but generate a disproportionate share of theological publishing and public religious discourse.
+
+#### Internal Diversity Halo
+
+When 'Show internal diversity' is toggled on for a tracked denomination, a dashed ellipse appears around the official-position dot. The halo represents the estimated spread of actual congregational and adherent views, vs. the governing body's official position.
+
+How sized: tighter halos for centralized/magisterial traditions (Orthodox, LCMS, PCA); wider for decentralized traditions (non-denominational, UCC, Quaker).
+
+Populace offset: for five traditions with well-documented divergence, the halo center shifts away from the official dot. Catholic laity diverge toward the open end on contraception and divorce; PCUSA and ELCA clergy diverge toward the progressive end relative to their own pews.
+
+Limitation: illustrative estimates, not survey-derived distributions.
+
+:::
+
+### Notes on the scores
+
+::: {.panel-tabset}
+
+#### Correlations and caveats
 
 Tightly paired axes: individual/corporate and context (r = 0.95, and still 0.95 after removing the general factor); openness and exclusivism (r = 0.97). Openness and God as defender of the marginalized were r = 0.98 across the first 14 traditions but 0.89 once the historically Black Protestant tradition is included (see that tab).
 
@@ -349,7 +423,7 @@ Why overall correlation can hide independence: eschatology correlates 0.86 with 
 
 Caveats: I scored all axes with the same general sense of each tradition, which inflates correlations. Latino Pentecostal and Catholic communities, Mormonism and others are still omitted.
 
-### Added: Black Protestant
+#### Added: Black Protestant
 
 Historically Black Protestant is an umbrella for the National Baptist conventions, the AME and AME Zion churches, the Church of God in Christ and others. Pew's 2023-24 Religious Landscape Study puts the tradition at 5% of U.S. adults; with 62% of adults Christian, that is about 8% of U.S. Christians, the population share used here. The tradition is heterogeneous (COGIC is Pentecostal and episcopal, National Baptist bodies are congregational, AME is connectional), so treat the scores as a central tendency.
 
@@ -359,7 +433,7 @@ What the scores show: given its openness score (38), the pattern in the other 14
 
 Important limit: I chose these scores to reflect the combination of doctrinal conservatism and a justice-oriented tradition, so this shows what a case like this does to the structure, not independent confirmation. Pew's tradition page has chart items on the importance of the Bible, abortion, same-sex marriage and party affiliation that could replace my estimates with measured values.
 
-### Other Binaries (tested)
+#### Axes added later (tested)
 
 Five further binaries were scored for all 15 traditions and tested against the existing axes.
 
@@ -373,9 +447,9 @@ Eschatology (imminent and apocalyptic to progressive and realized): Prediction: 
 
 Salvation boundary (exclusivist to inclusivist): Prediction: overlaps openness. Result: confirmed (r = 0.97).
 
-So only one of five behaved as an independent axis. The caveat in the Hierarchy tab applies: these are my estimates, and survey items (Pew, General Social Survey, Baylor Religion Survey) could test several of them directly.
+So only one of five behaved as an independent axis. The caveat in the "Correlations and caveats" tab applies: these are my estimates, and survey items (Pew, General Social Survey, Baylor Religion Survey) could test several of them directly.
 
-### Sources & Assumptions
+#### Sources & Assumptions
 
 Primary references:
 
