@@ -21,15 +21,15 @@ S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (weighing-the-evidence research; github.com/nathanbarber213/weighing-the-evidence)"
 
 
-def get(url):
-    for wait in (0, 2, 5):
+def get(url, retries=(0, 2, 5)):
+    for wait in retries:
         time.sleep(wait)
         try:
             r = S.get(url, timeout=30)
             if r.status_code == 200:
                 return r.text
-            if r.status_code == 404:
-                return None
+            if 400 <= r.status_code < 500:
+                return None          # missing page: don't retry
         except requests.RequestException:
             pass
     return None
@@ -47,20 +47,24 @@ def text_of(html):
 def executive_orders():
     out = []
     # (year, numbers, mayor)
-    for year, nums, mayor in [(2025, range(44, 66), "Adams"), (2026, range(1, 41), "Mamdani")]:
+    # Adams issued Nos. 47-64 in 2025 (No. 48 is dated February 20, No. 64 December 31); Mamdani Nos. 1-26 in 2026.
+    for year, nums, mayor in [(2025, range(46, 66), "Adams"), (2026, range(1, 28), "Mamdani")]:
+        start = 1
         for n in nums:
             slugs = [f"executive-order-no--{n}", f"executive-order-{n}", f"executive-order-{n:02d}", f"executive-order-no-{n}"]
             found = None
-            for mm in range(1, 13):
+            for mm in range(start, 13):          # orders are numbered in date order
                 for slug in slugs:
                     url = f"https://www.nyc.gov/mayors-office/news/{year}/{mm:02d}/{slug}.html"
-                    html = get(url)
+                    html = get(url, retries=(0,))
                     if html:
                         found = (url, html)
+                        start = mm
                         break
                 if found:
                     break
             if not found:
+                print("EO", year, n, "not found")
                 continue
             url, html = found
             txt = text_of(html)
