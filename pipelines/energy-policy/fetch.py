@@ -187,6 +187,31 @@ def imports():
                 n += 1
             log(f"  {product} {code} {y}: {n} rows")
             time.sleep(0.5)
+    # 2019-2021: the 10-digit statistical lines for solar were renumbered, so fetch every line under
+    # 8541.40.60 and sort cells from modules by Census's own short description.
+    for y in (2019, 2020, 2021):
+        if any(p in done for p in (("pv_modules", str(y)), ("pv_cells", str(y)))):
+            continue
+        d = get(CENSUS + "hs", [("get", "CTY_CODE,CTY_NAME,GEN_VAL_MO,GEN_QY1_MO,UNIT_QY1,I_COMMODITY,I_COMMODITY_SDESC"),
+                                ("COMM_LVL", "HS10"), ("I_COMMODITY", "8541406*"),
+                                ("time", f"from {y}-01 to {y}-12"), ("key", CKEY)])
+        if d in ("ERROR", None):
+            FAIL.append(f"Census solar lines {y}")
+            continue
+        h = d[0]
+        rows = [dict(zip(h, r)) for r in d[1:]]
+        descs = sorted({(r["I_COMMODITY"], r["I_COMMODITY_SDESC"]) for r in rows})
+        log(f"  solar lines {y}: " + "; ".join(f"{c} {t}" for c, t in descs))
+        for r in rows:
+            t = r["I_COMMODITY_SDESC"].upper()
+            if "LIGHT" in t or "LED" in t.split() or "DIODE" in t:
+                continue
+            prod = "pv_modules" if ("MODULE" in t or "PANEL" in t) else ("pv_cells" if "CELL" in t else None)
+            if prod:
+                out.append({"product": prod, "code": r["I_COMMODITY"], "time": r["time"], "cty_code": r["CTY_CODE"],
+                            "cty": r["CTY_NAME"], "value": r["GEN_VAL_MO"], "qty": r.get("GEN_QY1_MO"),
+                            "unit": r.get("UNIT_QY1")})
+        log(f"  solar lines {y}: {len(rows)} rows")
     if out:
         save("census_imports.json", out)
 
