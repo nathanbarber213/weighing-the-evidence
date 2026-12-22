@@ -89,7 +89,7 @@ Each line is the geometric average of its minerals' world production, indexed so
 
 *Reading the index:* "2000–04 = 100" means each line is scaled so that its average over 2000 to 2004 equals 100. A value of 250 means 2.5 times that early-2000s level, and 80 means 20% below it. This puts minerals measured in tons, kilograms or cubic meters on one comparable scale, and the five-year base smooths out any single odd year.
 
-*Grid vs. solar and wind:* the grid line uses copper, aluminum and steel, which are also in the industry baseline, so the two lines move together. The gap between them is the grid story: whether power networks are pulling these bulk metals faster than ordinary industry. Solar and wind carry the more distinctive minerals: silicon, silver and rare earths.
+*Grid and transmission compared with solar and wind:* because the grid index is built from copper, aluminum and steel, which also anchor the industry baseline, the two series are expected to track each other closely; a sustained divergence between them would indicate that investment in power networks is drawing on these bulk metals faster than industrial demand in general. The solar and wind index, by contrast, rests on minerals with more specialized uses, chiefly silicon, silver and the rare earths, and therefore offers a more direct indication of growth in renewable generation.
 
 ```{ojs}
 groupChart = (measure, ylabel) => {
