@@ -1,12 +1,12 @@
 series,signal,tests,beat_momentum,best_gain,best_case,strong_t,verdict,latest_period,value,zscore
-PCU335311335311,Transformer prices (PPI),12,0,-0.0152,"URA, 1 mo",2,No edge,2026-11,0.0532,-0.03
-A35CNO,Electrical equipment new orders,12,1,0.0129,"CPER, 6 mo",0,"Isolated, likely chance",2026-10,0.0266,-0.07
+PCU335311335311,Transformer prices (PPI),12,0,-0.0153,"URA, 1 mo",2,No edge,2026-11,0.0532,-0.03
+A35CNO,Electrical equipment new orders,12,1,0.0137,"CPER, 6 mo",0,"Isolated, likely chance",2026-10,0.0266,-0.07
 A35CUO,Electrical equipment backlog,12,0,-0.0006,"URA, 1 mo",0,No edge,2026-10,0.0741,-0.04
-TLPWRCONS,Power construction spending,12,0,-0.0047,"URA, 1 mo",0,No edge,2026-10,0.2326,0.82
-TLMFGCONS,Factory construction spending,12,0,0.0074,"URNM, 1 mo",0,No edge,2026-10,-0.2125,-1.21
-HOUST,Housing starts,12,4,0.0201,"URA, 6 mo",3,"Isolated, likely chance",2026-10,0.0506,0.22
-INDPRO,Industrial production,12,3,0.1626,"COPX, 6 mo",7,"Not reliable: driven by 2020–21, reversed since 2022",2026-10,0.0175,0.48
-EIA_COM,Commercial electricity use (EIA),12,1,0.0387,"URNM, 6 mo",1,"Isolated, likely chance",2026-09,0.0949,2.58
-EIA_ALL,Total electricity use (EIA),12,1,0.0148,"CPER, 3 mo",0,"Isolated, likely chance",2026-09,0.0901,2.47
-PCOPPUSDM,Copper price (IMF),12,1,0.0221,"URNM, 1 mo",0,"Isolated, likely chance",2026-10,0.0713,0.36
-PURANUSDM,Uranium price (IMF),12,1,0.0182,"COPX, 3 mo",4,"Isolated, likely chance",2026-10,0.0528,0.33
+TLPWRCONS,Power construction spending,12,0,-0.0048,"URA, 1 mo",0,No edge,2026-10,0.2326,0.82
+TLMFGCONS,Factory construction spending,12,1,0.0102,"URNM, 1 mo",0,"Isolated, likely chance",2026-10,-0.2125,-1.21
+HOUST,Housing starts,12,4,0.02,"URA, 6 mo",3,"Isolated, likely chance",2026-11,-0.0991,-0.5
+INDPRO,Industrial production,12,3,0.162,"COPX, 6 mo",7,"Not reliable: driven by 2020–21, reversed since 2022",2026-11,0.0049,0.19
+EIA_COM,Commercial electricity use (EIA),12,1,0.0386,"URNM, 6 mo",1,"Isolated, likely chance",2026-09,0.0949,2.58
+EIA_ALL,Total electricity use (EIA),12,1,0.0147,"CPER, 3 mo",0,"Isolated, likely chance",2026-09,0.0901,2.47
+PCOPPUSDM,Copper price (IMF),12,1,0.0232,"URNM, 1 mo",0,"Isolated, likely chance",2026-11,-0.0853,-0.79
+PURANUSDM,Uranium price (IMF),12,1,0.0182,"COPX, 3 mo",4,"Isolated, likely chance",2026-11,0.0296,0.19
