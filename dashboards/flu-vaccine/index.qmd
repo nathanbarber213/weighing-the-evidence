@@ -196,7 +196,7 @@ viewof veIn = Inputs.range([0, 80], {value: fc.ve, step: 1, label: "Vaccine effe
     ${tile("If unvaccinated", `${risk.toFixed(1)}%`, `${Math.round(risk * 10)} in 1,000 catch flu`)}
     ${tile("If vaccinated", `${vax.toFixed(1)}%`, `${Math.round(vax * 10)} in 1,000 catch flu`)}
     ${tile("Cases prevented", `${Math.round(saved * 10)}`, "per 1,000 people vaccinated")}
-    ${tile("Shots per case prevented", nnv ?? "–", "Number needed to vaccinate")}
+    ${tile("People vaccinated to prevent one case", nnv ?? "–", nnv ? `On average, ${nnv} people need a flu shot for one fewer person to catch flu this season (the "number needed to vaccinate")` : "No cases prevented at these settings")}
   </div>`;
 }
 ```
