@@ -1,4 +1,1408 @@
 product,date,group,value_musd
+liion,2013-01-01,All others,8.47
+liion,2013-01-01,"Cambodia, Malaysia, Thailand, Vietnam",1.91
+liion,2013-01-01,China,49.98
+liion,2013-01-01,"India, Indonesia, Laos",0.47
+liion,2013-01-01,Mexico and Canada,0.33
+liion,2013-01-01,South Korea and Japan,73.06
+liion,2013-02-01,All others,7.77
+liion,2013-02-01,"Cambodia, Malaysia, Thailand, Vietnam",0.81
+liion,2013-02-01,China,42.37
+liion,2013-02-01,"India, Indonesia, Laos",0.63
+liion,2013-02-01,Mexico and Canada,0.56
+liion,2013-02-01,South Korea and Japan,48.78
+liion,2013-03-01,All others,8.57
+liion,2013-03-01,"Cambodia, Malaysia, Thailand, Vietnam",1.98
+liion,2013-03-01,China,42.54
+liion,2013-03-01,"India, Indonesia, Laos",0.47
+liion,2013-03-01,Mexico and Canada,0.42
+liion,2013-03-01,South Korea and Japan,70.57
+liion,2013-04-01,All others,11.48
+liion,2013-04-01,"Cambodia, Malaysia, Thailand, Vietnam",1.57
+liion,2013-04-01,China,53.53
+liion,2013-04-01,"India, Indonesia, Laos",0.58
+liion,2013-04-01,Mexico and Canada,0.53
+liion,2013-04-01,South Korea and Japan,73.0
+liion,2013-05-01,All others,10.05
+liion,2013-05-01,"Cambodia, Malaysia, Thailand, Vietnam",2.23
+liion,2013-05-01,China,48.93
+liion,2013-05-01,"India, Indonesia, Laos",0.82
+liion,2013-05-01,Mexico and Canada,0.47
+liion,2013-05-01,South Korea and Japan,71.24
+liion,2013-06-01,All others,12.47
+liion,2013-06-01,"Cambodia, Malaysia, Thailand, Vietnam",1.95
+liion,2013-06-01,China,50.14
+liion,2013-06-01,"India, Indonesia, Laos",0.15
+liion,2013-06-01,Mexico and Canada,1.22
+liion,2013-06-01,South Korea and Japan,56.8
+liion,2013-07-01,All others,12.42
+liion,2013-07-01,"Cambodia, Malaysia, Thailand, Vietnam",1.6
+liion,2013-07-01,China,55.26
+liion,2013-07-01,"India, Indonesia, Laos",0.66
+liion,2013-07-01,Mexico and Canada,0.46
+liion,2013-07-01,South Korea and Japan,82.63
+liion,2013-08-01,All others,10.64
+liion,2013-08-01,"Cambodia, Malaysia, Thailand, Vietnam",2.19
+liion,2013-08-01,China,63.41
+liion,2013-08-01,"India, Indonesia, Laos",0.62
+liion,2013-08-01,Mexico and Canada,1.04
+liion,2013-08-01,South Korea and Japan,75.63
+liion,2013-09-01,All others,10.88
+liion,2013-09-01,"Cambodia, Malaysia, Thailand, Vietnam",2.34
+liion,2013-09-01,China,57.36
+liion,2013-09-01,"India, Indonesia, Laos",0.5
+liion,2013-09-01,Mexico and Canada,0.78
+liion,2013-09-01,South Korea and Japan,84.57
+liion,2013-10-01,All others,11.49
+liion,2013-10-01,"Cambodia, Malaysia, Thailand, Vietnam",1.78
+liion,2013-10-01,China,63.59
+liion,2013-10-01,"India, Indonesia, Laos",0.56
+liion,2013-10-01,Mexico and Canada,0.75
+liion,2013-10-01,South Korea and Japan,86.02
+liion,2013-11-01,All others,11.8
+liion,2013-11-01,"Cambodia, Malaysia, Thailand, Vietnam",1.92
+liion,2013-11-01,China,52.9
+liion,2013-11-01,"India, Indonesia, Laos",0.66
+liion,2013-11-01,Mexico and Canada,1.39
+liion,2013-11-01,South Korea and Japan,77.31
+liion,2013-12-01,All others,11.62
+liion,2013-12-01,"Cambodia, Malaysia, Thailand, Vietnam",1.57
+liion,2013-12-01,China,51.92
+liion,2013-12-01,"India, Indonesia, Laos",0.42
+liion,2013-12-01,Mexico and Canada,0.47
+liion,2013-12-01,South Korea and Japan,77.25
+liion,2014-01-01,All others,11.26
+liion,2014-01-01,"Cambodia, Malaysia, Thailand, Vietnam",1.34
+liion,2014-01-01,China,44.73
+liion,2014-01-01,"India, Indonesia, Laos",0.46
+liion,2014-01-01,Mexico and Canada,0.33
+liion,2014-01-01,South Korea and Japan,66.6
+liion,2014-02-01,All others,10.39
+liion,2014-02-01,"Cambodia, Malaysia, Thailand, Vietnam",2.07
+liion,2014-02-01,China,39.22
+liion,2014-02-01,"India, Indonesia, Laos",0.48
+liion,2014-02-01,Mexico and Canada,0.24
+liion,2014-02-01,South Korea and Japan,68.68
+liion,2014-03-01,All others,9.65
+liion,2014-03-01,"Cambodia, Malaysia, Thailand, Vietnam",2.37
+liion,2014-03-01,China,45.23
+liion,2014-03-01,"India, Indonesia, Laos",0.87
+liion,2014-03-01,Mexico and Canada,0.6
+liion,2014-03-01,South Korea and Japan,102.19
+liion,2014-04-01,All others,10.62
+liion,2014-04-01,"Cambodia, Malaysia, Thailand, Vietnam",1.66
+liion,2014-04-01,China,54.24
+liion,2014-04-01,"India, Indonesia, Laos",0.44
+liion,2014-04-01,Mexico and Canada,0.87
+liion,2014-04-01,South Korea and Japan,93.07
+liion,2014-05-01,All others,12.97
+liion,2014-05-01,"Cambodia, Malaysia, Thailand, Vietnam",2.04
+liion,2014-05-01,China,62.64
+liion,2014-05-01,"India, Indonesia, Laos",0.68
+liion,2014-05-01,Mexico and Canada,1.79
+liion,2014-05-01,South Korea and Japan,89.4
+liion,2014-06-01,All others,13.08
+liion,2014-06-01,"Cambodia, Malaysia, Thailand, Vietnam",1.79
+liion,2014-06-01,China,61.14
+liion,2014-06-01,"India, Indonesia, Laos",0.35
+liion,2014-06-01,Mexico and Canada,0.88
+liion,2014-06-01,South Korea and Japan,89.39
+liion,2014-07-01,All others,13.82
+liion,2014-07-01,"Cambodia, Malaysia, Thailand, Vietnam",3.48
+liion,2014-07-01,China,55.16
+liion,2014-07-01,"India, Indonesia, Laos",0.81
+liion,2014-07-01,Mexico and Canada,0.94
+liion,2014-07-01,South Korea and Japan,68.72
+liion,2014-08-01,All others,10.7
+liion,2014-08-01,"Cambodia, Malaysia, Thailand, Vietnam",1.81
+liion,2014-08-01,China,65.21
+liion,2014-08-01,"India, Indonesia, Laos",0.44
+liion,2014-08-01,Mexico and Canada,2.52
+liion,2014-08-01,South Korea and Japan,39.71
+liion,2014-09-01,All others,17.39
+liion,2014-09-01,"Cambodia, Malaysia, Thailand, Vietnam",3.75
+liion,2014-09-01,China,76.7
+liion,2014-09-01,"India, Indonesia, Laos",0.67
+liion,2014-09-01,Mexico and Canada,0.49
+liion,2014-09-01,South Korea and Japan,32.75
+liion,2014-10-01,All others,16.01
+liion,2014-10-01,"Cambodia, Malaysia, Thailand, Vietnam",2.24
+liion,2014-10-01,China,89.0
+liion,2014-10-01,"India, Indonesia, Laos",0.67
+liion,2014-10-01,Mexico and Canada,0.76
+liion,2014-10-01,South Korea and Japan,40.15
+liion,2014-11-01,All others,14.55
+liion,2014-11-01,"Cambodia, Malaysia, Thailand, Vietnam",1.55
+liion,2014-11-01,China,68.36
+liion,2014-11-01,"India, Indonesia, Laos",0.74
+liion,2014-11-01,Mexico and Canada,0.96
+liion,2014-11-01,South Korea and Japan,35.3
+liion,2014-12-01,All others,12.77
+liion,2014-12-01,"Cambodia, Malaysia, Thailand, Vietnam",1.85
+liion,2014-12-01,China,70.71
+liion,2014-12-01,"India, Indonesia, Laos",0.8
+liion,2014-12-01,Mexico and Canada,0.58
+liion,2014-12-01,South Korea and Japan,34.87
+liion,2015-01-01,All others,12.74
+liion,2015-01-01,"Cambodia, Malaysia, Thailand, Vietnam",2.93
+liion,2015-01-01,China,56.04
+liion,2015-01-01,"India, Indonesia, Laos",1.14
+liion,2015-01-01,Mexico and Canada,1.38
+liion,2015-01-01,South Korea and Japan,31.82
+liion,2015-02-01,All others,12.56
+liion,2015-02-01,"Cambodia, Malaysia, Thailand, Vietnam",1.85
+liion,2015-02-01,China,48.1
+liion,2015-02-01,"India, Indonesia, Laos",0.4
+liion,2015-02-01,Mexico and Canada,0.58
+liion,2015-02-01,South Korea and Japan,55.15
+liion,2015-03-01,All others,13.89
+liion,2015-03-01,"Cambodia, Malaysia, Thailand, Vietnam",3.65
+liion,2015-03-01,China,70.89
+liion,2015-03-01,"India, Indonesia, Laos",1.2
+liion,2015-03-01,Mexico and Canada,1.22
+liion,2015-03-01,South Korea and Japan,76.42
+liion,2015-04-01,All others,12.86
+liion,2015-04-01,"Cambodia, Malaysia, Thailand, Vietnam",4.56
+liion,2015-04-01,China,71.65
+liion,2015-04-01,"India, Indonesia, Laos",1.05
+liion,2015-04-01,Mexico and Canada,1.28
+liion,2015-04-01,South Korea and Japan,135.69
+liion,2015-05-01,All others,10.64
+liion,2015-05-01,"Cambodia, Malaysia, Thailand, Vietnam",1.54
+liion,2015-05-01,China,64.62
+liion,2015-05-01,"India, Indonesia, Laos",0.97
+liion,2015-05-01,Mexico and Canada,3.16
+liion,2015-05-01,South Korea and Japan,49.61
+liion,2015-06-01,All others,13.74
+liion,2015-06-01,"Cambodia, Malaysia, Thailand, Vietnam",2.52
+liion,2015-06-01,China,70.77
+liion,2015-06-01,"India, Indonesia, Laos",0.93
+liion,2015-06-01,Mexico and Canada,0.71
+liion,2015-06-01,South Korea and Japan,44.24
+liion,2015-07-01,All others,14.41
+liion,2015-07-01,"Cambodia, Malaysia, Thailand, Vietnam",2.46
+liion,2015-07-01,China,61.67
+liion,2015-07-01,"India, Indonesia, Laos",0.77
+liion,2015-07-01,Mexico and Canada,1.76
+liion,2015-07-01,South Korea and Japan,42.89
+liion,2015-08-01,All others,14.92
+liion,2015-08-01,"Cambodia, Malaysia, Thailand, Vietnam",3.17
+liion,2015-08-01,China,59.94
+liion,2015-08-01,"India, Indonesia, Laos",0.81
+liion,2015-08-01,Mexico and Canada,1.01
+liion,2015-08-01,South Korea and Japan,38.32
+liion,2015-09-01,All others,15.92
+liion,2015-09-01,"Cambodia, Malaysia, Thailand, Vietnam",2.98
+liion,2015-09-01,China,79.16
+liion,2015-09-01,"India, Indonesia, Laos",1.2
+liion,2015-09-01,Mexico and Canada,0.33
+liion,2015-09-01,South Korea and Japan,42.84
+liion,2015-10-01,All others,12.44
+liion,2015-10-01,"Cambodia, Malaysia, Thailand, Vietnam",3.88
+liion,2015-10-01,China,87.07
+liion,2015-10-01,"India, Indonesia, Laos",0.91
+liion,2015-10-01,Mexico and Canada,0.3
+liion,2015-10-01,South Korea and Japan,41.89
+liion,2015-11-01,All others,10.96
+liion,2015-11-01,"Cambodia, Malaysia, Thailand, Vietnam",2.82
+liion,2015-11-01,China,78.14
+liion,2015-11-01,"India, Indonesia, Laos",0.95
+liion,2015-11-01,Mexico and Canada,0.75
+liion,2015-11-01,South Korea and Japan,36.24
+liion,2015-12-01,All others,13.68
+liion,2015-12-01,"Cambodia, Malaysia, Thailand, Vietnam",2.51
+liion,2015-12-01,China,73.97
+liion,2015-12-01,"India, Indonesia, Laos",0.91
+liion,2015-12-01,Mexico and Canada,0.69
+liion,2015-12-01,South Korea and Japan,37.67
+liion,2016-01-01,All others,12.02
+liion,2016-01-01,"Cambodia, Malaysia, Thailand, Vietnam",2.11
+liion,2016-01-01,China,65.25
+liion,2016-01-01,"India, Indonesia, Laos",0.86
+liion,2016-01-01,Mexico and Canada,0.95
+liion,2016-01-01,South Korea and Japan,65.07
+liion,2016-02-01,All others,14.07
+liion,2016-02-01,"Cambodia, Malaysia, Thailand, Vietnam",1.85
+liion,2016-02-01,China,58.0
+liion,2016-02-01,"India, Indonesia, Laos",1.44
+liion,2016-02-01,Mexico and Canada,1.21
+liion,2016-02-01,South Korea and Japan,47.45
+liion,2016-03-01,All others,16.97
+liion,2016-03-01,"Cambodia, Malaysia, Thailand, Vietnam",3.75
+liion,2016-03-01,China,62.71
+liion,2016-03-01,"India, Indonesia, Laos",1.28
+liion,2016-03-01,Mexico and Canada,2.24
+liion,2016-03-01,South Korea and Japan,51.65
+liion,2016-04-01,All others,14.84
+liion,2016-04-01,"Cambodia, Malaysia, Thailand, Vietnam",1.3
+liion,2016-04-01,China,59.55
+liion,2016-04-01,"India, Indonesia, Laos",1.03
+liion,2016-04-01,Mexico and Canada,2.11
+liion,2016-04-01,South Korea and Japan,49.58
+liion,2016-05-01,All others,15.9
+liion,2016-05-01,"Cambodia, Malaysia, Thailand, Vietnam",2.4
+liion,2016-05-01,China,68.68
+liion,2016-05-01,"India, Indonesia, Laos",1.66
+liion,2016-05-01,Mexico and Canada,2.38
+liion,2016-05-01,South Korea and Japan,60.34
+liion,2016-06-01,All others,15.93
+liion,2016-06-01,"Cambodia, Malaysia, Thailand, Vietnam",2.53
+liion,2016-06-01,China,88.89
+liion,2016-06-01,"India, Indonesia, Laos",1.12
+liion,2016-06-01,Mexico and Canada,2.14
+liion,2016-06-01,South Korea and Japan,51.68
+liion,2016-07-01,All others,17.97
+liion,2016-07-01,"Cambodia, Malaysia, Thailand, Vietnam",3.25
+liion,2016-07-01,China,68.57
+liion,2016-07-01,"India, Indonesia, Laos",1.42
+liion,2016-07-01,Mexico and Canada,1.31
+liion,2016-07-01,South Korea and Japan,45.12
+liion,2016-08-01,All others,16.15
+liion,2016-08-01,"Cambodia, Malaysia, Thailand, Vietnam",3.86
+liion,2016-08-01,China,94.54
+liion,2016-08-01,"India, Indonesia, Laos",1.9
+liion,2016-08-01,Mexico and Canada,1.76
+liion,2016-08-01,South Korea and Japan,43.24
+liion,2016-09-01,All others,15.47
+liion,2016-09-01,"Cambodia, Malaysia, Thailand, Vietnam",2.43
+liion,2016-09-01,China,88.62
+liion,2016-09-01,"India, Indonesia, Laos",1.28
+liion,2016-09-01,Mexico and Canada,1.8
+liion,2016-09-01,South Korea and Japan,49.27
+liion,2016-10-01,All others,17.62
+liion,2016-10-01,"Cambodia, Malaysia, Thailand, Vietnam",2.21
+liion,2016-10-01,China,94.54
+liion,2016-10-01,"India, Indonesia, Laos",1.09
+liion,2016-10-01,Mexico and Canada,1.81
+liion,2016-10-01,South Korea and Japan,62.97
+liion,2016-11-01,All others,17.31
+liion,2016-11-01,"Cambodia, Malaysia, Thailand, Vietnam",3.01
+liion,2016-11-01,China,112.35
+liion,2016-11-01,"India, Indonesia, Laos",1.03
+liion,2016-11-01,Mexico and Canada,3.59
+liion,2016-11-01,South Korea and Japan,107.19
+liion,2016-12-01,All others,24.48
+liion,2016-12-01,"Cambodia, Malaysia, Thailand, Vietnam",3.16
+liion,2016-12-01,China,100.3
+liion,2016-12-01,"India, Indonesia, Laos",0.77
+liion,2016-12-01,Mexico and Canada,3.57
+liion,2016-12-01,South Korea and Japan,86.01
+liion,2017-01-01,All others,14.65
+liion,2017-01-01,"Cambodia, Malaysia, Thailand, Vietnam",4.97
+liion,2017-01-01,China,90.07
+liion,2017-01-01,"India, Indonesia, Laos",0.58
+liion,2017-01-01,Mexico and Canada,3.44
+liion,2017-01-01,South Korea and Japan,91.22
+liion,2017-02-01,All others,15.61
+liion,2017-02-01,"Cambodia, Malaysia, Thailand, Vietnam",2.83
+liion,2017-02-01,China,62.27
+liion,2017-02-01,"India, Indonesia, Laos",0.86
+liion,2017-02-01,Mexico and Canada,2.37
+liion,2017-02-01,South Korea and Japan,75.88
+liion,2017-03-01,All others,21.92
+liion,2017-03-01,"Cambodia, Malaysia, Thailand, Vietnam",5.45
+liion,2017-03-01,China,87.58
+liion,2017-03-01,"India, Indonesia, Laos",1.15
+liion,2017-03-01,Mexico and Canada,3.3
+liion,2017-03-01,South Korea and Japan,124.86
+liion,2017-04-01,All others,16.09
+liion,2017-04-01,"Cambodia, Malaysia, Thailand, Vietnam",7.3
+liion,2017-04-01,China,99.44
+liion,2017-04-01,"India, Indonesia, Laos",0.65
+liion,2017-04-01,Mexico and Canada,2.7
+liion,2017-04-01,South Korea and Japan,81.23
+liion,2017-05-01,All others,20.35
+liion,2017-05-01,"Cambodia, Malaysia, Thailand, Vietnam",5.52
+liion,2017-05-01,China,86.39
+liion,2017-05-01,"India, Indonesia, Laos",0.56
+liion,2017-05-01,Mexico and Canada,2.55
+liion,2017-05-01,South Korea and Japan,106.49
+liion,2017-06-01,All others,23.54
+liion,2017-06-01,"Cambodia, Malaysia, Thailand, Vietnam",4.64
+liion,2017-06-01,China,84.62
+liion,2017-06-01,"India, Indonesia, Laos",0.63
+liion,2017-06-01,Mexico and Canada,4.21
+liion,2017-06-01,South Korea and Japan,98.44
+liion,2017-07-01,All others,26.06
+liion,2017-07-01,"Cambodia, Malaysia, Thailand, Vietnam",4.71
+liion,2017-07-01,China,75.68
+liion,2017-07-01,"India, Indonesia, Laos",0.26
+liion,2017-07-01,Mexico and Canada,2.4
+liion,2017-07-01,South Korea and Japan,79.87
+liion,2017-08-01,All others,25.58
+liion,2017-08-01,"Cambodia, Malaysia, Thailand, Vietnam",5.31
+liion,2017-08-01,China,86.99
+liion,2017-08-01,"India, Indonesia, Laos",0.3
+liion,2017-08-01,Mexico and Canada,2.88
+liion,2017-08-01,South Korea and Japan,87.71
+liion,2017-09-01,All others,23.54
+liion,2017-09-01,"Cambodia, Malaysia, Thailand, Vietnam",6.32
+liion,2017-09-01,China,102.61
+liion,2017-09-01,"India, Indonesia, Laos",0.5
+liion,2017-09-01,Mexico and Canada,2.43
+liion,2017-09-01,South Korea and Japan,87.5
+liion,2017-10-01,All others,21.7
+liion,2017-10-01,"Cambodia, Malaysia, Thailand, Vietnam",7.76
+liion,2017-10-01,China,99.53
+liion,2017-10-01,"India, Indonesia, Laos",0.28
+liion,2017-10-01,Mexico and Canada,4.3
+liion,2017-10-01,South Korea and Japan,88.07
+liion,2017-11-01,All others,22.49
+liion,2017-11-01,"Cambodia, Malaysia, Thailand, Vietnam",9.72
+liion,2017-11-01,China,87.08
+liion,2017-11-01,"India, Indonesia, Laos",0.23
+liion,2017-11-01,Mexico and Canada,3.82
+liion,2017-11-01,South Korea and Japan,86.31
+liion,2017-12-01,All others,17.9
+liion,2017-12-01,"Cambodia, Malaysia, Thailand, Vietnam",4.64
+liion,2017-12-01,China,89.75
+liion,2017-12-01,"India, Indonesia, Laos",0.35
+liion,2017-12-01,Mexico and Canada,3.85
+liion,2017-12-01,South Korea and Japan,99.27
+liion,2018-01-01,All others,25.56
+liion,2018-01-01,"Cambodia, Malaysia, Thailand, Vietnam",6.63
+liion,2018-01-01,China,99.13
+liion,2018-01-01,"India, Indonesia, Laos",0.37
+liion,2018-01-01,Mexico and Canada,2.02
+liion,2018-01-01,South Korea and Japan,100.22
+liion,2018-02-01,All others,18.04
+liion,2018-02-01,"Cambodia, Malaysia, Thailand, Vietnam",7.65
+liion,2018-02-01,China,83.52
+liion,2018-02-01,"India, Indonesia, Laos",0.16
+liion,2018-02-01,Mexico and Canada,3.13
+liion,2018-02-01,South Korea and Japan,109.22
+liion,2018-03-01,All others,28.53
+liion,2018-03-01,"Cambodia, Malaysia, Thailand, Vietnam",8.21
+liion,2018-03-01,China,84.11
+liion,2018-03-01,"India, Indonesia, Laos",0.5
+liion,2018-03-01,Mexico and Canada,3.42
+liion,2018-03-01,South Korea and Japan,116.66
+liion,2018-04-01,All others,20.59
+liion,2018-04-01,"Cambodia, Malaysia, Thailand, Vietnam",5.94
+liion,2018-04-01,China,103.3
+liion,2018-04-01,"India, Indonesia, Laos",0.31
+liion,2018-04-01,Mexico and Canada,4.48
+liion,2018-04-01,South Korea and Japan,96.23
+liion,2018-05-01,All others,18.34
+liion,2018-05-01,"Cambodia, Malaysia, Thailand, Vietnam",10.82
+liion,2018-05-01,China,114.82
+liion,2018-05-01,"India, Indonesia, Laos",0.34
+liion,2018-05-01,Mexico and Canada,6.72
+liion,2018-05-01,South Korea and Japan,111.3
+liion,2018-06-01,All others,15.37
+liion,2018-06-01,"Cambodia, Malaysia, Thailand, Vietnam",7.16
+liion,2018-06-01,China,116.73
+liion,2018-06-01,"India, Indonesia, Laos",0.54
+liion,2018-06-01,Mexico and Canada,5.47
+liion,2018-06-01,South Korea and Japan,96.34
+liion,2018-07-01,All others,18.03
+liion,2018-07-01,"Cambodia, Malaysia, Thailand, Vietnam",9.2
+liion,2018-07-01,China,104.64
+liion,2018-07-01,"India, Indonesia, Laos",0.39
+liion,2018-07-01,Mexico and Canada,5.14
+liion,2018-07-01,South Korea and Japan,116.03
+liion,2018-08-01,All others,16.75
+liion,2018-08-01,"Cambodia, Malaysia, Thailand, Vietnam",11.83
+liion,2018-08-01,China,127.25
+liion,2018-08-01,"India, Indonesia, Laos",0.7
+liion,2018-08-01,Mexico and Canada,4.6
+liion,2018-08-01,South Korea and Japan,105.24
+liion,2018-09-01,All others,13.59
+liion,2018-09-01,"Cambodia, Malaysia, Thailand, Vietnam",6.99
+liion,2018-09-01,China,151.1
+liion,2018-09-01,"India, Indonesia, Laos",0.64
+liion,2018-09-01,Mexico and Canada,5.08
+liion,2018-09-01,South Korea and Japan,107.15
+liion,2018-10-01,All others,19.78
+liion,2018-10-01,"Cambodia, Malaysia, Thailand, Vietnam",9.71
+liion,2018-10-01,China,171.17
+liion,2018-10-01,"India, Indonesia, Laos",0.45
+liion,2018-10-01,Mexico and Canada,4.41
+liion,2018-10-01,South Korea and Japan,130.04
+liion,2018-11-01,All others,22.51
+liion,2018-11-01,"Cambodia, Malaysia, Thailand, Vietnam",6.98
+liion,2018-11-01,China,172.54
+liion,2018-11-01,"India, Indonesia, Laos",0.69
+liion,2018-11-01,Mexico and Canada,5.52
+liion,2018-11-01,South Korea and Japan,91.53
+liion,2018-12-01,All others,21.37
+liion,2018-12-01,"Cambodia, Malaysia, Thailand, Vietnam",3.77
+liion,2018-12-01,China,156.8
+liion,2018-12-01,"India, Indonesia, Laos",0.5
+liion,2018-12-01,Mexico and Canada,6.42
+liion,2018-12-01,South Korea and Japan,104.54
+liion,2019-01-01,All others,24.14
+liion,2019-01-01,"Cambodia, Malaysia, Thailand, Vietnam",7.3
+liion,2019-01-01,China,167.28
+liion,2019-01-01,"India, Indonesia, Laos",0.31
+liion,2019-01-01,Mexico and Canada,5.77
+liion,2019-01-01,South Korea and Japan,107.41
+liion,2019-02-01,All others,18.52
+liion,2019-02-01,"Cambodia, Malaysia, Thailand, Vietnam",5.86
+liion,2019-02-01,China,130.46
+liion,2019-02-01,"India, Indonesia, Laos",0.51
+liion,2019-02-01,Mexico and Canada,10.56
+liion,2019-02-01,South Korea and Japan,65.84
+liion,2019-03-01,All others,24.6
+liion,2019-03-01,"Cambodia, Malaysia, Thailand, Vietnam",5.55
+liion,2019-03-01,China,150.57
+liion,2019-03-01,"India, Indonesia, Laos",0.64
+liion,2019-03-01,Mexico and Canada,5.02
+liion,2019-03-01,South Korea and Japan,92.64
+liion,2019-04-01,All others,26.28
+liion,2019-04-01,"Cambodia, Malaysia, Thailand, Vietnam",10.52
+liion,2019-04-01,China,148.13
+liion,2019-04-01,"India, Indonesia, Laos",0.31
+liion,2019-04-01,Mexico and Canada,4.14
+liion,2019-04-01,South Korea and Japan,91.03
+liion,2019-05-01,All others,32.72
+liion,2019-05-01,"Cambodia, Malaysia, Thailand, Vietnam",15.2
+liion,2019-05-01,China,134.42
+liion,2019-05-01,"India, Indonesia, Laos",0.72
+liion,2019-05-01,Mexico and Canada,4.3
+liion,2019-05-01,South Korea and Japan,98.16
+liion,2019-06-01,All others,21.98
+liion,2019-06-01,"Cambodia, Malaysia, Thailand, Vietnam",10.58
+liion,2019-06-01,China,136.44
+liion,2019-06-01,"India, Indonesia, Laos",0.82
+liion,2019-06-01,Mexico and Canada,5.17
+liion,2019-06-01,South Korea and Japan,101.5
+liion,2019-07-01,All others,30.97
+liion,2019-07-01,"Cambodia, Malaysia, Thailand, Vietnam",8.94
+liion,2019-07-01,China,177.97
+liion,2019-07-01,"India, Indonesia, Laos",0.46
+liion,2019-07-01,Mexico and Canada,5.0
+liion,2019-07-01,South Korea and Japan,94.58
+liion,2019-08-01,All others,38.56
+liion,2019-08-01,"Cambodia, Malaysia, Thailand, Vietnam",8.92
+liion,2019-08-01,China,197.89
+liion,2019-08-01,"India, Indonesia, Laos",0.86
+liion,2019-08-01,Mexico and Canada,6.57
+liion,2019-08-01,South Korea and Japan,79.79
+liion,2019-09-01,All others,34.05
+liion,2019-09-01,"Cambodia, Malaysia, Thailand, Vietnam",20.12
+liion,2019-09-01,China,168.36
+liion,2019-09-01,"India, Indonesia, Laos",0.5
+liion,2019-09-01,Mexico and Canada,7.09
+liion,2019-09-01,South Korea and Japan,114.76
+liion,2019-10-01,All others,43.36
+liion,2019-10-01,"Cambodia, Malaysia, Thailand, Vietnam",20.47
+liion,2019-10-01,China,153.28
+liion,2019-10-01,"India, Indonesia, Laos",0.91
+liion,2019-10-01,Mexico and Canada,5.4
+liion,2019-10-01,South Korea and Japan,111.69
+liion,2019-11-01,All others,52.94
+liion,2019-11-01,"Cambodia, Malaysia, Thailand, Vietnam",16.8
+liion,2019-11-01,China,132.26
+liion,2019-11-01,"India, Indonesia, Laos",0.65
+liion,2019-11-01,Mexico and Canada,5.56
+liion,2019-11-01,South Korea and Japan,92.75
+liion,2019-12-01,All others,48.88
+liion,2019-12-01,"Cambodia, Malaysia, Thailand, Vietnam",18.36
+liion,2019-12-01,China,126.61
+liion,2019-12-01,"India, Indonesia, Laos",0.27
+liion,2019-12-01,Mexico and Canada,4.16
+liion,2019-12-01,South Korea and Japan,135.16
+liion,2020-01-01,All others,63.65
+liion,2020-01-01,"Cambodia, Malaysia, Thailand, Vietnam",12.39
+liion,2020-01-01,China,188.63
+liion,2020-01-01,"India, Indonesia, Laos",0.27
+liion,2020-01-01,Mexico and Canada,4.63
+liion,2020-01-01,South Korea and Japan,91.47
+liion,2020-02-01,All others,53.41
+liion,2020-02-01,"Cambodia, Malaysia, Thailand, Vietnam",11.8
+liion,2020-02-01,China,162.26
+liion,2020-02-01,"India, Indonesia, Laos",0.22
+liion,2020-02-01,Mexico and Canada,6.16
+liion,2020-02-01,South Korea and Japan,98.63
+liion,2020-03-01,All others,43.38
+liion,2020-03-01,"Cambodia, Malaysia, Thailand, Vietnam",10.06
+liion,2020-03-01,China,124.5
+liion,2020-03-01,"India, Indonesia, Laos",0.15
+liion,2020-03-01,Mexico and Canada,6.05
+liion,2020-03-01,South Korea and Japan,103.07
+liion,2020-04-01,All others,68.23
+liion,2020-04-01,"Cambodia, Malaysia, Thailand, Vietnam",12.88
+liion,2020-04-01,China,185.35
+liion,2020-04-01,"India, Indonesia, Laos",0.34
+liion,2020-04-01,Mexico and Canada,4.46
+liion,2020-04-01,South Korea and Japan,95.03
+liion,2020-05-01,All others,44.03
+liion,2020-05-01,"Cambodia, Malaysia, Thailand, Vietnam",11.34
+liion,2020-05-01,China,206.91
+liion,2020-05-01,"India, Indonesia, Laos",0.95
+liion,2020-05-01,Mexico and Canada,3.84
+liion,2020-05-01,South Korea and Japan,76.82
+liion,2020-06-01,All others,48.16
+liion,2020-06-01,"Cambodia, Malaysia, Thailand, Vietnam",6.83
+liion,2020-06-01,China,190.97
+liion,2020-06-01,"India, Indonesia, Laos",0.5
+liion,2020-06-01,Mexico and Canada,4.81
+liion,2020-06-01,South Korea and Japan,123.72
+liion,2020-07-01,All others,92.33
+liion,2020-07-01,"Cambodia, Malaysia, Thailand, Vietnam",10.24
+liion,2020-07-01,China,169.13
+liion,2020-07-01,"India, Indonesia, Laos",0.02
+liion,2020-07-01,Mexico and Canada,7.27
+liion,2020-07-01,South Korea and Japan,116.74
+liion,2020-08-01,All others,81.84
+liion,2020-08-01,"Cambodia, Malaysia, Thailand, Vietnam",15.94
+liion,2020-08-01,China,140.86
+liion,2020-08-01,"India, Indonesia, Laos",0.1
+liion,2020-08-01,Mexico and Canada,7.54
+liion,2020-08-01,South Korea and Japan,146.99
+liion,2020-09-01,All others,109.11
+liion,2020-09-01,"Cambodia, Malaysia, Thailand, Vietnam",23.11
+liion,2020-09-01,China,171.69
+liion,2020-09-01,"India, Indonesia, Laos",0.32
+liion,2020-09-01,Mexico and Canada,6.48
+liion,2020-09-01,South Korea and Japan,149.67
+liion,2020-10-01,All others,90.45
+liion,2020-10-01,"Cambodia, Malaysia, Thailand, Vietnam",21.75
+liion,2020-10-01,China,171.28
+liion,2020-10-01,"India, Indonesia, Laos",0.25
+liion,2020-10-01,Mexico and Canada,8.33
+liion,2020-10-01,South Korea and Japan,149.9
+liion,2020-11-01,All others,84.69
+liion,2020-11-01,"Cambodia, Malaysia, Thailand, Vietnam",20.3
+liion,2020-11-01,China,209.32
+liion,2020-11-01,"India, Indonesia, Laos",0.79
+liion,2020-11-01,Mexico and Canada,10.93
+liion,2020-11-01,South Korea and Japan,190.63
+liion,2020-12-01,All others,82.57
+liion,2020-12-01,"Cambodia, Malaysia, Thailand, Vietnam",17.95
+liion,2020-12-01,China,156.21
+liion,2020-12-01,"India, Indonesia, Laos",0.65
+liion,2020-12-01,Mexico and Canada,8.64
+liion,2020-12-01,South Korea and Japan,213.12
+liion,2021-01-01,All others,68.92
+liion,2021-01-01,"Cambodia, Malaysia, Thailand, Vietnam",21.57
+liion,2021-01-01,China,217.35
+liion,2021-01-01,"India, Indonesia, Laos",0.58
+liion,2021-01-01,Mexico and Canada,7.51
+liion,2021-01-01,South Korea and Japan,141.79
+liion,2021-02-01,All others,44.49
+liion,2021-02-01,"Cambodia, Malaysia, Thailand, Vietnam",15.39
+liion,2021-02-01,China,264.18
+liion,2021-02-01,"India, Indonesia, Laos",1.04
+liion,2021-02-01,Mexico and Canada,6.87
+liion,2021-02-01,South Korea and Japan,134.45
+liion,2021-03-01,All others,92.85
+liion,2021-03-01,"Cambodia, Malaysia, Thailand, Vietnam",24.85
+liion,2021-03-01,China,307.77
+liion,2021-03-01,"India, Indonesia, Laos",0.52
+liion,2021-03-01,Mexico and Canada,12.5
+liion,2021-03-01,South Korea and Japan,223.52
+liion,2021-04-01,All others,69.99
+liion,2021-04-01,"Cambodia, Malaysia, Thailand, Vietnam",25.75
+liion,2021-04-01,China,358.04
+liion,2021-04-01,"India, Indonesia, Laos",0.29
+liion,2021-04-01,Mexico and Canada,13.94
+liion,2021-04-01,South Korea and Japan,208.51
+liion,2021-05-01,All others,78.88
+liion,2021-05-01,"Cambodia, Malaysia, Thailand, Vietnam",41.12
+liion,2021-05-01,China,294.24
+liion,2021-05-01,"India, Indonesia, Laos",0.22
+liion,2021-05-01,Mexico and Canada,11.18
+liion,2021-05-01,South Korea and Japan,208.86
+liion,2021-06-01,All others,79.61
+liion,2021-06-01,"Cambodia, Malaysia, Thailand, Vietnam",32.2
+liion,2021-06-01,China,319.28
+liion,2021-06-01,"India, Indonesia, Laos",0.32
+liion,2021-06-01,Mexico and Canada,15.55
+liion,2021-06-01,South Korea and Japan,238.46
+liion,2021-07-01,All others,91.57
+liion,2021-07-01,"Cambodia, Malaysia, Thailand, Vietnam",29.53
+liion,2021-07-01,China,377.33
+liion,2021-07-01,"India, Indonesia, Laos",0.38
+liion,2021-07-01,Mexico and Canada,14.64
+liion,2021-07-01,South Korea and Japan,159.96
+liion,2021-08-01,All others,93.48
+liion,2021-08-01,"Cambodia, Malaysia, Thailand, Vietnam",40.23
+liion,2021-08-01,China,334.35
+liion,2021-08-01,"India, Indonesia, Laos",0.23
+liion,2021-08-01,Mexico and Canada,15.48
+liion,2021-08-01,South Korea and Japan,188.06
+liion,2021-09-01,All others,77.29
+liion,2021-09-01,"Cambodia, Malaysia, Thailand, Vietnam",30.12
+liion,2021-09-01,China,405.07
+liion,2021-09-01,"India, Indonesia, Laos",0.35
+liion,2021-09-01,Mexico and Canada,15.95
+liion,2021-09-01,South Korea and Japan,219.45
+liion,2021-10-01,All others,83.91
+liion,2021-10-01,"Cambodia, Malaysia, Thailand, Vietnam",44.11
+liion,2021-10-01,China,386.04
+liion,2021-10-01,"India, Indonesia, Laos",0.88
+liion,2021-10-01,Mexico and Canada,14.7
+liion,2021-10-01,South Korea and Japan,152.99
+liion,2021-11-01,All others,88.7
+liion,2021-11-01,"Cambodia, Malaysia, Thailand, Vietnam",24.95
+liion,2021-11-01,China,489.73
+liion,2021-11-01,"India, Indonesia, Laos",0.59
+liion,2021-11-01,Mexico and Canada,16.22
+liion,2021-11-01,South Korea and Japan,162.02
+liion,2021-12-01,All others,64.08
+liion,2021-12-01,"Cambodia, Malaysia, Thailand, Vietnam",20.32
+liion,2021-12-01,China,586.51
+liion,2021-12-01,"India, Indonesia, Laos",0.65
+liion,2021-12-01,Mexico and Canada,18.87
+liion,2021-12-01,South Korea and Japan,157.62
+liion,2022-01-01,All others,65.44
+liion,2022-01-01,"Cambodia, Malaysia, Thailand, Vietnam",25.44
+liion,2022-01-01,China,595.19
+liion,2022-01-01,"India, Indonesia, Laos",0.18
+liion,2022-01-01,Mexico and Canada,20.32
+liion,2022-01-01,South Korea and Japan,148.64
+liion,2022-02-01,All others,104.72
+liion,2022-02-01,"Cambodia, Malaysia, Thailand, Vietnam",35.34
+liion,2022-02-01,China,613.05
+liion,2022-02-01,"India, Indonesia, Laos",0.16
+liion,2022-02-01,Mexico and Canada,24.33
+liion,2022-02-01,South Korea and Japan,128.33
+liion,2022-03-01,All others,110.5
+liion,2022-03-01,"Cambodia, Malaysia, Thailand, Vietnam",30.95
+liion,2022-03-01,China,672.07
+liion,2022-03-01,"India, Indonesia, Laos",0.26
+liion,2022-03-01,Mexico and Canada,21.29
+liion,2022-03-01,South Korea and Japan,190.21
+liion,2022-04-01,All others,159.66
+liion,2022-04-01,"Cambodia, Malaysia, Thailand, Vietnam",44.49
+liion,2022-04-01,China,538.62
+liion,2022-04-01,"India, Indonesia, Laos",0.38
+liion,2022-04-01,Mexico and Canada,18.63
+liion,2022-04-01,South Korea and Japan,185.29
+liion,2022-05-01,All others,143.04
+liion,2022-05-01,"Cambodia, Malaysia, Thailand, Vietnam",35.15
+liion,2022-05-01,China,850.73
+liion,2022-05-01,"India, Indonesia, Laos",0.26
+liion,2022-05-01,Mexico and Canada,16.3
+liion,2022-05-01,South Korea and Japan,179.47
+liion,2022-06-01,All others,126.77
+liion,2022-06-01,"Cambodia, Malaysia, Thailand, Vietnam",76.17
+liion,2022-06-01,China,711.23
+liion,2022-06-01,"India, Indonesia, Laos",1.53
+liion,2022-06-01,Mexico and Canada,18.07
+liion,2022-06-01,South Korea and Japan,201.15
+liion,2022-07-01,All others,157.48
+liion,2022-07-01,"Cambodia, Malaysia, Thailand, Vietnam",37.08
+liion,2022-07-01,China,692.18
+liion,2022-07-01,"India, Indonesia, Laos",0.94
+liion,2022-07-01,Mexico and Canada,19.06
+liion,2022-07-01,South Korea and Japan,240.53
+liion,2022-08-01,All others,175.65
+liion,2022-08-01,"Cambodia, Malaysia, Thailand, Vietnam",47.88
+liion,2022-08-01,China,927.58
+liion,2022-08-01,"India, Indonesia, Laos",1.32
+liion,2022-08-01,Mexico and Canada,26.55
+liion,2022-08-01,South Korea and Japan,176.89
+liion,2022-09-01,All others,153.71
+liion,2022-09-01,"Cambodia, Malaysia, Thailand, Vietnam",44.17
+liion,2022-09-01,China,731.99
+liion,2022-09-01,"India, Indonesia, Laos",0.92
+liion,2022-09-01,Mexico and Canada,13.21
+liion,2022-09-01,South Korea and Japan,153.77
+liion,2022-10-01,All others,142.53
+liion,2022-10-01,"Cambodia, Malaysia, Thailand, Vietnam",33.5
+liion,2022-10-01,China,800.02
+liion,2022-10-01,"India, Indonesia, Laos",0.84
+liion,2022-10-01,Mexico and Canada,17.38
+liion,2022-10-01,South Korea and Japan,177.22
+liion,2022-11-01,All others,103.7
+liion,2022-11-01,"Cambodia, Malaysia, Thailand, Vietnam",36.52
+liion,2022-11-01,China,1037.75
+liion,2022-11-01,"India, Indonesia, Laos",0.8
+liion,2022-11-01,Mexico and Canada,13.4
+liion,2022-11-01,South Korea and Japan,196.89
+liion,2022-12-01,All others,139.34
+liion,2022-12-01,"Cambodia, Malaysia, Thailand, Vietnam",30.35
+liion,2022-12-01,China,923.33
+liion,2022-12-01,"India, Indonesia, Laos",0.76
+liion,2022-12-01,Mexico and Canada,13.47
+liion,2022-12-01,South Korea and Japan,195.85
+liion,2023-01-01,All others,200.47
+liion,2023-01-01,"Cambodia, Malaysia, Thailand, Vietnam",52.49
+liion,2023-01-01,China,1399.39
+liion,2023-01-01,"India, Indonesia, Laos",0.22
+liion,2023-01-01,Mexico and Canada,9.53
+liion,2023-01-01,South Korea and Japan,254.21
+liion,2023-02-01,All others,219.56
+liion,2023-02-01,"Cambodia, Malaysia, Thailand, Vietnam",42.46
+liion,2023-02-01,China,972.7
+liion,2023-02-01,"India, Indonesia, Laos",0.21
+liion,2023-02-01,Mexico and Canada,11.71
+liion,2023-02-01,South Korea and Japan,127.87
+liion,2023-03-01,All others,209.86
+liion,2023-03-01,"Cambodia, Malaysia, Thailand, Vietnam",44.13
+liion,2023-03-01,China,885.57
+liion,2023-03-01,"India, Indonesia, Laos",0.36
+liion,2023-03-01,Mexico and Canada,11.96
+liion,2023-03-01,South Korea and Japan,130.17
+liion,2023-04-01,All others,192.04
+liion,2023-04-01,"Cambodia, Malaysia, Thailand, Vietnam",40.5
+liion,2023-04-01,China,939.2
+liion,2023-04-01,"India, Indonesia, Laos",0.4
+liion,2023-04-01,Mexico and Canada,10.01
+liion,2023-04-01,South Korea and Japan,166.83
+liion,2023-05-01,All others,189.25
+liion,2023-05-01,"Cambodia, Malaysia, Thailand, Vietnam",41.88
+liion,2023-05-01,China,1078.15
+liion,2023-05-01,"India, Indonesia, Laos",0.77
+liion,2023-05-01,Mexico and Canada,10.17
+liion,2023-05-01,South Korea and Japan,210.64
+liion,2023-06-01,All others,163.78
+liion,2023-06-01,"Cambodia, Malaysia, Thailand, Vietnam",29.38
+liion,2023-06-01,China,799.41
+liion,2023-06-01,"India, Indonesia, Laos",0.95
+liion,2023-06-01,Mexico and Canada,13.25
+liion,2023-06-01,South Korea and Japan,290.39
+liion,2023-07-01,All others,198.22
+liion,2023-07-01,"Cambodia, Malaysia, Thailand, Vietnam",31.15
+liion,2023-07-01,China,798.14
+liion,2023-07-01,"India, Indonesia, Laos",0.83
+liion,2023-07-01,Mexico and Canada,10.2
+liion,2023-07-01,South Korea and Japan,264.8
+liion,2023-08-01,All others,183.53
+liion,2023-08-01,"Cambodia, Malaysia, Thailand, Vietnam",24.98
+liion,2023-08-01,China,893.59
+liion,2023-08-01,"India, Indonesia, Laos",0.35
+liion,2023-08-01,Mexico and Canada,13.08
+liion,2023-08-01,South Korea and Japan,233.35
+liion,2023-09-01,All others,178.25
+liion,2023-09-01,"Cambodia, Malaysia, Thailand, Vietnam",16.17
+liion,2023-09-01,China,1111.47
+liion,2023-09-01,"India, Indonesia, Laos",0.59
+liion,2023-09-01,Mexico and Canada,14.0
+liion,2023-09-01,South Korea and Japan,310.17
+liion,2023-10-01,All others,201.68
+liion,2023-10-01,"Cambodia, Malaysia, Thailand, Vietnam",21.03
+liion,2023-10-01,China,1167.09
+liion,2023-10-01,"India, Indonesia, Laos",0.54
+liion,2023-10-01,Mexico and Canada,9.11
+liion,2023-10-01,South Korea and Japan,270.32
+liion,2023-11-01,All others,189.11
+liion,2023-11-01,"Cambodia, Malaysia, Thailand, Vietnam",20.99
+liion,2023-11-01,China,1551.63
+liion,2023-11-01,"India, Indonesia, Laos",0.64
+liion,2023-11-01,Mexico and Canada,8.78
+liion,2023-11-01,South Korea and Japan,173.33
+liion,2023-12-01,All others,141.79
+liion,2023-12-01,"Cambodia, Malaysia, Thailand, Vietnam",21.71
+liion,2023-12-01,China,1612.32
+liion,2023-12-01,"India, Indonesia, Laos",0.67
+liion,2023-12-01,Mexico and Canada,27.37
+liion,2023-12-01,South Korea and Japan,210.54
+liion,2024-01-01,All others,154.88
+liion,2024-01-01,"Cambodia, Malaysia, Thailand, Vietnam",29.21
+liion,2024-01-01,China,1201.45
+liion,2024-01-01,"India, Indonesia, Laos",0.73
+liion,2024-01-01,Mexico and Canada,19.23
+liion,2024-01-01,South Korea and Japan,228.82
+liion,2024-02-01,All others,165.15
+liion,2024-02-01,"Cambodia, Malaysia, Thailand, Vietnam",35.63
+liion,2024-02-01,China,1053.03
+liion,2024-02-01,"India, Indonesia, Laos",0.48
+liion,2024-02-01,Mexico and Canada,12.17
+liion,2024-02-01,South Korea and Japan,208.71
+liion,2024-03-01,All others,157.17
+liion,2024-03-01,"Cambodia, Malaysia, Thailand, Vietnam",56.95
+liion,2024-03-01,China,931.51
+liion,2024-03-01,"India, Indonesia, Laos",0.44
+liion,2024-03-01,Mexico and Canada,14.71
+liion,2024-03-01,South Korea and Japan,175.88
+liion,2024-04-01,All others,209.81
+liion,2024-04-01,"Cambodia, Malaysia, Thailand, Vietnam",50.39
+liion,2024-04-01,China,1081.02
+liion,2024-04-01,"India, Indonesia, Laos",0.21
+liion,2024-04-01,Mexico and Canada,13.03
+liion,2024-04-01,South Korea and Japan,206.08
+liion,2024-05-01,All others,188.85
+liion,2024-05-01,"Cambodia, Malaysia, Thailand, Vietnam",55.26
+liion,2024-05-01,China,1077.48
+liion,2024-05-01,"India, Indonesia, Laos",0.53
+liion,2024-05-01,Mexico and Canada,46.14
+liion,2024-05-01,South Korea and Japan,209.82
+liion,2024-06-01,All others,146.02
+liion,2024-06-01,"Cambodia, Malaysia, Thailand, Vietnam",52.03
+liion,2024-06-01,China,923.89
+liion,2024-06-01,"India, Indonesia, Laos",0.28
+liion,2024-06-01,Mexico and Canada,51.91
+liion,2024-06-01,South Korea and Japan,202.64
+liion,2024-07-01,All others,278.2
+liion,2024-07-01,"Cambodia, Malaysia, Thailand, Vietnam",50.54
+liion,2024-07-01,China,1540.43
+liion,2024-07-01,"India, Indonesia, Laos",0.34
+liion,2024-07-01,Mexico and Canada,71.53
+liion,2024-07-01,South Korea and Japan,244.38
+liion,2024-08-01,All others,272.38
+liion,2024-08-01,"Cambodia, Malaysia, Thailand, Vietnam",52.5
+liion,2024-08-01,China,1607.1
+liion,2024-08-01,"India, Indonesia, Laos",0.64
+liion,2024-08-01,Mexico and Canada,103.17
+liion,2024-08-01,South Korea and Japan,260.19
+liion,2024-09-01,All others,219.51
+liion,2024-09-01,"Cambodia, Malaysia, Thailand, Vietnam",51.96
+liion,2024-09-01,China,1842.32
+liion,2024-09-01,"India, Indonesia, Laos",0.72
+liion,2024-09-01,Mexico and Canada,132.84
+liion,2024-09-01,South Korea and Japan,333.93
+liion,2024-10-01,All others,202.4
+liion,2024-10-01,"Cambodia, Malaysia, Thailand, Vietnam",63.33
+liion,2024-10-01,China,1314.14
+liion,2024-10-01,"India, Indonesia, Laos",1.03
+liion,2024-10-01,Mexico and Canada,251.77
+liion,2024-10-01,South Korea and Japan,301.28
+liion,2024-11-01,All others,280.78
+liion,2024-11-01,"Cambodia, Malaysia, Thailand, Vietnam",55.38
+liion,2024-11-01,China,1760.13
+liion,2024-11-01,"India, Indonesia, Laos",0.24
+liion,2024-11-01,Mexico and Canada,178.77
+liion,2024-11-01,South Korea and Japan,294.39
+liion,2024-12-01,All others,329.29
+liion,2024-12-01,"Cambodia, Malaysia, Thailand, Vietnam",46.68
+liion,2024-12-01,China,1987.05
+liion,2024-12-01,"India, Indonesia, Laos",0.34
+liion,2024-12-01,Mexico and Canada,106.63
+liion,2024-12-01,South Korea and Japan,411.22
+liion,2025-01-01,All others,122.27
+liion,2025-01-01,"Cambodia, Malaysia, Thailand, Vietnam",53.21
+liion,2025-01-01,China,1799.45
+liion,2025-01-01,"India, Indonesia, Laos",0.31
+liion,2025-01-01,Mexico and Canada,73.63
+liion,2025-01-01,South Korea and Japan,363.96
+liion,2025-02-01,All others,123.71
+liion,2025-02-01,"Cambodia, Malaysia, Thailand, Vietnam",55.31
+liion,2025-02-01,China,1125.3
+liion,2025-02-01,"India, Indonesia, Laos",0.27
+liion,2025-02-01,Mexico and Canada,95.42
+liion,2025-02-01,South Korea and Japan,379.73
+liion,2025-03-01,All others,164.58
+liion,2025-03-01,"Cambodia, Malaysia, Thailand, Vietnam",60.28
+liion,2025-03-01,China,959.99
+liion,2025-03-01,"India, Indonesia, Laos",0.33
+liion,2025-03-01,Mexico and Canada,35.12
+liion,2025-03-01,South Korea and Japan,369.05
+liion,2025-04-01,All others,144.77
+liion,2025-04-01,"Cambodia, Malaysia, Thailand, Vietnam",53.79
+liion,2025-04-01,China,1170.45
+liion,2025-04-01,"India, Indonesia, Laos",0.5
+liion,2025-04-01,Mexico and Canada,22.55
+liion,2025-04-01,South Korea and Japan,396.11
+liion,2025-05-01,All others,138.12
+liion,2025-05-01,"Cambodia, Malaysia, Thailand, Vietnam",50.0
+liion,2025-05-01,China,739.18
+liion,2025-05-01,"India, Indonesia, Laos",0.5
+liion,2025-05-01,Mexico and Canada,32.15
+liion,2025-05-01,South Korea and Japan,315.97
+liion,2025-06-01,All others,184.51
+liion,2025-06-01,"Cambodia, Malaysia, Thailand, Vietnam",77.59
+liion,2025-06-01,China,537.37
+liion,2025-06-01,"India, Indonesia, Laos",1.4
+liion,2025-06-01,Mexico and Canada,24.56
+liion,2025-06-01,South Korea and Japan,514.67
+liion,2025-07-01,All others,188.94
+liion,2025-07-01,"Cambodia, Malaysia, Thailand, Vietnam",102.89
+liion,2025-07-01,China,1263.51
+liion,2025-07-01,"India, Indonesia, Laos",4.35
+liion,2025-07-01,Mexico and Canada,21.26
+liion,2025-07-01,South Korea and Japan,477.99
+liion,2025-08-01,All others,171.02
+liion,2025-08-01,"Cambodia, Malaysia, Thailand, Vietnam",118.16
+liion,2025-08-01,China,1070.22
+liion,2025-08-01,"India, Indonesia, Laos",6.73
+liion,2025-08-01,Mexico and Canada,23.95
+liion,2025-08-01,South Korea and Japan,322.26
+liion,2025-09-01,All others,130.98
+liion,2025-09-01,"Cambodia, Malaysia, Thailand, Vietnam",109.18
+liion,2025-09-01,China,512.74
+liion,2025-09-01,"India, Indonesia, Laos",7.1
+liion,2025-09-01,Mexico and Canada,27.13
+liion,2025-09-01,South Korea and Japan,375.07
+liion,2025-10-01,All others,137.01
+liion,2025-10-01,"Cambodia, Malaysia, Thailand, Vietnam",100.37
+liion,2025-10-01,China,723.71
+liion,2025-10-01,"India, Indonesia, Laos",7.5
+liion,2025-10-01,Mexico and Canada,17.64
+liion,2025-10-01,South Korea and Japan,386.46
+liion,2025-11-01,All others,122.78
+liion,2025-11-01,"Cambodia, Malaysia, Thailand, Vietnam",111.73
+liion,2025-11-01,China,708.28
+liion,2025-11-01,"India, Indonesia, Laos",11.39
+liion,2025-11-01,Mexico and Canada,22.7
+liion,2025-11-01,South Korea and Japan,448.9
+liion,2025-12-01,All others,143.98
+liion,2025-12-01,"Cambodia, Malaysia, Thailand, Vietnam",105.36
+liion,2025-12-01,China,1093.64
+liion,2025-12-01,"India, Indonesia, Laos",7.31
+liion,2025-12-01,Mexico and Canada,39.75
+liion,2025-12-01,South Korea and Japan,419.49
+liion,2026-01-01,All others,118.67
+liion,2026-01-01,"Cambodia, Malaysia, Thailand, Vietnam",135.03
+liion,2026-01-01,China,475.8
+liion,2026-01-01,"India, Indonesia, Laos",3.29
+liion,2026-01-01,Mexico and Canada,60.39
+liion,2026-01-01,South Korea and Japan,441.02
+liion,2026-02-01,All others,158.29
+liion,2026-02-01,"Cambodia, Malaysia, Thailand, Vietnam",140.59
+liion,2026-02-01,China,375.71
+liion,2026-02-01,"India, Indonesia, Laos",3.6
+liion,2026-02-01,Mexico and Canada,50.52
+liion,2026-02-01,South Korea and Japan,436.97
+liion,2026-03-01,All others,145.59
+liion,2026-03-01,"Cambodia, Malaysia, Thailand, Vietnam",201.06
+liion,2026-03-01,China,516.1
+liion,2026-03-01,"India, Indonesia, Laos",3.02
+liion,2026-03-01,Mexico and Canada,73.87
+liion,2026-03-01,South Korea and Japan,338.78
+liion,2026-04-01,All others,142.7
+liion,2026-04-01,"Cambodia, Malaysia, Thailand, Vietnam",142.43
+liion,2026-04-01,China,685.1
+liion,2026-04-01,"India, Indonesia, Laos",3.09
+liion,2026-04-01,Mexico and Canada,76.7
+liion,2026-04-01,South Korea and Japan,583.87
+liion,2026-05-01,All others,152.66
+liion,2026-05-01,"Cambodia, Malaysia, Thailand, Vietnam",160.47
+liion,2026-05-01,China,499.65
+liion,2026-05-01,"India, Indonesia, Laos",3.04
+liion,2026-05-01,Mexico and Canada,64.5
+liion,2026-05-01,South Korea and Japan,366.44
+liion,2026-06-01,All others,156.64
+liion,2026-06-01,"Cambodia, Malaysia, Thailand, Vietnam",196.65
+liion,2026-06-01,China,556.0
+liion,2026-06-01,"India, Indonesia, Laos",3.88
+liion,2026-06-01,Mexico and Canada,58.43
+liion,2026-06-01,South Korea and Japan,411.32
+liion,2026-07-01,All others,167.33
+liion,2026-07-01,"Cambodia, Malaysia, Thailand, Vietnam",352.7
+liion,2026-07-01,China,722.56
+liion,2026-07-01,"India, Indonesia, Laos",5.2
+liion,2026-07-01,Mexico and Canada,95.67
+liion,2026-07-01,South Korea and Japan,436.02
+liion,2026-08-01,All others,139.54
+liion,2026-08-01,"Cambodia, Malaysia, Thailand, Vietnam",193.87
+liion,2026-08-01,China,486.24
+liion,2026-08-01,"India, Indonesia, Laos",4.2
+liion,2026-08-01,Mexico and Canada,125.08
+liion,2026-08-01,South Korea and Japan,357.33
+liion,2026-09-01,All others,158.68
+liion,2026-09-01,"Cambodia, Malaysia, Thailand, Vietnam",290.23
+liion,2026-09-01,China,727.8
+liion,2026-09-01,"India, Indonesia, Laos",3.82
+liion,2026-09-01,Mexico and Canada,139.5
+liion,2026-09-01,South Korea and Japan,338.9
+liion,2026-10-01,All others,147.67
+liion,2026-10-01,"Cambodia, Malaysia, Thailand, Vietnam",392.22
+liion,2026-10-01,China,727.08
+liion,2026-10-01,"India, Indonesia, Laos",7.17
+liion,2026-10-01,Mexico and Canada,136.67
+liion,2026-10-01,South Korea and Japan,464.38
+pv_cells,2013-01-01,All others,1.03
+pv_cells,2013-01-01,China,0.23
+pv_cells,2013-01-01,"India, Indonesia, Laos",0.01
+pv_cells,2013-01-01,Mexico and Canada,0.02
+pv_cells,2013-01-01,South Korea and Japan,0.13
+pv_cells,2013-02-01,All others,0.98
+pv_cells,2013-02-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2013-02-01,China,0.25
+pv_cells,2013-02-01,"India, Indonesia, Laos",0.0
+pv_cells,2013-02-01,Mexico and Canada,0.0
+pv_cells,2013-02-01,South Korea and Japan,0.14
+pv_cells,2013-03-01,All others,1.82
+pv_cells,2013-03-01,"Cambodia, Malaysia, Thailand, Vietnam",0.01
+pv_cells,2013-03-01,China,0.16
+pv_cells,2013-03-01,"India, Indonesia, Laos",0.01
+pv_cells,2013-03-01,Mexico and Canada,0.01
+pv_cells,2013-03-01,South Korea and Japan,0.09
+pv_cells,2013-04-01,All others,0.59
+pv_cells,2013-04-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2013-04-01,China,0.23
+pv_cells,2013-04-01,"India, Indonesia, Laos",0.0
+pv_cells,2013-04-01,Mexico and Canada,0.0
+pv_cells,2013-04-01,South Korea and Japan,0.07
+pv_cells,2013-05-01,All others,2.09
+pv_cells,2013-05-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2013-05-01,China,0.06
+pv_cells,2013-05-01,"India, Indonesia, Laos",0.01
+pv_cells,2013-05-01,Mexico and Canada,0.06
+pv_cells,2013-05-01,South Korea and Japan,0.19
+pv_cells,2013-06-01,All others,1.07
+pv_cells,2013-06-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2013-06-01,China,0.2
+pv_cells,2013-06-01,"India, Indonesia, Laos",0.0
+pv_cells,2013-06-01,Mexico and Canada,0.1
+pv_cells,2013-06-01,South Korea and Japan,0.01
+pv_cells,2013-07-01,All others,2.52
+pv_cells,2013-07-01,"Cambodia, Malaysia, Thailand, Vietnam",0.01
+pv_cells,2013-07-01,China,0.25
+pv_cells,2013-07-01,"India, Indonesia, Laos",0.0
+pv_cells,2013-07-01,Mexico and Canada,0.11
+pv_cells,2013-07-01,South Korea and Japan,0.05
+pv_cells,2013-08-01,All others,1.47
+pv_cells,2013-08-01,"Cambodia, Malaysia, Thailand, Vietnam",0.07
+pv_cells,2013-08-01,China,0.33
+pv_cells,2013-08-01,"India, Indonesia, Laos",0.01
+pv_cells,2013-08-01,Mexico and Canada,0.0
+pv_cells,2013-08-01,South Korea and Japan,0.01
+pv_cells,2013-09-01,All others,2.55
+pv_cells,2013-09-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2013-09-01,China,0.32
+pv_cells,2013-09-01,"India, Indonesia, Laos",0.0
+pv_cells,2013-09-01,Mexico and Canada,0.18
+pv_cells,2013-09-01,South Korea and Japan,0.01
+pv_cells,2013-10-01,All others,1.55
+pv_cells,2013-10-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2013-10-01,China,0.04
+pv_cells,2013-10-01,"India, Indonesia, Laos",0.02
+pv_cells,2013-10-01,Mexico and Canada,0.02
+pv_cells,2013-10-01,South Korea and Japan,0.03
+pv_cells,2013-11-01,All others,0.54
+pv_cells,2013-11-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2013-11-01,China,0.15
+pv_cells,2013-11-01,"India, Indonesia, Laos",0.0
+pv_cells,2013-11-01,Mexico and Canada,0.04
+pv_cells,2013-11-01,South Korea and Japan,0.02
+pv_cells,2013-12-01,All others,1.34
+pv_cells,2013-12-01,"Cambodia, Malaysia, Thailand, Vietnam",2.71
+pv_cells,2013-12-01,China,0.11
+pv_cells,2013-12-01,"India, Indonesia, Laos",0.0
+pv_cells,2013-12-01,Mexico and Canada,0.0
+pv_cells,2013-12-01,South Korea and Japan,0.04
+pv_cells,2014-01-01,All others,4.94
+pv_cells,2014-01-01,"Cambodia, Malaysia, Thailand, Vietnam",6.36
+pv_cells,2014-01-01,China,0.45
+pv_cells,2014-01-01,Mexico and Canada,0.01
+pv_cells,2014-01-01,South Korea and Japan,0.03
+pv_cells,2014-02-01,All others,4.26
+pv_cells,2014-02-01,"Cambodia, Malaysia, Thailand, Vietnam",3.45
+pv_cells,2014-02-01,China,0.01
+pv_cells,2014-02-01,Mexico and Canada,0.02
+pv_cells,2014-02-01,South Korea and Japan,0.05
+pv_cells,2014-03-01,All others,2.23
+pv_cells,2014-03-01,"Cambodia, Malaysia, Thailand, Vietnam",4.82
+pv_cells,2014-03-01,China,0.5
+pv_cells,2014-03-01,Mexico and Canada,0.0
+pv_cells,2014-03-01,South Korea and Japan,0.05
+pv_cells,2014-04-01,All others,1.28
+pv_cells,2014-04-01,"Cambodia, Malaysia, Thailand, Vietnam",4.28
+pv_cells,2014-04-01,China,0.06
+pv_cells,2014-04-01,Mexico and Canada,0.0
+pv_cells,2014-04-01,South Korea and Japan,0.03
+pv_cells,2014-05-01,All others,3.34
+pv_cells,2014-05-01,"Cambodia, Malaysia, Thailand, Vietnam",2.77
+pv_cells,2014-05-01,China,0.02
+pv_cells,2014-05-01,Mexico and Canada,0.87
+pv_cells,2014-05-01,South Korea and Japan,0.0
+pv_cells,2014-06-01,All others,2.1
+pv_cells,2014-06-01,"Cambodia, Malaysia, Thailand, Vietnam",5.64
+pv_cells,2014-06-01,China,0.13
+pv_cells,2014-06-01,Mexico and Canada,0.63
+pv_cells,2014-06-01,South Korea and Japan,0.58
+pv_cells,2014-07-01,All others,2.53
+pv_cells,2014-07-01,"Cambodia, Malaysia, Thailand, Vietnam",3.87
+pv_cells,2014-07-01,China,0.18
+pv_cells,2014-07-01,Mexico and Canada,0.03
+pv_cells,2014-07-01,South Korea and Japan,0.8
+pv_cells,2014-08-01,All others,1.99
+pv_cells,2014-08-01,"Cambodia, Malaysia, Thailand, Vietnam",5.06
+pv_cells,2014-08-01,China,0.0
+pv_cells,2014-08-01,Mexico and Canada,0.02
+pv_cells,2014-08-01,South Korea and Japan,0.45
+pv_cells,2014-09-01,All others,2.09
+pv_cells,2014-09-01,"Cambodia, Malaysia, Thailand, Vietnam",3.99
+pv_cells,2014-09-01,China,0.14
+pv_cells,2014-09-01,"India, Indonesia, Laos",0.0
+pv_cells,2014-09-01,Mexico and Canada,0.01
+pv_cells,2014-09-01,South Korea and Japan,0.77
+pv_cells,2014-10-01,All others,2.27
+pv_cells,2014-10-01,"Cambodia, Malaysia, Thailand, Vietnam",4.86
+pv_cells,2014-10-01,China,0.05
+pv_cells,2014-10-01,"India, Indonesia, Laos",0.13
+pv_cells,2014-10-01,Mexico and Canada,0.0
+pv_cells,2014-10-01,South Korea and Japan,0.54
+pv_cells,2014-11-01,All others,3.76
+pv_cells,2014-11-01,"Cambodia, Malaysia, Thailand, Vietnam",4.72
+pv_cells,2014-11-01,China,0.18
+pv_cells,2014-11-01,"India, Indonesia, Laos",0.0
+pv_cells,2014-11-01,Mexico and Canada,0.41
+pv_cells,2014-11-01,South Korea and Japan,1.29
+pv_cells,2014-12-01,All others,3.63
+pv_cells,2014-12-01,"Cambodia, Malaysia, Thailand, Vietnam",3.89
+pv_cells,2014-12-01,China,0.08
+pv_cells,2014-12-01,"India, Indonesia, Laos",0.0
+pv_cells,2014-12-01,Mexico and Canada,0.15
+pv_cells,2014-12-01,South Korea and Japan,0.71
+pv_cells,2015-01-01,All others,0.71
+pv_cells,2015-01-01,"Cambodia, Malaysia, Thailand, Vietnam",4.04
+pv_cells,2015-01-01,China,0.1
+pv_cells,2015-01-01,South Korea and Japan,1.03
+pv_cells,2015-02-01,All others,1.63
+pv_cells,2015-02-01,"Cambodia, Malaysia, Thailand, Vietnam",4.37
+pv_cells,2015-02-01,China,0.02
+pv_cells,2015-02-01,Mexico and Canada,0.73
+pv_cells,2015-02-01,South Korea and Japan,1.67
+pv_cells,2015-03-01,All others,2.99
+pv_cells,2015-03-01,"Cambodia, Malaysia, Thailand, Vietnam",3.5
+pv_cells,2015-03-01,China,0.05
+pv_cells,2015-03-01,Mexico and Canada,0.02
+pv_cells,2015-03-01,South Korea and Japan,1.04
+pv_cells,2015-04-01,All others,5.19
+pv_cells,2015-04-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2015-04-01,China,0.01
+pv_cells,2015-04-01,Mexico and Canada,1.11
+pv_cells,2015-04-01,South Korea and Japan,3.91
+pv_cells,2015-05-01,All others,1.39
+pv_cells,2015-05-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2015-05-01,China,0.04
+pv_cells,2015-05-01,Mexico and Canada,0.23
+pv_cells,2015-05-01,South Korea and Japan,1.68
+pv_cells,2015-06-01,All others,2.29
+pv_cells,2015-06-01,"Cambodia, Malaysia, Thailand, Vietnam",0.02
+pv_cells,2015-06-01,China,0.03
+pv_cells,2015-06-01,Mexico and Canada,0.1
+pv_cells,2015-06-01,South Korea and Japan,2.22
+pv_cells,2015-07-01,All others,2.85
+pv_cells,2015-07-01,"Cambodia, Malaysia, Thailand, Vietnam",0.03
+pv_cells,2015-07-01,China,0.03
+pv_cells,2015-07-01,Mexico and Canada,0.09
+pv_cells,2015-07-01,South Korea and Japan,0.96
+pv_cells,2015-08-01,All others,3.0
+pv_cells,2015-08-01,"Cambodia, Malaysia, Thailand, Vietnam",0.02
+pv_cells,2015-08-01,China,0.11
+pv_cells,2015-08-01,Mexico and Canada,0.0
+pv_cells,2015-08-01,South Korea and Japan,3.13
+pv_cells,2015-09-01,All others,3.53
+pv_cells,2015-09-01,"Cambodia, Malaysia, Thailand, Vietnam",0.01
+pv_cells,2015-09-01,China,0.53
+pv_cells,2015-09-01,"India, Indonesia, Laos",0.12
+pv_cells,2015-09-01,Mexico and Canada,0.02
+pv_cells,2015-09-01,South Korea and Japan,1.58
+pv_cells,2015-10-01,All others,5.31
+pv_cells,2015-10-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2015-10-01,China,1.0
+pv_cells,2015-10-01,"India, Indonesia, Laos",0.07
+pv_cells,2015-10-01,Mexico and Canada,0.15
+pv_cells,2015-10-01,South Korea and Japan,0.69
+pv_cells,2015-11-01,All others,7.12
+pv_cells,2015-11-01,"Cambodia, Malaysia, Thailand, Vietnam",0.13
+pv_cells,2015-11-01,China,0.19
+pv_cells,2015-11-01,"India, Indonesia, Laos",0.09
+pv_cells,2015-11-01,Mexico and Canada,0.0
+pv_cells,2015-11-01,South Korea and Japan,0.64
+pv_cells,2015-12-01,All others,6.13
+pv_cells,2015-12-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2015-12-01,China,0.02
+pv_cells,2015-12-01,"India, Indonesia, Laos",0.0
+pv_cells,2015-12-01,Mexico and Canada,0.03
+pv_cells,2015-12-01,South Korea and Japan,1.58
+pv_cells,2016-01-01,All others,8.7
+pv_cells,2016-01-01,"Cambodia, Malaysia, Thailand, Vietnam",0.2
+pv_cells,2016-01-01,China,0.02
+pv_cells,2016-01-01,Mexico and Canada,0.12
+pv_cells,2016-01-01,South Korea and Japan,0.17
+pv_cells,2016-02-01,All others,13.54
+pv_cells,2016-02-01,"Cambodia, Malaysia, Thailand, Vietnam",0.04
+pv_cells,2016-02-01,China,0.03
+pv_cells,2016-02-01,Mexico and Canada,0.01
+pv_cells,2016-02-01,South Korea and Japan,0.35
+pv_cells,2016-03-01,All others,10.18
+pv_cells,2016-03-01,"Cambodia, Malaysia, Thailand, Vietnam",0.01
+pv_cells,2016-03-01,China,0.02
+pv_cells,2016-03-01,Mexico and Canada,0.05
+pv_cells,2016-03-01,South Korea and Japan,0.57
+pv_cells,2016-04-01,All others,10.87
+pv_cells,2016-04-01,"Cambodia, Malaysia, Thailand, Vietnam",0.43
+pv_cells,2016-04-01,China,0.03
+pv_cells,2016-04-01,Mexico and Canada,0.0
+pv_cells,2016-04-01,South Korea and Japan,0.22
+pv_cells,2016-05-01,All others,6.46
+pv_cells,2016-05-01,"Cambodia, Malaysia, Thailand, Vietnam",0.88
+pv_cells,2016-05-01,China,0.0
+pv_cells,2016-05-01,Mexico and Canada,0.0
+pv_cells,2016-05-01,South Korea and Japan,0.15
+pv_cells,2016-06-01,All others,9.78
+pv_cells,2016-06-01,"Cambodia, Malaysia, Thailand, Vietnam",1.35
+pv_cells,2016-06-01,China,0.04
+pv_cells,2016-06-01,"India, Indonesia, Laos",0.07
+pv_cells,2016-06-01,Mexico and Canada,0.0
+pv_cells,2016-06-01,South Korea and Japan,0.2
+pv_cells,2016-07-01,All others,18.44
+pv_cells,2016-07-01,"Cambodia, Malaysia, Thailand, Vietnam",14.48
+pv_cells,2016-07-01,China,0.02
+pv_cells,2016-07-01,"India, Indonesia, Laos",0.0
+pv_cells,2016-07-01,Mexico and Canada,0.0
+pv_cells,2016-07-01,South Korea and Japan,0.17
+pv_cells,2016-08-01,All others,10.27
+pv_cells,2016-08-01,"Cambodia, Malaysia, Thailand, Vietnam",10.8
+pv_cells,2016-08-01,China,0.04
+pv_cells,2016-08-01,"India, Indonesia, Laos",0.0
+pv_cells,2016-08-01,Mexico and Canada,0.04
+pv_cells,2016-08-01,South Korea and Japan,0.68
+pv_cells,2016-09-01,All others,6.98
+pv_cells,2016-09-01,"Cambodia, Malaysia, Thailand, Vietnam",0.93
+pv_cells,2016-09-01,China,0.1
+pv_cells,2016-09-01,"India, Indonesia, Laos",0.0
+pv_cells,2016-09-01,Mexico and Canada,0.0
+pv_cells,2016-09-01,South Korea and Japan,0.45
+pv_cells,2016-10-01,All others,0.79
+pv_cells,2016-10-01,"Cambodia, Malaysia, Thailand, Vietnam",0.02
+pv_cells,2016-10-01,China,0.07
+pv_cells,2016-10-01,"India, Indonesia, Laos",0.0
+pv_cells,2016-10-01,Mexico and Canada,0.0
+pv_cells,2016-10-01,South Korea and Japan,0.73
+pv_cells,2016-11-01,All others,2.13
+pv_cells,2016-11-01,"Cambodia, Malaysia, Thailand, Vietnam",0.73
+pv_cells,2016-11-01,China,0.01
+pv_cells,2016-11-01,"India, Indonesia, Laos",0.0
+pv_cells,2016-11-01,Mexico and Canada,0.02
+pv_cells,2016-11-01,South Korea and Japan,1.3
+pv_cells,2016-12-01,All others,0.85
+pv_cells,2016-12-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2016-12-01,China,0.0
+pv_cells,2016-12-01,"India, Indonesia, Laos",0.0
+pv_cells,2016-12-01,Mexico and Canada,0.19
+pv_cells,2016-12-01,South Korea and Japan,0.45
+pv_cells,2017-01-01,All others,3.93
+pv_cells,2017-01-01,"Cambodia, Malaysia, Thailand, Vietnam",0.2
+pv_cells,2017-01-01,China,0.01
+pv_cells,2017-01-01,"India, Indonesia, Laos",0.21
+pv_cells,2017-01-01,South Korea and Japan,0.31
+pv_cells,2017-02-01,All others,2.01
+pv_cells,2017-02-01,"Cambodia, Malaysia, Thailand, Vietnam",0.01
+pv_cells,2017-02-01,China,0.14
+pv_cells,2017-02-01,"India, Indonesia, Laos",0.09
+pv_cells,2017-02-01,Mexico and Canada,0.01
+pv_cells,2017-02-01,South Korea and Japan,0.13
+pv_cells,2017-03-01,All others,3.86
+pv_cells,2017-03-01,"Cambodia, Malaysia, Thailand, Vietnam",0.31
+pv_cells,2017-03-01,China,0.01
+pv_cells,2017-03-01,"India, Indonesia, Laos",0.11
+pv_cells,2017-03-01,Mexico and Canada,0.02
+pv_cells,2017-03-01,South Korea and Japan,0.17
+pv_cells,2017-04-01,All others,4.65
+pv_cells,2017-04-01,"Cambodia, Malaysia, Thailand, Vietnam",0.11
+pv_cells,2017-04-01,China,0.04
+pv_cells,2017-04-01,"India, Indonesia, Laos",0.05
+pv_cells,2017-04-01,Mexico and Canada,0.0
+pv_cells,2017-04-01,South Korea and Japan,0.67
+pv_cells,2017-05-01,All others,1.88
+pv_cells,2017-05-01,"Cambodia, Malaysia, Thailand, Vietnam",1.52
+pv_cells,2017-05-01,China,0.05
+pv_cells,2017-05-01,"India, Indonesia, Laos",0.02
+pv_cells,2017-05-01,Mexico and Canada,0.0
+pv_cells,2017-05-01,South Korea and Japan,0.15
+pv_cells,2017-06-01,All others,1.25
+pv_cells,2017-06-01,"Cambodia, Malaysia, Thailand, Vietnam",0.71
+pv_cells,2017-06-01,China,0.13
+pv_cells,2017-06-01,"India, Indonesia, Laos",0.03
+pv_cells,2017-06-01,Mexico and Canada,0.0
+pv_cells,2017-06-01,South Korea and Japan,0.2
+pv_cells,2017-07-01,All others,2.32
+pv_cells,2017-07-01,"Cambodia, Malaysia, Thailand, Vietnam",2.76
+pv_cells,2017-07-01,China,0.11
+pv_cells,2017-07-01,"India, Indonesia, Laos",0.11
+pv_cells,2017-07-01,Mexico and Canada,0.01
+pv_cells,2017-07-01,South Korea and Japan,0.6
+pv_cells,2017-08-01,All others,2.33
+pv_cells,2017-08-01,"Cambodia, Malaysia, Thailand, Vietnam",1.55
+pv_cells,2017-08-01,China,0.04
+pv_cells,2017-08-01,"India, Indonesia, Laos",0.03
+pv_cells,2017-08-01,Mexico and Canada,0.0
+pv_cells,2017-08-01,South Korea and Japan,0.32
+pv_cells,2017-09-01,All others,3.63
+pv_cells,2017-09-01,"Cambodia, Malaysia, Thailand, Vietnam",1.85
+pv_cells,2017-09-01,China,0.06
+pv_cells,2017-09-01,"India, Indonesia, Laos",0.02
+pv_cells,2017-09-01,Mexico and Canada,0.0
+pv_cells,2017-09-01,South Korea and Japan,0.74
+pv_cells,2017-10-01,All others,9.44
+pv_cells,2017-10-01,"Cambodia, Malaysia, Thailand, Vietnam",5.01
+pv_cells,2017-10-01,China,0.13
+pv_cells,2017-10-01,"India, Indonesia, Laos",0.02
+pv_cells,2017-10-01,Mexico and Canada,0.06
+pv_cells,2017-10-01,South Korea and Japan,2.3
+pv_cells,2017-11-01,All others,5.84
+pv_cells,2017-11-01,"Cambodia, Malaysia, Thailand, Vietnam",2.52
+pv_cells,2017-11-01,China,0.05
+pv_cells,2017-11-01,"India, Indonesia, Laos",0.39
+pv_cells,2017-11-01,Mexico and Canada,0.0
+pv_cells,2017-11-01,South Korea and Japan,13.33
+pv_cells,2017-12-01,All others,16.27
+pv_cells,2017-12-01,"Cambodia, Malaysia, Thailand, Vietnam",7.21
+pv_cells,2017-12-01,China,0.01
+pv_cells,2017-12-01,"India, Indonesia, Laos",0.01
+pv_cells,2017-12-01,Mexico and Canada,0.0
+pv_cells,2017-12-01,South Korea and Japan,8.65
+pv_cells,2018-01-01,All others,16.59
+pv_cells,2018-01-01,"Cambodia, Malaysia, Thailand, Vietnam",28.38
+pv_cells,2018-01-01,China,0.12
+pv_cells,2018-01-01,"India, Indonesia, Laos",0.02
+pv_cells,2018-01-01,Mexico and Canada,0.0
+pv_cells,2018-01-01,South Korea and Japan,8.08
+pv_cells,2018-02-01,All others,6.79
+pv_cells,2018-02-01,"Cambodia, Malaysia, Thailand, Vietnam",9.54
+pv_cells,2018-02-01,China,0.01
+pv_cells,2018-02-01,"India, Indonesia, Laos",0.27
+pv_cells,2018-02-01,Mexico and Canada,0.0
+pv_cells,2018-02-01,South Korea and Japan,0.81
+pv_cells,2018-03-01,All others,0.81
+pv_cells,2018-03-01,"Cambodia, Malaysia, Thailand, Vietnam",1.05
+pv_cells,2018-03-01,China,0.06
+pv_cells,2018-03-01,"India, Indonesia, Laos",0.07
+pv_cells,2018-03-01,Mexico and Canada,0.87
+pv_cells,2018-03-01,South Korea and Japan,0.27
+pv_cells,2018-04-01,All others,5.07
+pv_cells,2018-04-01,"Cambodia, Malaysia, Thailand, Vietnam",4.54
+pv_cells,2018-04-01,China,0.06
+pv_cells,2018-04-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-04-01,Mexico and Canada,0.01
+pv_cells,2018-04-01,South Korea and Japan,0.18
+pv_cells,2018-05-01,All others,11.38
+pv_cells,2018-05-01,"Cambodia, Malaysia, Thailand, Vietnam",4.94
+pv_cells,2018-05-01,China,0.29
+pv_cells,2018-05-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-05-01,Mexico and Canada,0.0
+pv_cells,2018-05-01,South Korea and Japan,5.67
+pv_cells,2018-06-01,All others,4.64
+pv_cells,2018-06-01,"Cambodia, Malaysia, Thailand, Vietnam",2.57
+pv_cells,2018-06-01,China,0.13
+pv_cells,2018-06-01,"India, Indonesia, Laos",0.03
+pv_cells,2018-06-01,Mexico and Canada,0.06
+pv_cells,2018-06-01,South Korea and Japan,7.43
+pv_cells,2018-07-01,All others,0.0
+pv_cells,2018-07-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2018-07-01,China,0.0
+pv_cells,2018-07-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-07-01,Mexico and Canada,0.0
+pv_cells,2018-07-01,South Korea and Japan,0.0
+pv_cells,2018-08-01,All others,0.0
+pv_cells,2018-08-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2018-08-01,China,0.0
+pv_cells,2018-08-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-08-01,Mexico and Canada,0.0
+pv_cells,2018-08-01,South Korea and Japan,0.0
+pv_cells,2018-09-01,All others,0.0
+pv_cells,2018-09-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2018-09-01,China,0.0
+pv_cells,2018-09-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-09-01,Mexico and Canada,0.0
+pv_cells,2018-09-01,South Korea and Japan,0.0
+pv_cells,2018-10-01,All others,0.0
+pv_cells,2018-10-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2018-10-01,China,0.0
+pv_cells,2018-10-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-10-01,Mexico and Canada,0.0
+pv_cells,2018-10-01,South Korea and Japan,0.0
+pv_cells,2018-11-01,All others,0.0
+pv_cells,2018-11-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2018-11-01,China,0.0
+pv_cells,2018-11-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-11-01,Mexico and Canada,0.0
+pv_cells,2018-11-01,South Korea and Japan,0.0
+pv_cells,2018-12-01,All others,0.0
+pv_cells,2018-12-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_cells,2018-12-01,China,0.0
+pv_cells,2018-12-01,"India, Indonesia, Laos",0.0
+pv_cells,2018-12-01,Mexico and Canada,0.0
+pv_cells,2018-12-01,South Korea and Japan,0.0
 pv_cells,2022-01-01,All others,0.41
 pv_cells,2022-01-01,"Cambodia, Malaysia, Thailand, Vietnam",17.21
 pv_cells,2022-01-01,China,0.25
@@ -67,6 +1471,222 @@ pv_cells,2022-12-01,China,0.01
 pv_cells,2022-12-01,"India, Indonesia, Laos",7.8
 pv_cells,2022-12-01,Mexico and Canada,0.23
 pv_cells,2022-12-01,South Korea and Japan,0.45
+pv_cells,2023-01-01,All others,3.37
+pv_cells,2023-01-01,"Cambodia, Malaysia, Thailand, Vietnam",56.15
+pv_cells,2023-01-01,China,0.06
+pv_cells,2023-01-01,"India, Indonesia, Laos",6.28
+pv_cells,2023-01-01,Mexico and Canada,0.04
+pv_cells,2023-01-01,South Korea and Japan,1.68
+pv_cells,2023-02-01,All others,2.52
+pv_cells,2023-02-01,"Cambodia, Malaysia, Thailand, Vietnam",42.23
+pv_cells,2023-02-01,China,0.01
+pv_cells,2023-02-01,"India, Indonesia, Laos",3.9
+pv_cells,2023-02-01,Mexico and Canada,0.17
+pv_cells,2023-02-01,South Korea and Japan,0.14
+pv_cells,2023-03-01,All others,5.9
+pv_cells,2023-03-01,"Cambodia, Malaysia, Thailand, Vietnam",45.52
+pv_cells,2023-03-01,China,0.07
+pv_cells,2023-03-01,"India, Indonesia, Laos",6.51
+pv_cells,2023-03-01,Mexico and Canada,0.04
+pv_cells,2023-03-01,South Korea and Japan,1.3
+pv_cells,2023-04-01,All others,4.76
+pv_cells,2023-04-01,"Cambodia, Malaysia, Thailand, Vietnam",35.92
+pv_cells,2023-04-01,China,0.03
+pv_cells,2023-04-01,"India, Indonesia, Laos",0.39
+pv_cells,2023-04-01,Mexico and Canada,0.11
+pv_cells,2023-04-01,South Korea and Japan,1.41
+pv_cells,2023-05-01,All others,3.11
+pv_cells,2023-05-01,"Cambodia, Malaysia, Thailand, Vietnam",42.14
+pv_cells,2023-05-01,China,0.02
+pv_cells,2023-05-01,"India, Indonesia, Laos",2.76
+pv_cells,2023-05-01,Mexico and Canada,0.3
+pv_cells,2023-05-01,South Korea and Japan,0.81
+pv_cells,2023-06-01,All others,5.39
+pv_cells,2023-06-01,"Cambodia, Malaysia, Thailand, Vietnam",42.72
+pv_cells,2023-06-01,China,0.04
+pv_cells,2023-06-01,"India, Indonesia, Laos",6.43
+pv_cells,2023-06-01,Mexico and Canada,0.34
+pv_cells,2023-06-01,South Korea and Japan,6.58
+pv_cells,2023-07-01,All others,1.92
+pv_cells,2023-07-01,"Cambodia, Malaysia, Thailand, Vietnam",33.92
+pv_cells,2023-07-01,China,0.01
+pv_cells,2023-07-01,"India, Indonesia, Laos",3.9
+pv_cells,2023-07-01,Mexico and Canada,0.08
+pv_cells,2023-07-01,South Korea and Japan,14.85
+pv_cells,2023-08-01,All others,2.82
+pv_cells,2023-08-01,"Cambodia, Malaysia, Thailand, Vietnam",47.43
+pv_cells,2023-08-01,China,0.0
+pv_cells,2023-08-01,"India, Indonesia, Laos",8.07
+pv_cells,2023-08-01,Mexico and Canada,0.01
+pv_cells,2023-08-01,South Korea and Japan,17.08
+pv_cells,2023-09-01,All others,1.76
+pv_cells,2023-09-01,"Cambodia, Malaysia, Thailand, Vietnam",29.39
+pv_cells,2023-09-01,China,0.09
+pv_cells,2023-09-01,"India, Indonesia, Laos",5.39
+pv_cells,2023-09-01,Mexico and Canada,0.3
+pv_cells,2023-09-01,South Korea and Japan,17.55
+pv_cells,2023-10-01,All others,8.8
+pv_cells,2023-10-01,"Cambodia, Malaysia, Thailand, Vietnam",28.89
+pv_cells,2023-10-01,China,0.97
+pv_cells,2023-10-01,"India, Indonesia, Laos",1.22
+pv_cells,2023-10-01,Mexico and Canada,0.06
+pv_cells,2023-10-01,South Korea and Japan,20.52
+pv_cells,2023-11-01,All others,6.82
+pv_cells,2023-11-01,"Cambodia, Malaysia, Thailand, Vietnam",31.34
+pv_cells,2023-11-01,China,0.01
+pv_cells,2023-11-01,"India, Indonesia, Laos",4.75
+pv_cells,2023-11-01,Mexico and Canada,0.18
+pv_cells,2023-11-01,South Korea and Japan,36.02
+pv_cells,2023-12-01,All others,2.84
+pv_cells,2023-12-01,"Cambodia, Malaysia, Thailand, Vietnam",23.24
+pv_cells,2023-12-01,China,0.08
+pv_cells,2023-12-01,"India, Indonesia, Laos",9.86
+pv_cells,2023-12-01,Mexico and Canada,0.07
+pv_cells,2023-12-01,South Korea and Japan,27.05
+pv_cells,2024-01-01,All others,4.37
+pv_cells,2024-01-01,"Cambodia, Malaysia, Thailand, Vietnam",49.28
+pv_cells,2024-01-01,China,0.08
+pv_cells,2024-01-01,"India, Indonesia, Laos",7.49
+pv_cells,2024-01-01,Mexico and Canada,0.11
+pv_cells,2024-01-01,South Korea and Japan,14.68
+pv_cells,2024-02-01,All others,2.08
+pv_cells,2024-02-01,"Cambodia, Malaysia, Thailand, Vietnam",47.81
+pv_cells,2024-02-01,China,0.11
+pv_cells,2024-02-01,"India, Indonesia, Laos",8.45
+pv_cells,2024-02-01,Mexico and Canada,0.02
+pv_cells,2024-02-01,South Korea and Japan,46.26
+pv_cells,2024-03-01,All others,5.77
+pv_cells,2024-03-01,"Cambodia, Malaysia, Thailand, Vietnam",59.53
+pv_cells,2024-03-01,China,0.02
+pv_cells,2024-03-01,"India, Indonesia, Laos",2.23
+pv_cells,2024-03-01,Mexico and Canada,0.04
+pv_cells,2024-03-01,South Korea and Japan,55.22
+pv_cells,2024-04-01,All others,9.22
+pv_cells,2024-04-01,"Cambodia, Malaysia, Thailand, Vietnam",51.54
+pv_cells,2024-04-01,China,0.06
+pv_cells,2024-04-01,"India, Indonesia, Laos",2.12
+pv_cells,2024-04-01,Mexico and Canada,0.04
+pv_cells,2024-04-01,South Korea and Japan,40.09
+pv_cells,2024-05-01,All others,5.25
+pv_cells,2024-05-01,"Cambodia, Malaysia, Thailand, Vietnam",65.17
+pv_cells,2024-05-01,China,0.03
+pv_cells,2024-05-01,"India, Indonesia, Laos",0.32
+pv_cells,2024-05-01,Mexico and Canada,0.08
+pv_cells,2024-05-01,South Korea and Japan,80.53
+pv_cells,2024-06-01,All others,2.77
+pv_cells,2024-06-01,"Cambodia, Malaysia, Thailand, Vietnam",129.31
+pv_cells,2024-06-01,China,0.24
+pv_cells,2024-06-01,"India, Indonesia, Laos",10.01
+pv_cells,2024-06-01,Mexico and Canada,0.05
+pv_cells,2024-06-01,South Korea and Japan,41.79
+pv_cells,2024-07-01,All others,3.11
+pv_cells,2024-07-01,"Cambodia, Malaysia, Thailand, Vietnam",69.99
+pv_cells,2024-07-01,China,0.02
+pv_cells,2024-07-01,"India, Indonesia, Laos",6.01
+pv_cells,2024-07-01,Mexico and Canada,0.02
+pv_cells,2024-07-01,South Korea and Japan,52.69
+pv_cells,2024-08-01,All others,11.71
+pv_cells,2024-08-01,"Cambodia, Malaysia, Thailand, Vietnam",144.84
+pv_cells,2024-08-01,China,0.19
+pv_cells,2024-08-01,"India, Indonesia, Laos",10.51
+pv_cells,2024-08-01,Mexico and Canada,0.01
+pv_cells,2024-08-01,South Korea and Japan,35.59
+pv_cells,2024-09-01,All others,6.66
+pv_cells,2024-09-01,"Cambodia, Malaysia, Thailand, Vietnam",147.67
+pv_cells,2024-09-01,China,0.24
+pv_cells,2024-09-01,"India, Indonesia, Laos",17.06
+pv_cells,2024-09-01,Mexico and Canada,0.01
+pv_cells,2024-09-01,South Korea and Japan,35.94
+pv_cells,2024-10-01,All others,5.31
+pv_cells,2024-10-01,"Cambodia, Malaysia, Thailand, Vietnam",106.56
+pv_cells,2024-10-01,China,0.02
+pv_cells,2024-10-01,"India, Indonesia, Laos",9.04
+pv_cells,2024-10-01,Mexico and Canada,0.04
+pv_cells,2024-10-01,South Korea and Japan,50.9
+pv_cells,2024-11-01,All others,1.41
+pv_cells,2024-11-01,"Cambodia, Malaysia, Thailand, Vietnam",113.06
+pv_cells,2024-11-01,China,0.02
+pv_cells,2024-11-01,"India, Indonesia, Laos",47.68
+pv_cells,2024-11-01,Mexico and Canada,0.01
+pv_cells,2024-11-01,South Korea and Japan,62.79
+pv_cells,2024-12-01,All others,5.72
+pv_cells,2024-12-01,"Cambodia, Malaysia, Thailand, Vietnam",23.97
+pv_cells,2024-12-01,China,0.02
+pv_cells,2024-12-01,"India, Indonesia, Laos",39.44
+pv_cells,2024-12-01,Mexico and Canada,0.0
+pv_cells,2024-12-01,South Korea and Japan,61.22
+pv_cells,2025-01-01,All others,3.41
+pv_cells,2025-01-01,"Cambodia, Malaysia, Thailand, Vietnam",26.66
+pv_cells,2025-01-01,China,0.04
+pv_cells,2025-01-01,"India, Indonesia, Laos",17.59
+pv_cells,2025-01-01,Mexico and Canada,0.0
+pv_cells,2025-01-01,South Korea and Japan,8.47
+pv_cells,2025-02-01,All others,6.5
+pv_cells,2025-02-01,"Cambodia, Malaysia, Thailand, Vietnam",120.52
+pv_cells,2025-02-01,China,0.02
+pv_cells,2025-02-01,"India, Indonesia, Laos",33.27
+pv_cells,2025-02-01,Mexico and Canada,0.0
+pv_cells,2025-02-01,South Korea and Japan,76.94
+pv_cells,2025-03-01,All others,22.43
+pv_cells,2025-03-01,"Cambodia, Malaysia, Thailand, Vietnam",76.51
+pv_cells,2025-03-01,China,0.04
+pv_cells,2025-03-01,"India, Indonesia, Laos",60.42
+pv_cells,2025-03-01,Mexico and Canada,0.01
+pv_cells,2025-03-01,South Korea and Japan,38.82
+pv_cells,2025-04-01,All others,24.73
+pv_cells,2025-04-01,"Cambodia, Malaysia, Thailand, Vietnam",100.33
+pv_cells,2025-04-01,China,0.19
+pv_cells,2025-04-01,"India, Indonesia, Laos",72.04
+pv_cells,2025-04-01,Mexico and Canada,0.01
+pv_cells,2025-04-01,South Korea and Japan,59.27
+pv_cells,2025-05-01,All others,4.69
+pv_cells,2025-05-01,"Cambodia, Malaysia, Thailand, Vietnam",89.85
+pv_cells,2025-05-01,China,0.03
+pv_cells,2025-05-01,"India, Indonesia, Laos",163.37
+pv_cells,2025-05-01,Mexico and Canada,0.03
+pv_cells,2025-05-01,South Korea and Japan,59.42
+pv_cells,2025-06-01,All others,5.48
+pv_cells,2025-06-01,"Cambodia, Malaysia, Thailand, Vietnam",87.3
+pv_cells,2025-06-01,China,0.03
+pv_cells,2025-06-01,"India, Indonesia, Laos",254.55
+pv_cells,2025-06-01,Mexico and Canada,0.02
+pv_cells,2025-06-01,South Korea and Japan,17.6
+pv_cells,2025-07-01,All others,5.9
+pv_cells,2025-07-01,"Cambodia, Malaysia, Thailand, Vietnam",20.0
+pv_cells,2025-07-01,China,0.13
+pv_cells,2025-07-01,"India, Indonesia, Laos",177.37
+pv_cells,2025-07-01,Mexico and Canada,0.0
+pv_cells,2025-07-01,South Korea and Japan,1.43
+pv_cells,2025-08-01,All others,3.38
+pv_cells,2025-08-01,"Cambodia, Malaysia, Thailand, Vietnam",8.95
+pv_cells,2025-08-01,China,0.06
+pv_cells,2025-08-01,"India, Indonesia, Laos",88.09
+pv_cells,2025-08-01,Mexico and Canada,0.0
+pv_cells,2025-08-01,South Korea and Japan,1.63
+pv_cells,2025-09-01,All others,3.88
+pv_cells,2025-09-01,"Cambodia, Malaysia, Thailand, Vietnam",8.86
+pv_cells,2025-09-01,China,0.49
+pv_cells,2025-09-01,"India, Indonesia, Laos",83.21
+pv_cells,2025-09-01,Mexico and Canada,0.01
+pv_cells,2025-09-01,South Korea and Japan,4.3
+pv_cells,2025-10-01,All others,2.94
+pv_cells,2025-10-01,"Cambodia, Malaysia, Thailand, Vietnam",1.66
+pv_cells,2025-10-01,China,0.03
+pv_cells,2025-10-01,"India, Indonesia, Laos",93.53
+pv_cells,2025-10-01,Mexico and Canada,0.01
+pv_cells,2025-10-01,South Korea and Japan,0.66
+pv_cells,2025-11-01,All others,0.14
+pv_cells,2025-11-01,"Cambodia, Malaysia, Thailand, Vietnam",41.56
+pv_cells,2025-11-01,China,0.09
+pv_cells,2025-11-01,"India, Indonesia, Laos",189.0
+pv_cells,2025-11-01,Mexico and Canada,0.0
+pv_cells,2025-11-01,South Korea and Japan,142.83
+pv_cells,2025-12-01,All others,20.44
+pv_cells,2025-12-01,"Cambodia, Malaysia, Thailand, Vietnam",18.12
+pv_cells,2025-12-01,China,0.06
+pv_cells,2025-12-01,"India, Indonesia, Laos",101.64
+pv_cells,2025-12-01,Mexico and Canada,0.0
+pv_cells,2025-12-01,South Korea and Japan,0.77
 pv_cells,2026-01-01,All others,30.44
 pv_cells,2026-01-01,"Cambodia, Malaysia, Thailand, Vietnam",29.28
 pv_cells,2026-01-01,China,0.09
@@ -127,3 +1747,783 @@ pv_cells,2026-10-01,China,0.03
 pv_cells,2026-10-01,"India, Indonesia, Laos",0.27
 pv_cells,2026-10-01,Mexico and Canada,0.01
 pv_cells,2026-10-01,South Korea and Japan,97.36
+pv_modules,2013-01-01,All others,31.47
+pv_modules,2013-01-01,"Cambodia, Malaysia, Thailand, Vietnam",103.78
+pv_modules,2013-01-01,China,34.31
+pv_modules,2013-01-01,"India, Indonesia, Laos",0.05
+pv_modules,2013-01-01,Mexico and Canada,28.99
+pv_modules,2013-01-01,South Korea and Japan,10.86
+pv_modules,2013-02-01,All others,36.57
+pv_modules,2013-02-01,"Cambodia, Malaysia, Thailand, Vietnam",72.62
+pv_modules,2013-02-01,China,44.97
+pv_modules,2013-02-01,"India, Indonesia, Laos",0.08
+pv_modules,2013-02-01,Mexico and Canada,27.03
+pv_modules,2013-02-01,South Korea and Japan,6.96
+pv_modules,2013-03-01,All others,58.52
+pv_modules,2013-03-01,"Cambodia, Malaysia, Thailand, Vietnam",147.42
+pv_modules,2013-03-01,China,51.24
+pv_modules,2013-03-01,"India, Indonesia, Laos",0.0
+pv_modules,2013-03-01,Mexico and Canada,35.24
+pv_modules,2013-03-01,South Korea and Japan,4.56
+pv_modules,2013-04-01,All others,45.57
+pv_modules,2013-04-01,"Cambodia, Malaysia, Thailand, Vietnam",147.07
+pv_modules,2013-04-01,China,60.1
+pv_modules,2013-04-01,"India, Indonesia, Laos",0.0
+pv_modules,2013-04-01,Mexico and Canada,33.13
+pv_modules,2013-04-01,South Korea and Japan,3.03
+pv_modules,2013-05-01,All others,43.76
+pv_modules,2013-05-01,"Cambodia, Malaysia, Thailand, Vietnam",110.17
+pv_modules,2013-05-01,China,80.31
+pv_modules,2013-05-01,"India, Indonesia, Laos",0.15
+pv_modules,2013-05-01,Mexico and Canada,35.13
+pv_modules,2013-05-01,South Korea and Japan,3.06
+pv_modules,2013-06-01,All others,69.89
+pv_modules,2013-06-01,"Cambodia, Malaysia, Thailand, Vietnam",89.31
+pv_modules,2013-06-01,China,109.26
+pv_modules,2013-06-01,"India, Indonesia, Laos",0.06
+pv_modules,2013-06-01,Mexico and Canada,43.21
+pv_modules,2013-06-01,South Korea and Japan,4.33
+pv_modules,2013-07-01,All others,52.62
+pv_modules,2013-07-01,"Cambodia, Malaysia, Thailand, Vietnam",121.67
+pv_modules,2013-07-01,China,124.55
+pv_modules,2013-07-01,"India, Indonesia, Laos",0.1
+pv_modules,2013-07-01,Mexico and Canada,47.35
+pv_modules,2013-07-01,South Korea and Japan,2.64
+pv_modules,2013-08-01,All others,64.06
+pv_modules,2013-08-01,"Cambodia, Malaysia, Thailand, Vietnam",104.38
+pv_modules,2013-08-01,China,144.36
+pv_modules,2013-08-01,"India, Indonesia, Laos",0.01
+pv_modules,2013-08-01,Mexico and Canada,37.81
+pv_modules,2013-08-01,South Korea and Japan,3.95
+pv_modules,2013-09-01,All others,79.99
+pv_modules,2013-09-01,"Cambodia, Malaysia, Thailand, Vietnam",89.51
+pv_modules,2013-09-01,China,136.85
+pv_modules,2013-09-01,"India, Indonesia, Laos",0.17
+pv_modules,2013-09-01,Mexico and Canada,38.7
+pv_modules,2013-09-01,South Korea and Japan,5.35
+pv_modules,2013-10-01,All others,92.35
+pv_modules,2013-10-01,"Cambodia, Malaysia, Thailand, Vietnam",92.26
+pv_modules,2013-10-01,China,115.08
+pv_modules,2013-10-01,"India, Indonesia, Laos",0.0
+pv_modules,2013-10-01,Mexico and Canada,41.37
+pv_modules,2013-10-01,South Korea and Japan,4.42
+pv_modules,2013-11-01,All others,77.58
+pv_modules,2013-11-01,"Cambodia, Malaysia, Thailand, Vietnam",40.74
+pv_modules,2013-11-01,China,123.09
+pv_modules,2013-11-01,"India, Indonesia, Laos",0.1
+pv_modules,2013-11-01,Mexico and Canada,44.18
+pv_modules,2013-11-01,South Korea and Japan,4.03
+pv_modules,2013-12-01,All others,66.54
+pv_modules,2013-12-01,"Cambodia, Malaysia, Thailand, Vietnam",89.11
+pv_modules,2013-12-01,China,125.37
+pv_modules,2013-12-01,"India, Indonesia, Laos",0.0
+pv_modules,2013-12-01,Mexico and Canada,31.91
+pv_modules,2013-12-01,South Korea and Japan,3.79
+pv_modules,2014-01-01,All others,64.88
+pv_modules,2014-01-01,"Cambodia, Malaysia, Thailand, Vietnam",82.19
+pv_modules,2014-01-01,China,78.2
+pv_modules,2014-01-01,"India, Indonesia, Laos",0.02
+pv_modules,2014-01-01,Mexico and Canada,35.86
+pv_modules,2014-01-01,South Korea and Japan,3.31
+pv_modules,2014-02-01,All others,68.76
+pv_modules,2014-02-01,"Cambodia, Malaysia, Thailand, Vietnam",77.73
+pv_modules,2014-02-01,China,107.56
+pv_modules,2014-02-01,"India, Indonesia, Laos",0.16
+pv_modules,2014-02-01,Mexico and Canada,39.55
+pv_modules,2014-02-01,South Korea and Japan,3.72
+pv_modules,2014-03-01,All others,109.33
+pv_modules,2014-03-01,"Cambodia, Malaysia, Thailand, Vietnam",100.2
+pv_modules,2014-03-01,China,170.72
+pv_modules,2014-03-01,"India, Indonesia, Laos",0.21
+pv_modules,2014-03-01,Mexico and Canada,39.54
+pv_modules,2014-03-01,South Korea and Japan,5.26
+pv_modules,2014-04-01,All others,97.34
+pv_modules,2014-04-01,"Cambodia, Malaysia, Thailand, Vietnam",75.45
+pv_modules,2014-04-01,China,145.2
+pv_modules,2014-04-01,"India, Indonesia, Laos",0.16
+pv_modules,2014-04-01,Mexico and Canada,38.56
+pv_modules,2014-04-01,South Korea and Japan,3.32
+pv_modules,2014-05-01,All others,173.64
+pv_modules,2014-05-01,"Cambodia, Malaysia, Thailand, Vietnam",72.96
+pv_modules,2014-05-01,China,237.84
+pv_modules,2014-05-01,"India, Indonesia, Laos",0.13
+pv_modules,2014-05-01,Mexico and Canada,24.98
+pv_modules,2014-05-01,South Korea and Japan,9.63
+pv_modules,2014-06-01,All others,48.91
+pv_modules,2014-06-01,"Cambodia, Malaysia, Thailand, Vietnam",67.02
+pv_modules,2014-06-01,China,192.35
+pv_modules,2014-06-01,"India, Indonesia, Laos",0.21
+pv_modules,2014-06-01,Mexico and Canada,33.6
+pv_modules,2014-06-01,South Korea and Japan,16.4
+pv_modules,2014-07-01,All others,119.11
+pv_modules,2014-07-01,"Cambodia, Malaysia, Thailand, Vietnam",88.08
+pv_modules,2014-07-01,China,156.16
+pv_modules,2014-07-01,"India, Indonesia, Laos",6.24
+pv_modules,2014-07-01,Mexico and Canada,49.02
+pv_modules,2014-07-01,South Korea and Japan,15.7
+pv_modules,2014-08-01,All others,27.18
+pv_modules,2014-08-01,"Cambodia, Malaysia, Thailand, Vietnam",76.53
+pv_modules,2014-08-01,China,88.02
+pv_modules,2014-08-01,"India, Indonesia, Laos",3.73
+pv_modules,2014-08-01,Mexico and Canada,42.65
+pv_modules,2014-08-01,South Korea and Japan,16.76
+pv_modules,2014-09-01,All others,51.25
+pv_modules,2014-09-01,"Cambodia, Malaysia, Thailand, Vietnam",48.81
+pv_modules,2014-09-01,China,163.31
+pv_modules,2014-09-01,"India, Indonesia, Laos",4.16
+pv_modules,2014-09-01,Mexico and Canada,56.53
+pv_modules,2014-09-01,South Korea and Japan,12.19
+pv_modules,2014-10-01,All others,78.44
+pv_modules,2014-10-01,"Cambodia, Malaysia, Thailand, Vietnam",20.28
+pv_modules,2014-10-01,China,63.94
+pv_modules,2014-10-01,"India, Indonesia, Laos",9.17
+pv_modules,2014-10-01,Mexico and Canada,60.12
+pv_modules,2014-10-01,South Korea and Japan,25.77
+pv_modules,2014-11-01,All others,66.02
+pv_modules,2014-11-01,"Cambodia, Malaysia, Thailand, Vietnam",49.69
+pv_modules,2014-11-01,China,99.88
+pv_modules,2014-11-01,"India, Indonesia, Laos",8.38
+pv_modules,2014-11-01,Mexico and Canada,53.28
+pv_modules,2014-11-01,South Korea and Japan,23.07
+pv_modules,2014-12-01,All others,53.35
+pv_modules,2014-12-01,"Cambodia, Malaysia, Thailand, Vietnam",58.4
+pv_modules,2014-12-01,China,106.17
+pv_modules,2014-12-01,"India, Indonesia, Laos",1.63
+pv_modules,2014-12-01,Mexico and Canada,60.55
+pv_modules,2014-12-01,South Korea and Japan,19.29
+pv_modules,2015-01-01,All others,39.83
+pv_modules,2015-01-01,"Cambodia, Malaysia, Thailand, Vietnam",23.49
+pv_modules,2015-01-01,China,48.88
+pv_modules,2015-01-01,"India, Indonesia, Laos",2.68
+pv_modules,2015-01-01,Mexico and Canada,46.6
+pv_modules,2015-01-01,South Korea and Japan,10.55
+pv_modules,2015-02-01,All others,54.05
+pv_modules,2015-02-01,"Cambodia, Malaysia, Thailand, Vietnam",25.33
+pv_modules,2015-02-01,China,72.83
+pv_modules,2015-02-01,"India, Indonesia, Laos",1.62
+pv_modules,2015-02-01,Mexico and Canada,65.45
+pv_modules,2015-02-01,South Korea and Japan,17.07
+pv_modules,2015-03-01,All others,99.63
+pv_modules,2015-03-01,"Cambodia, Malaysia, Thailand, Vietnam",47.92
+pv_modules,2015-03-01,China,128.81
+pv_modules,2015-03-01,"India, Indonesia, Laos",1.1
+pv_modules,2015-03-01,Mexico and Canada,68.33
+pv_modules,2015-03-01,South Korea and Japan,33.39
+pv_modules,2015-04-01,All others,92.78
+pv_modules,2015-04-01,"Cambodia, Malaysia, Thailand, Vietnam",145.4
+pv_modules,2015-04-01,China,134.83
+pv_modules,2015-04-01,"India, Indonesia, Laos",1.9
+pv_modules,2015-04-01,Mexico and Canada,86.67
+pv_modules,2015-04-01,South Korea and Japan,30.47
+pv_modules,2015-05-01,All others,72.35
+pv_modules,2015-05-01,"Cambodia, Malaysia, Thailand, Vietnam",108.77
+pv_modules,2015-05-01,China,110.39
+pv_modules,2015-05-01,"India, Indonesia, Laos",1.21
+pv_modules,2015-05-01,Mexico and Canada,85.05
+pv_modules,2015-05-01,South Korea and Japan,27.49
+pv_modules,2015-06-01,All others,113.86
+pv_modules,2015-06-01,"Cambodia, Malaysia, Thailand, Vietnam",124.27
+pv_modules,2015-06-01,China,171.78
+pv_modules,2015-06-01,"India, Indonesia, Laos",0.72
+pv_modules,2015-06-01,Mexico and Canada,100.74
+pv_modules,2015-06-01,South Korea and Japan,35.9
+pv_modules,2015-07-01,All others,107.46
+pv_modules,2015-07-01,"Cambodia, Malaysia, Thailand, Vietnam",118.5
+pv_modules,2015-07-01,China,134.47
+pv_modules,2015-07-01,"India, Indonesia, Laos",1.36
+pv_modules,2015-07-01,Mexico and Canada,76.26
+pv_modules,2015-07-01,South Korea and Japan,40.91
+pv_modules,2015-08-01,All others,92.75
+pv_modules,2015-08-01,"Cambodia, Malaysia, Thailand, Vietnam",163.38
+pv_modules,2015-08-01,China,177.66
+pv_modules,2015-08-01,"India, Indonesia, Laos",0.45
+pv_modules,2015-08-01,Mexico and Canada,95.4
+pv_modules,2015-08-01,South Korea and Japan,53.58
+pv_modules,2015-09-01,All others,136.83
+pv_modules,2015-09-01,"Cambodia, Malaysia, Thailand, Vietnam",161.46
+pv_modules,2015-09-01,China,155.34
+pv_modules,2015-09-01,"India, Indonesia, Laos",0.39
+pv_modules,2015-09-01,Mexico and Canada,109.03
+pv_modules,2015-09-01,South Korea and Japan,48.53
+pv_modules,2015-10-01,All others,138.12
+pv_modules,2015-10-01,"Cambodia, Malaysia, Thailand, Vietnam",146.6
+pv_modules,2015-10-01,China,179.36
+pv_modules,2015-10-01,"India, Indonesia, Laos",0.6
+pv_modules,2015-10-01,Mexico and Canada,98.27
+pv_modules,2015-10-01,South Korea and Japan,85.08
+pv_modules,2015-11-01,All others,137.67
+pv_modules,2015-11-01,"Cambodia, Malaysia, Thailand, Vietnam",179.4
+pv_modules,2015-11-01,China,190.76
+pv_modules,2015-11-01,"India, Indonesia, Laos",0.83
+pv_modules,2015-11-01,Mexico and Canada,115.19
+pv_modules,2015-11-01,South Korea and Japan,55.63
+pv_modules,2015-12-01,All others,148.08
+pv_modules,2015-12-01,"Cambodia, Malaysia, Thailand, Vietnam",222.78
+pv_modules,2015-12-01,China,190.91
+pv_modules,2015-12-01,"India, Indonesia, Laos",0.59
+pv_modules,2015-12-01,Mexico and Canada,92.46
+pv_modules,2015-12-01,South Korea and Japan,50.23
+pv_modules,2016-01-01,All others,115.01
+pv_modules,2016-01-01,"Cambodia, Malaysia, Thailand, Vietnam",233.62
+pv_modules,2016-01-01,China,169.81
+pv_modules,2016-01-01,"India, Indonesia, Laos",1.08
+pv_modules,2016-01-01,Mexico and Canada,96.36
+pv_modules,2016-01-01,South Korea and Japan,60.87
+pv_modules,2016-02-01,All others,82.84
+pv_modules,2016-02-01,"Cambodia, Malaysia, Thailand, Vietnam",180.13
+pv_modules,2016-02-01,China,206.5
+pv_modules,2016-02-01,"India, Indonesia, Laos",0.53
+pv_modules,2016-02-01,Mexico and Canada,87.85
+pv_modules,2016-02-01,South Korea and Japan,83.61
+pv_modules,2016-03-01,All others,115.19
+pv_modules,2016-03-01,"Cambodia, Malaysia, Thailand, Vietnam",255.12
+pv_modules,2016-03-01,China,213.37
+pv_modules,2016-03-01,"India, Indonesia, Laos",0.5
+pv_modules,2016-03-01,Mexico and Canada,76.85
+pv_modules,2016-03-01,South Korea and Japan,119.07
+pv_modules,2016-04-01,All others,79.5
+pv_modules,2016-04-01,"Cambodia, Malaysia, Thailand, Vietnam",334.74
+pv_modules,2016-04-01,China,171.22
+pv_modules,2016-04-01,"India, Indonesia, Laos",0.53
+pv_modules,2016-04-01,Mexico and Canada,90.76
+pv_modules,2016-04-01,South Korea and Japan,103.91
+pv_modules,2016-05-01,All others,104.09
+pv_modules,2016-05-01,"Cambodia, Malaysia, Thailand, Vietnam",363.74
+pv_modules,2016-05-01,China,176.77
+pv_modules,2016-05-01,"India, Indonesia, Laos",0.57
+pv_modules,2016-05-01,Mexico and Canada,85.42
+pv_modules,2016-05-01,South Korea and Japan,119.71
+pv_modules,2016-06-01,All others,92.73
+pv_modules,2016-06-01,"Cambodia, Malaysia, Thailand, Vietnam",385.46
+pv_modules,2016-06-01,China,170.46
+pv_modules,2016-06-01,"India, Indonesia, Laos",0.51
+pv_modules,2016-06-01,Mexico and Canada,82.55
+pv_modules,2016-06-01,South Korea and Japan,151.27
+pv_modules,2016-07-01,All others,87.21
+pv_modules,2016-07-01,"Cambodia, Malaysia, Thailand, Vietnam",321.86
+pv_modules,2016-07-01,China,106.02
+pv_modules,2016-07-01,"India, Indonesia, Laos",0.44
+pv_modules,2016-07-01,Mexico and Canada,79.34
+pv_modules,2016-07-01,South Korea and Japan,132.63
+pv_modules,2016-08-01,All others,58.21
+pv_modules,2016-08-01,"Cambodia, Malaysia, Thailand, Vietnam",364.04
+pv_modules,2016-08-01,China,103.46
+pv_modules,2016-08-01,"India, Indonesia, Laos",1.16
+pv_modules,2016-08-01,Mexico and Canada,89.81
+pv_modules,2016-08-01,South Korea and Japan,149.3
+pv_modules,2016-09-01,All others,56.24
+pv_modules,2016-09-01,"Cambodia, Malaysia, Thailand, Vietnam",323.3
+pv_modules,2016-09-01,China,77.08
+pv_modules,2016-09-01,"India, Indonesia, Laos",1.58
+pv_modules,2016-09-01,Mexico and Canada,67.25
+pv_modules,2016-09-01,South Korea and Japan,147.66
+pv_modules,2016-10-01,All others,38.67
+pv_modules,2016-10-01,"Cambodia, Malaysia, Thailand, Vietnam",306.99
+pv_modules,2016-10-01,China,47.63
+pv_modules,2016-10-01,"India, Indonesia, Laos",0.44
+pv_modules,2016-10-01,Mexico and Canada,51.2
+pv_modules,2016-10-01,South Korea and Japan,133.6
+pv_modules,2016-11-01,All others,38.2
+pv_modules,2016-11-01,"Cambodia, Malaysia, Thailand, Vietnam",240.49
+pv_modules,2016-11-01,China,31.1
+pv_modules,2016-11-01,"India, Indonesia, Laos",0.36
+pv_modules,2016-11-01,Mexico and Canada,54.73
+pv_modules,2016-11-01,South Korea and Japan,102.1
+pv_modules,2016-12-01,All others,26.33
+pv_modules,2016-12-01,"Cambodia, Malaysia, Thailand, Vietnam",152.59
+pv_modules,2016-12-01,China,27.03
+pv_modules,2016-12-01,"India, Indonesia, Laos",0.55
+pv_modules,2016-12-01,Mexico and Canada,48.22
+pv_modules,2016-12-01,South Korea and Japan,89.75
+pv_modules,2017-01-01,All others,8.3
+pv_modules,2017-01-01,"Cambodia, Malaysia, Thailand, Vietnam",80.83
+pv_modules,2017-01-01,China,11.99
+pv_modules,2017-01-01,"India, Indonesia, Laos",0.39
+pv_modules,2017-01-01,Mexico and Canada,3.54
+pv_modules,2017-01-01,South Korea and Japan,61.07
+pv_modules,2017-02-01,All others,16.57
+pv_modules,2017-02-01,"Cambodia, Malaysia, Thailand, Vietnam",83.25
+pv_modules,2017-02-01,China,8.44
+pv_modules,2017-02-01,"India, Indonesia, Laos",0.3
+pv_modules,2017-02-01,Mexico and Canada,4.33
+pv_modules,2017-02-01,South Korea and Japan,56.81
+pv_modules,2017-03-01,All others,17.36
+pv_modules,2017-03-01,"Cambodia, Malaysia, Thailand, Vietnam",224.64
+pv_modules,2017-03-01,China,4.49
+pv_modules,2017-03-01,"India, Indonesia, Laos",0.2
+pv_modules,2017-03-01,Mexico and Canada,3.47
+pv_modules,2017-03-01,South Korea and Japan,68.62
+pv_modules,2017-04-01,All others,9.52
+pv_modules,2017-04-01,"Cambodia, Malaysia, Thailand, Vietnam",161.83
+pv_modules,2017-04-01,China,2.45
+pv_modules,2017-04-01,"India, Indonesia, Laos",0.55
+pv_modules,2017-04-01,Mexico and Canada,7.23
+pv_modules,2017-04-01,South Korea and Japan,48.32
+pv_modules,2017-05-01,All others,13.24
+pv_modules,2017-05-01,"Cambodia, Malaysia, Thailand, Vietnam",233.65
+pv_modules,2017-05-01,China,2.34
+pv_modules,2017-05-01,"India, Indonesia, Laos",0.81
+pv_modules,2017-05-01,Mexico and Canada,5.46
+pv_modules,2017-05-01,South Korea and Japan,67.26
+pv_modules,2017-06-01,All others,31.27
+pv_modules,2017-06-01,"Cambodia, Malaysia, Thailand, Vietnam",173.58
+pv_modules,2017-06-01,China,2.39
+pv_modules,2017-06-01,"India, Indonesia, Laos",0.42
+pv_modules,2017-06-01,Mexico and Canada,8.36
+pv_modules,2017-06-01,South Korea and Japan,91.01
+pv_modules,2017-07-01,All others,11.79
+pv_modules,2017-07-01,"Cambodia, Malaysia, Thailand, Vietnam",216.89
+pv_modules,2017-07-01,China,2.31
+pv_modules,2017-07-01,"India, Indonesia, Laos",0.39
+pv_modules,2017-07-01,Mexico and Canada,15.28
+pv_modules,2017-07-01,South Korea and Japan,103.48
+pv_modules,2017-08-01,All others,20.04
+pv_modules,2017-08-01,"Cambodia, Malaysia, Thailand, Vietnam",257.83
+pv_modules,2017-08-01,China,20.77
+pv_modules,2017-08-01,"India, Indonesia, Laos",1.04
+pv_modules,2017-08-01,Mexico and Canada,58.82
+pv_modules,2017-08-01,South Korea and Japan,88.28
+pv_modules,2017-09-01,All others,25.86
+pv_modules,2017-09-01,"Cambodia, Malaysia, Thailand, Vietnam",265.82
+pv_modules,2017-09-01,China,55.78
+pv_modules,2017-09-01,"India, Indonesia, Laos",0.93
+pv_modules,2017-09-01,Mexico and Canada,65.01
+pv_modules,2017-09-01,South Korea and Japan,122.48
+pv_modules,2017-10-01,All others,34.83
+pv_modules,2017-10-01,"Cambodia, Malaysia, Thailand, Vietnam",345.68
+pv_modules,2017-10-01,China,207.11
+pv_modules,2017-10-01,"India, Indonesia, Laos",3.49
+pv_modules,2017-10-01,Mexico and Canada,65.9
+pv_modules,2017-10-01,South Korea and Japan,123.75
+pv_modules,2017-11-01,All others,31.86
+pv_modules,2017-11-01,"Cambodia, Malaysia, Thailand, Vietnam",362.24
+pv_modules,2017-11-01,China,172.1
+pv_modules,2017-11-01,"India, Indonesia, Laos",10.96
+pv_modules,2017-11-01,Mexico and Canada,94.56
+pv_modules,2017-11-01,South Korea and Japan,148.76
+pv_modules,2017-12-01,All others,23.06
+pv_modules,2017-12-01,"Cambodia, Malaysia, Thailand, Vietnam",334.49
+pv_modules,2017-12-01,China,46.32
+pv_modules,2017-12-01,"India, Indonesia, Laos",14.75
+pv_modules,2017-12-01,Mexico and Canada,71.42
+pv_modules,2017-12-01,South Korea and Japan,148.64
+pv_modules,2018-01-01,All others,17.41
+pv_modules,2018-01-01,"Cambodia, Malaysia, Thailand, Vietnam",193.48
+pv_modules,2018-01-01,China,5.65
+pv_modules,2018-01-01,"India, Indonesia, Laos",13.92
+pv_modules,2018-01-01,Mexico and Canada,76.55
+pv_modules,2018-01-01,South Korea and Japan,123.78
+pv_modules,2018-02-01,All others,19.17
+pv_modules,2018-02-01,"Cambodia, Malaysia, Thailand, Vietnam",71.79
+pv_modules,2018-02-01,China,0.97
+pv_modules,2018-02-01,"India, Indonesia, Laos",1.82
+pv_modules,2018-02-01,Mexico and Canada,35.72
+pv_modules,2018-02-01,South Korea and Japan,38.48
+pv_modules,2018-03-01,All others,21.52
+pv_modules,2018-03-01,"Cambodia, Malaysia, Thailand, Vietnam",73.5
+pv_modules,2018-03-01,China,1.33
+pv_modules,2018-03-01,"India, Indonesia, Laos",0.96
+pv_modules,2018-03-01,Mexico and Canada,9.8
+pv_modules,2018-03-01,South Korea and Japan,47.41
+pv_modules,2018-04-01,All others,17.39
+pv_modules,2018-04-01,"Cambodia, Malaysia, Thailand, Vietnam",77.95
+pv_modules,2018-04-01,China,1.4
+pv_modules,2018-04-01,"India, Indonesia, Laos",1.66
+pv_modules,2018-04-01,Mexico and Canada,28.15
+pv_modules,2018-04-01,South Korea and Japan,54.38
+pv_modules,2018-05-01,All others,20.03
+pv_modules,2018-05-01,"Cambodia, Malaysia, Thailand, Vietnam",87.92
+pv_modules,2018-05-01,China,1.94
+pv_modules,2018-05-01,"India, Indonesia, Laos",3.43
+pv_modules,2018-05-01,Mexico and Canada,24.47
+pv_modules,2018-05-01,South Korea and Japan,31.94
+pv_modules,2018-06-01,All others,29.31
+pv_modules,2018-06-01,"Cambodia, Malaysia, Thailand, Vietnam",132.05
+pv_modules,2018-06-01,China,3.42
+pv_modules,2018-06-01,"India, Indonesia, Laos",3.03
+pv_modules,2018-06-01,Mexico and Canada,15.17
+pv_modules,2018-06-01,South Korea and Japan,30.17
+pv_modules,2018-07-01,All others,0.0
+pv_modules,2018-07-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_modules,2018-07-01,China,0.0
+pv_modules,2018-07-01,"India, Indonesia, Laos",0.0
+pv_modules,2018-07-01,Mexico and Canada,0.0
+pv_modules,2018-07-01,South Korea and Japan,0.0
+pv_modules,2018-08-01,All others,0.0
+pv_modules,2018-08-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_modules,2018-08-01,China,0.0
+pv_modules,2018-08-01,"India, Indonesia, Laos",0.0
+pv_modules,2018-08-01,Mexico and Canada,0.0
+pv_modules,2018-08-01,South Korea and Japan,0.0
+pv_modules,2018-09-01,All others,0.0
+pv_modules,2018-09-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_modules,2018-09-01,China,0.0
+pv_modules,2018-09-01,"India, Indonesia, Laos",0.0
+pv_modules,2018-09-01,Mexico and Canada,0.0
+pv_modules,2018-09-01,South Korea and Japan,0.0
+pv_modules,2018-10-01,All others,0.0
+pv_modules,2018-10-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_modules,2018-10-01,China,0.0
+pv_modules,2018-10-01,"India, Indonesia, Laos",0.0
+pv_modules,2018-10-01,Mexico and Canada,0.0
+pv_modules,2018-10-01,South Korea and Japan,0.0
+pv_modules,2018-11-01,All others,0.0
+pv_modules,2018-11-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_modules,2018-11-01,China,0.0
+pv_modules,2018-11-01,"India, Indonesia, Laos",0.0
+pv_modules,2018-11-01,Mexico and Canada,0.0
+pv_modules,2018-11-01,South Korea and Japan,0.0
+pv_modules,2018-12-01,All others,0.0
+pv_modules,2018-12-01,"Cambodia, Malaysia, Thailand, Vietnam",0.0
+pv_modules,2018-12-01,China,0.0
+pv_modules,2018-12-01,"India, Indonesia, Laos",0.0
+pv_modules,2018-12-01,Mexico and Canada,0.0
+pv_modules,2018-12-01,South Korea and Japan,0.0
+pv_modules,2022-01-01,All others,21.49
+pv_modules,2022-01-01,"Cambodia, Malaysia, Thailand, Vietnam",332.79
+pv_modules,2022-01-01,China,12.24
+pv_modules,2022-01-01,"India, Indonesia, Laos",7.48
+pv_modules,2022-01-01,Mexico and Canada,7.14
+pv_modules,2022-01-01,South Korea and Japan,41.02
+pv_modules,2022-02-01,All others,27.08
+pv_modules,2022-02-01,"Cambodia, Malaysia, Thailand, Vietnam",367.63
+pv_modules,2022-02-01,China,5.62
+pv_modules,2022-02-01,"India, Indonesia, Laos",5.68
+pv_modules,2022-02-01,Mexico and Canada,10.99
+pv_modules,2022-02-01,South Korea and Japan,33.01
+pv_modules,2022-03-01,All others,26.32
+pv_modules,2022-03-01,"Cambodia, Malaysia, Thailand, Vietnam",515.13
+pv_modules,2022-03-01,China,2.35
+pv_modules,2022-03-01,"India, Indonesia, Laos",7.66
+pv_modules,2022-03-01,Mexico and Canada,8.9
+pv_modules,2022-03-01,South Korea and Japan,47.68
+pv_modules,2022-04-01,All others,24.18
+pv_modules,2022-04-01,"Cambodia, Malaysia, Thailand, Vietnam",464.13
+pv_modules,2022-04-01,China,1.33
+pv_modules,2022-04-01,"India, Indonesia, Laos",15.06
+pv_modules,2022-04-01,Mexico and Canada,11.55
+pv_modules,2022-04-01,South Korea and Japan,69.24
+pv_modules,2022-05-01,All others,45.38
+pv_modules,2022-05-01,"Cambodia, Malaysia, Thailand, Vietnam",489.74
+pv_modules,2022-05-01,China,0.68
+pv_modules,2022-05-01,"India, Indonesia, Laos",11.7
+pv_modules,2022-05-01,Mexico and Canada,16.67
+pv_modules,2022-05-01,South Korea and Japan,53.7
+pv_modules,2022-06-01,All others,48.85
+pv_modules,2022-06-01,"Cambodia, Malaysia, Thailand, Vietnam",457.36
+pv_modules,2022-06-01,China,3.85
+pv_modules,2022-06-01,"India, Indonesia, Laos",9.98
+pv_modules,2022-06-01,Mexico and Canada,26.85
+pv_modules,2022-06-01,South Korea and Japan,50.97
+pv_modules,2022-07-01,All others,43.34
+pv_modules,2022-07-01,"Cambodia, Malaysia, Thailand, Vietnam",434.39
+pv_modules,2022-07-01,China,3.37
+pv_modules,2022-07-01,"India, Indonesia, Laos",18.34
+pv_modules,2022-07-01,Mexico and Canada,28.1
+pv_modules,2022-07-01,South Korea and Japan,61.02
+pv_modules,2022-08-01,All others,42.21
+pv_modules,2022-08-01,"Cambodia, Malaysia, Thailand, Vietnam",612.22
+pv_modules,2022-08-01,China,8.61
+pv_modules,2022-08-01,"India, Indonesia, Laos",25.29
+pv_modules,2022-08-01,Mexico and Canada,30.38
+pv_modules,2022-08-01,South Korea and Japan,154.44
+pv_modules,2022-09-01,All others,43.53
+pv_modules,2022-09-01,"Cambodia, Malaysia, Thailand, Vietnam",648.88
+pv_modules,2022-09-01,China,8.08
+pv_modules,2022-09-01,"India, Indonesia, Laos",53.4
+pv_modules,2022-09-01,Mexico and Canada,40.37
+pv_modules,2022-09-01,South Korea and Japan,165.26
+pv_modules,2022-10-01,All others,58.65
+pv_modules,2022-10-01,"Cambodia, Malaysia, Thailand, Vietnam",847.14
+pv_modules,2022-10-01,China,8.92
+pv_modules,2022-10-01,"India, Indonesia, Laos",74.8
+pv_modules,2022-10-01,Mexico and Canada,61.39
+pv_modules,2022-10-01,South Korea and Japan,185.29
+pv_modules,2022-11-01,All others,49.22
+pv_modules,2022-11-01,"Cambodia, Malaysia, Thailand, Vietnam",825.83
+pv_modules,2022-11-01,China,4.93
+pv_modules,2022-11-01,"India, Indonesia, Laos",81.74
+pv_modules,2022-11-01,Mexico and Canada,46.15
+pv_modules,2022-11-01,South Korea and Japan,205.86
+pv_modules,2022-12-01,All others,51.24
+pv_modules,2022-12-01,"Cambodia, Malaysia, Thailand, Vietnam",1003.75
+pv_modules,2022-12-01,China,7.69
+pv_modules,2022-12-01,"India, Indonesia, Laos",99.64
+pv_modules,2022-12-01,Mexico and Canada,55.24
+pv_modules,2022-12-01,South Korea and Japan,212.96
+pv_modules,2023-01-01,All others,72.97
+pv_modules,2023-01-01,"Cambodia, Malaysia, Thailand, Vietnam",1093.23
+pv_modules,2023-01-01,China,3.73
+pv_modules,2023-01-01,"India, Indonesia, Laos",164.69
+pv_modules,2023-01-01,Mexico and Canada,56.66
+pv_modules,2023-01-01,South Korea and Japan,186.11
+pv_modules,2023-02-01,All others,62.09
+pv_modules,2023-02-01,"Cambodia, Malaysia, Thailand, Vietnam",895.46
+pv_modules,2023-02-01,China,3.15
+pv_modules,2023-02-01,"India, Indonesia, Laos",157.59
+pv_modules,2023-02-01,Mexico and Canada,46.76
+pv_modules,2023-02-01,South Korea and Japan,148.47
+pv_modules,2023-03-01,All others,37.7
+pv_modules,2023-03-01,"Cambodia, Malaysia, Thailand, Vietnam",1153.98
+pv_modules,2023-03-01,China,38.0
+pv_modules,2023-03-01,"India, Indonesia, Laos",223.33
+pv_modules,2023-03-01,Mexico and Canada,64.1
+pv_modules,2023-03-01,South Korea and Japan,149.33
+pv_modules,2023-04-01,All others,31.7
+pv_modules,2023-04-01,"Cambodia, Malaysia, Thailand, Vietnam",1074.24
+pv_modules,2023-04-01,China,30.93
+pv_modules,2023-04-01,"India, Indonesia, Laos",163.84
+pv_modules,2023-04-01,Mexico and Canada,47.59
+pv_modules,2023-04-01,South Korea and Japan,94.3
+pv_modules,2023-05-01,All others,70.54
+pv_modules,2023-05-01,"Cambodia, Malaysia, Thailand, Vietnam",1142.09
+pv_modules,2023-05-01,China,6.18
+pv_modules,2023-05-01,"India, Indonesia, Laos",159.16
+pv_modules,2023-05-01,Mexico and Canada,59.34
+pv_modules,2023-05-01,South Korea and Japan,72.17
+pv_modules,2023-06-01,All others,73.52
+pv_modules,2023-06-01,"Cambodia, Malaysia, Thailand, Vietnam",1100.42
+pv_modules,2023-06-01,China,8.07
+pv_modules,2023-06-01,"India, Indonesia, Laos",202.65
+pv_modules,2023-06-01,Mexico and Canada,53.84
+pv_modules,2023-06-01,South Korea and Japan,120.08
+pv_modules,2023-07-01,All others,70.11
+pv_modules,2023-07-01,"Cambodia, Malaysia, Thailand, Vietnam",1315.97
+pv_modules,2023-07-01,China,2.77
+pv_modules,2023-07-01,"India, Indonesia, Laos",159.65
+pv_modules,2023-07-01,Mexico and Canada,43.66
+pv_modules,2023-07-01,South Korea and Japan,95.07
+pv_modules,2023-08-01,All others,77.0
+pv_modules,2023-08-01,"Cambodia, Malaysia, Thailand, Vietnam",1263.39
+pv_modules,2023-08-01,China,3.22
+pv_modules,2023-08-01,"India, Indonesia, Laos",144.54
+pv_modules,2023-08-01,Mexico and Canada,40.03
+pv_modules,2023-08-01,South Korea and Japan,116.73
+pv_modules,2023-09-01,All others,81.29
+pv_modules,2023-09-01,"Cambodia, Malaysia, Thailand, Vietnam",1209.89
+pv_modules,2023-09-01,China,7.04
+pv_modules,2023-09-01,"India, Indonesia, Laos",187.97
+pv_modules,2023-09-01,Mexico and Canada,47.37
+pv_modules,2023-09-01,South Korea and Japan,70.43
+pv_modules,2023-10-01,All others,37.44
+pv_modules,2023-10-01,"Cambodia, Malaysia, Thailand, Vietnam",1430.74
+pv_modules,2023-10-01,China,5.72
+pv_modules,2023-10-01,"India, Indonesia, Laos",187.58
+pv_modules,2023-10-01,Mexico and Canada,44.09
+pv_modules,2023-10-01,South Korea and Japan,53.7
+pv_modules,2023-11-01,All others,31.69
+pv_modules,2023-11-01,"Cambodia, Malaysia, Thailand, Vietnam",1187.35
+pv_modules,2023-11-01,China,4.21
+pv_modules,2023-11-01,"India, Indonesia, Laos",110.9
+pv_modules,2023-11-01,Mexico and Canada,45.78
+pv_modules,2023-11-01,South Korea and Japan,28.01
+pv_modules,2023-12-01,All others,27.78
+pv_modules,2023-12-01,"Cambodia, Malaysia, Thailand, Vietnam",1181.62
+pv_modules,2023-12-01,China,8.46
+pv_modules,2023-12-01,"India, Indonesia, Laos",137.76
+pv_modules,2023-12-01,Mexico and Canada,37.37
+pv_modules,2023-12-01,South Korea and Japan,27.09
+pv_modules,2024-01-01,All others,40.41
+pv_modules,2024-01-01,"Cambodia, Malaysia, Thailand, Vietnam",1198.38
+pv_modules,2024-01-01,China,4.27
+pv_modules,2024-01-01,"India, Indonesia, Laos",101.08
+pv_modules,2024-01-01,Mexico and Canada,22.65
+pv_modules,2024-01-01,South Korea and Japan,33.73
+pv_modules,2024-02-01,All others,36.32
+pv_modules,2024-02-01,"Cambodia, Malaysia, Thailand, Vietnam",1125.66
+pv_modules,2024-02-01,China,1.54
+pv_modules,2024-02-01,"India, Indonesia, Laos",105.0
+pv_modules,2024-02-01,Mexico and Canada,36.27
+pv_modules,2024-02-01,South Korea and Japan,18.89
+pv_modules,2024-03-01,All others,9.51
+pv_modules,2024-03-01,"Cambodia, Malaysia, Thailand, Vietnam",1348.7
+pv_modules,2024-03-01,China,4.47
+pv_modules,2024-03-01,"India, Indonesia, Laos",144.78
+pv_modules,2024-03-01,Mexico and Canada,33.18
+pv_modules,2024-03-01,South Korea and Japan,7.74
+pv_modules,2024-04-01,All others,11.2
+pv_modules,2024-04-01,"Cambodia, Malaysia, Thailand, Vietnam",1476.92
+pv_modules,2024-04-01,China,9.42
+pv_modules,2024-04-01,"India, Indonesia, Laos",176.47
+pv_modules,2024-04-01,Mexico and Canada,31.54
+pv_modules,2024-04-01,South Korea and Japan,3.35
+pv_modules,2024-05-01,All others,44.57
+pv_modules,2024-05-01,"Cambodia, Malaysia, Thailand, Vietnam",1214.69
+pv_modules,2024-05-01,China,3.51
+pv_modules,2024-05-01,"India, Indonesia, Laos",361.9
+pv_modules,2024-05-01,Mexico and Canada,36.74
+pv_modules,2024-05-01,South Korea and Japan,0.94
+pv_modules,2024-06-01,All others,47.36
+pv_modules,2024-06-01,"Cambodia, Malaysia, Thailand, Vietnam",1168.34
+pv_modules,2024-06-01,China,4.02
+pv_modules,2024-06-01,"India, Indonesia, Laos",275.31
+pv_modules,2024-06-01,Mexico and Canada,42.08
+pv_modules,2024-06-01,South Korea and Japan,1.13
+pv_modules,2024-07-01,All others,59.88
+pv_modules,2024-07-01,"Cambodia, Malaysia, Thailand, Vietnam",1092.76
+pv_modules,2024-07-01,China,4.48
+pv_modules,2024-07-01,"India, Indonesia, Laos",192.41
+pv_modules,2024-07-01,Mexico and Canada,11.41
+pv_modules,2024-07-01,South Korea and Japan,11.17
+pv_modules,2024-08-01,All others,53.77
+pv_modules,2024-08-01,"Cambodia, Malaysia, Thailand, Vietnam",812.6
+pv_modules,2024-08-01,China,2.69
+pv_modules,2024-08-01,"India, Indonesia, Laos",202.64
+pv_modules,2024-08-01,Mexico and Canada,1.13
+pv_modules,2024-08-01,South Korea and Japan,15.17
+pv_modules,2024-09-01,All others,33.43
+pv_modules,2024-09-01,"Cambodia, Malaysia, Thailand, Vietnam",753.43
+pv_modules,2024-09-01,China,2.56
+pv_modules,2024-09-01,"India, Indonesia, Laos",186.75
+pv_modules,2024-09-01,Mexico and Canada,27.45
+pv_modules,2024-09-01,South Korea and Japan,14.44
+pv_modules,2024-10-01,All others,14.97
+pv_modules,2024-10-01,"Cambodia, Malaysia, Thailand, Vietnam",556.0
+pv_modules,2024-10-01,China,3.13
+pv_modules,2024-10-01,"India, Indonesia, Laos",144.26
+pv_modules,2024-10-01,Mexico and Canada,1.96
+pv_modules,2024-10-01,South Korea and Japan,0.34
+pv_modules,2024-11-01,All others,29.32
+pv_modules,2024-11-01,"Cambodia, Malaysia, Thailand, Vietnam",413.01
+pv_modules,2024-11-01,China,4.03
+pv_modules,2024-11-01,"India, Indonesia, Laos",174.09
+pv_modules,2024-11-01,Mexico and Canada,0.41
+pv_modules,2024-11-01,South Korea and Japan,1.75
+pv_modules,2024-12-01,All others,11.24
+pv_modules,2024-12-01,"Cambodia, Malaysia, Thailand, Vietnam",259.63
+pv_modules,2024-12-01,China,9.28
+pv_modules,2024-12-01,"India, Indonesia, Laos",129.51
+pv_modules,2024-12-01,Mexico and Canada,0.45
+pv_modules,2024-12-01,South Korea and Japan,1.22
+pv_modules,2025-01-01,All others,22.56
+pv_modules,2025-01-01,"Cambodia, Malaysia, Thailand, Vietnam",158.52
+pv_modules,2025-01-01,China,8.1
+pv_modules,2025-01-01,"India, Indonesia, Laos",165.27
+pv_modules,2025-01-01,Mexico and Canada,0.26
+pv_modules,2025-01-01,South Korea and Japan,0.1
+pv_modules,2025-02-01,All others,12.1
+pv_modules,2025-02-01,"Cambodia, Malaysia, Thailand, Vietnam",189.86
+pv_modules,2025-02-01,China,10.55
+pv_modules,2025-02-01,"India, Indonesia, Laos",172.36
+pv_modules,2025-02-01,Mexico and Canada,0.83
+pv_modules,2025-02-01,South Korea and Japan,0.09
+pv_modules,2025-03-01,All others,12.37
+pv_modules,2025-03-01,"Cambodia, Malaysia, Thailand, Vietnam",278.97
+pv_modules,2025-03-01,China,14.77
+pv_modules,2025-03-01,"India, Indonesia, Laos",313.94
+pv_modules,2025-03-01,Mexico and Canada,1.09
+pv_modules,2025-03-01,South Korea and Japan,1.73
+pv_modules,2025-04-01,All others,18.64
+pv_modules,2025-04-01,"Cambodia, Malaysia, Thailand, Vietnam",248.36
+pv_modules,2025-04-01,China,1.46
+pv_modules,2025-04-01,"India, Indonesia, Laos",368.47
+pv_modules,2025-04-01,Mexico and Canada,0.48
+pv_modules,2025-04-01,South Korea and Japan,1.27
+pv_modules,2025-05-01,All others,26.99
+pv_modules,2025-05-01,"Cambodia, Malaysia, Thailand, Vietnam",218.85
+pv_modules,2025-05-01,China,2.66
+pv_modules,2025-05-01,"India, Indonesia, Laos",431.22
+pv_modules,2025-05-01,Mexico and Canada,0.61
+pv_modules,2025-05-01,South Korea and Japan,1.3
+pv_modules,2025-06-01,All others,26.67
+pv_modules,2025-06-01,"Cambodia, Malaysia, Thailand, Vietnam",210.75
+pv_modules,2025-06-01,China,7.55
+pv_modules,2025-06-01,"India, Indonesia, Laos",543.34
+pv_modules,2025-06-01,Mexico and Canada,0.71
+pv_modules,2025-06-01,South Korea and Japan,4.1
+pv_modules,2025-07-01,All others,40.43
+pv_modules,2025-07-01,"Cambodia, Malaysia, Thailand, Vietnam",93.0
+pv_modules,2025-07-01,China,4.8
+pv_modules,2025-07-01,"India, Indonesia, Laos",437.93
+pv_modules,2025-07-01,Mexico and Canada,0.82
+pv_modules,2025-07-01,South Korea and Japan,3.92
+pv_modules,2025-08-01,All others,21.42
+pv_modules,2025-08-01,"Cambodia, Malaysia, Thailand, Vietnam",57.21
+pv_modules,2025-08-01,China,1.4
+pv_modules,2025-08-01,"India, Indonesia, Laos",296.17
+pv_modules,2025-08-01,Mexico and Canada,0.78
+pv_modules,2025-08-01,South Korea and Japan,0.17
+pv_modules,2025-09-01,All others,51.09
+pv_modules,2025-09-01,"Cambodia, Malaysia, Thailand, Vietnam",49.6
+pv_modules,2025-09-01,China,2.11
+pv_modules,2025-09-01,"India, Indonesia, Laos",290.59
+pv_modules,2025-09-01,Mexico and Canada,0.42
+pv_modules,2025-09-01,South Korea and Japan,6.06
+pv_modules,2025-10-01,All others,106.5
+pv_modules,2025-10-01,"Cambodia, Malaysia, Thailand, Vietnam",25.74
+pv_modules,2025-10-01,China,1.89
+pv_modules,2025-10-01,"India, Indonesia, Laos",284.14
+pv_modules,2025-10-01,Mexico and Canada,0.23
+pv_modules,2025-10-01,South Korea and Japan,1.99
+pv_modules,2025-11-01,All others,110.74
+pv_modules,2025-11-01,"Cambodia, Malaysia, Thailand, Vietnam",47.49
+pv_modules,2025-11-01,China,2.44
+pv_modules,2025-11-01,"India, Indonesia, Laos",426.75
+pv_modules,2025-11-01,Mexico and Canada,0.39
+pv_modules,2025-11-01,South Korea and Japan,8.74
+pv_modules,2025-12-01,All others,108.72
+pv_modules,2025-12-01,"Cambodia, Malaysia, Thailand, Vietnam",62.37
+pv_modules,2025-12-01,China,1.12
+pv_modules,2025-12-01,"India, Indonesia, Laos",354.64
+pv_modules,2025-12-01,Mexico and Canada,0.54
+pv_modules,2025-12-01,South Korea and Japan,7.61
+pv_modules,2026-01-01,All others,60.59
+pv_modules,2026-01-01,"Cambodia, Malaysia, Thailand, Vietnam",33.46
+pv_modules,2026-01-01,China,0.23
+pv_modules,2026-01-01,"India, Indonesia, Laos",167.82
+pv_modules,2026-01-01,Mexico and Canada,0.42
+pv_modules,2026-01-01,South Korea and Japan,0.34
+pv_modules,2026-02-01,All others,70.89
+pv_modules,2026-02-01,"Cambodia, Malaysia, Thailand, Vietnam",26.9
+pv_modules,2026-02-01,China,0.09
+pv_modules,2026-02-01,"India, Indonesia, Laos",143.96
+pv_modules,2026-02-01,Mexico and Canada,0.63
+pv_modules,2026-02-01,South Korea and Japan,5.61
+pv_modules,2026-03-01,All others,271.38
+pv_modules,2026-03-01,"Cambodia, Malaysia, Thailand, Vietnam",19.42
+pv_modules,2026-03-01,China,0.27
+pv_modules,2026-03-01,"India, Indonesia, Laos",10.43
+pv_modules,2026-03-01,Mexico and Canada,0.9
+pv_modules,2026-03-01,South Korea and Japan,9.27
+pv_modules,2026-04-01,All others,367.34
+pv_modules,2026-04-01,"Cambodia, Malaysia, Thailand, Vietnam",61.17
+pv_modules,2026-04-01,China,0.41
+pv_modules,2026-04-01,"India, Indonesia, Laos",7.69
+pv_modules,2026-04-01,Mexico and Canada,0.85
+pv_modules,2026-04-01,South Korea and Japan,4.02
+pv_modules,2026-05-01,All others,335.77
+pv_modules,2026-05-01,"Cambodia, Malaysia, Thailand, Vietnam",42.2
+pv_modules,2026-05-01,China,0.36
+pv_modules,2026-05-01,"India, Indonesia, Laos",8.85
+pv_modules,2026-05-01,Mexico and Canada,0.96
+pv_modules,2026-05-01,South Korea and Japan,2.57
+pv_modules,2026-06-01,All others,344.13
+pv_modules,2026-06-01,"Cambodia, Malaysia, Thailand, Vietnam",20.77
+pv_modules,2026-06-01,China,0.32
+pv_modules,2026-06-01,"India, Indonesia, Laos",8.54
+pv_modules,2026-06-01,Mexico and Canada,1.55
+pv_modules,2026-06-01,South Korea and Japan,0.32
+pv_modules,2026-07-01,All others,344.06
+pv_modules,2026-07-01,"Cambodia, Malaysia, Thailand, Vietnam",40.53
+pv_modules,2026-07-01,China,0.26
+pv_modules,2026-07-01,"India, Indonesia, Laos",6.67
+pv_modules,2026-07-01,Mexico and Canada,0.89
+pv_modules,2026-07-01,South Korea and Japan,0.06
+pv_modules,2026-08-01,All others,342.52
+pv_modules,2026-08-01,"Cambodia, Malaysia, Thailand, Vietnam",46.23
+pv_modules,2026-08-01,China,0.61
+pv_modules,2026-08-01,"India, Indonesia, Laos",2.84
+pv_modules,2026-08-01,Mexico and Canada,1.11
+pv_modules,2026-08-01,South Korea and Japan,1.0
+pv_modules,2026-09-01,All others,275.64
+pv_modules,2026-09-01,"Cambodia, Malaysia, Thailand, Vietnam",10.85
+pv_modules,2026-09-01,China,9.09
+pv_modules,2026-09-01,"India, Indonesia, Laos",5.3
+pv_modules,2026-09-01,Mexico and Canada,0.56
+pv_modules,2026-09-01,South Korea and Japan,0.41
+pv_modules,2026-10-01,All others,421.61
+pv_modules,2026-10-01,"Cambodia, Malaysia, Thailand, Vietnam",10.09
+pv_modules,2026-10-01,China,0.5
+pv_modules,2026-10-01,"India, Indonesia, Laos",17.31
+pv_modules,2026-10-01,Mexico and Canada,0.3
+pv_modules,2026-10-01,South Korea and Japan,8.72
