@@ -23,6 +23,7 @@ jobs:
       commit_paths: pipelines/energy-policy/raw
     secrets:
       EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+      CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
   publish:
     needs: refresh
     if: needs.refresh.outputs.changed == 'true'

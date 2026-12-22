@@ -1,0 +1,336 @@
+---
+title: "Policy and the Energy Market"
+subtitle: "How laws, FERC orders, trade actions and agency and state rules line up with the deployment, prices and supply chains of solar power, battery storage and natural gas"
+description: "Thirty-six dated U.S. policy events from the Energy Policy Act of 2005 to the Bipartisan American Affordability and Jobs Act of 2026, set against monthly EIA and Census data on solar, battery storage and natural gas, with a before-and-after comparison for each event."
+categories: [Energy, Politics]
+date: 2026-12-22
+---
+
+::: {.callout-note appearance="simple"}
+**Question this explores:** When Congress, FERC, trade authorities, federal agencies or the states change the rules for an energy technology, is the change visible afterwards in how much of it gets built, what it costs, and where its parts come from?
+:::
+
+```{python}
+import sys; sys.path.insert(0, "../..")
+import pandas as pd
+from site_helpers import load, refreshed, quiz, pick_options
+from IPython.display import Markdown
+ojs_define(series=load("series.csv"), meta=load("series_meta.csv"), imports=load("imports.csv"), events=load("events.csv"))
+Markdown(refreshed())
+```
+
+```{ojs}
+TECHS = [["pv", "Solar PV"], ["bess", "Battery storage"], ["gas", "Natural gas"]]
+TECHNAME = new Map(TECHS)
+KINDS = ["Federal law", "FERC order", "Trade action", "Agency rule", "State policy", "Executive action"]
+KCOL = ({"Federal law": "#257de0", "FERC order": "#f47230", "Trade action": "#00b894",
+         "Agency rule": "#f2a600", "State policy": "#ee7fac", "Executive action": "#6a4ce2"})
+DIR = ({supports: "Tends to support", restricts: "Tends to restrict", mixed: "Mixed effect"})
+parse = d3.utcParse("%Y-%m-%d")
+fmtMonth = d3.utcFormat("%b %Y"); fmtDay = d3.utcFormat("%b %-d, %Y")
+sp0 = d3.format("+.0%")
+ev = events.map((e, i) => ({...e, d: parse(e.date), techList: e.techs.split("|"), n: i + 1}))
+metaById = new Map(meta.map(m => [m.id, m]))
+raw = d3.group(series.map(s => ({...s, d: parse(String(s.date).slice(0, 10))})), s => s.id)
+
+// How each series is shown: monthly additions and imports as trailing 12-month totals (smooths
+// lumpy months), seasonal shares as trailing 12-month averages, the rest as reported.
+VIEW = ({
+  pv_add: {k: "sum12", s: 1/1000, unit: "GW added in the past 12 months", order: 1},
+  bess_add: {k: "sum12", s: 1/1000, unit: "GW added in the past 12 months", order: 1},
+  gas_add: {k: "sum12", s: 1/1000, unit: "GW added in the past 12 months", order: 1},
+  solar_share: {k: "mean12", s: 1, unit: "% of generation, 12-month average", order: 2},
+  gas_share: {k: "mean12", s: 1, unit: "% of generation, 12-month average", order: 2},
+  hh_price: {k: "raw", s: 1, unit: "$ per MMBtu, monthly", order: 3},
+  lng_exports: {k: "raw", s: 1, unit: "Bcf per month", order: 4},
+  pv_modules_uv: {k: "mean3", s: 1, unit: "$ per watt, 3-month average", order: 3},
+  bess_pack: {k: "raw", s: 1, unit: "$ per kWh, annual survey", order: 3},
+  pv_modules_imp: {k: "sum12", s: 1/1000, unit: "$ billion in the past 12 months", order: 5},
+  pv_cells_imp: {k: "sum12", s: 1/1000, unit: "$ billion in the past 12 months", order: 6},
+  liion_imp: {k: "sum12", s: 1/1000, unit: "$ billion in the past 12 months", order: 5},
+  pv_modules_china: {k: "mean3", s: 1, unit: "% of import value, 3-month average", order: 7},
+  pv_modules_sea: {k: "mean3", s: 1, unit: "% of import value, 3-month average", order: 8},
+  pv_cells_china: {k: "mean3", s: 1, unit: "% of import value, 3-month average", order: 9},
+  liion_china: {k: "mean3", s: 1, unit: "% of import value, 3-month average", order: 7},
+  pv_module_mfg: {k: "raw", s: 1, unit: "GW of yearly factory capacity", order: 10}
+})
+view = id => {
+  const pts = raw.get(id) ?? [], v = VIEW[id] ?? {k: "raw", s: 1};
+  const w = v.k === "sum12" || v.k === "mean12" ? 12 : v.k === "mean3" ? 3 : 1;
+  if (w === 1) return pts.map(p => ({d: p.d, v: p.value * v.s}));
+  return pts.slice(w - 1).map((p, i) => {
+    const win = pts.slice(i, i + w).map(q => q.value);
+    return {d: p.d, v: (v.k === "sum12" ? d3.sum(win) : d3.mean(win)) * v.s};
+  });
+}
+seriesFor = t => meta.filter(m => m.tech === t).sort((a, b) => (VIEW[a.id]?.order ?? 99) - (VIEW[b.id]?.order ?? 99))
+MEASURE = ({deployment: "Deployment", price: "Prices and costs", supply: "Supply chain"})
+```
+
+## Dashboard
+
+```{ojs}
+viewof tech = Inputs.radio(TECHS, {label: "Technology", value: "pv", format: ([k, n]) => n, valueof: ([k]) => k})
+viewof kinds = Inputs.checkbox(KINDS, {label: "Policy types", value: KINDS,
+  format: k => html`<span style="border-bottom:3px solid ${KCOL[k]}">${k}</span>`})
+viewof from = Inputs.range([2005, 2024], {label: "Show from", step: 1, value: 2010})
+```
+
+```{ojs}
+evT = ev.filter(e => e.techList.includes(tech) && kinds.includes(e.kind) && e.d >= new Date(Date.UTC(from, 0, 1)))
+TLOW = ({pv: "solar PV", bess: "battery storage", gas: "natural gas"})
+{
+  const tile = (label, value, note) => html`<div class="stat-tile"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note}</div></div>`;
+  const add = raw.get(tech + "_add") ?? [];
+  const last12 = d3.sum(add.slice(-12), d => d.value) / 1000, prev12 = d3.sum(add.slice(-24, -12), d => d.value) / 1000;
+  const lastM = add.length ? fmtMonth(add[add.length - 1].d) : "";
+  const sup = evT.filter(e => e.direction === "supports").length, res = evT.filter(e => e.direction === "restricts").length;
+  const latest = evT[evT.length - 1];
+  return html`<div class="stat-tiles">
+    ${tile(`${TECHNAME.get(tech)} policy events shown`, evT.length,
+      `Since ${from}: ${sup} tend to support and ${res} tend to restrict ${TLOW[tech]}${evT.length - sup - res ? "; the rest are mixed" : ""}`)}
+    ${add.length ? tile("Capacity added in the latest 12 months", d3.format(".1f")(last12) + " GW",
+      `Utility-scale, to ${lastM}; ${prev12 > 0 ? sp0(last12 / prev12 - 1) + " on the 12 months before" : ""}`) : ""}
+    ${latest ? tile("Most recent event", fmtMonth(latest.d), latest.name) : ""}
+  </div>`;
+}
+```
+
+### Annotated timeline
+
+Each panel is one measure for the chosen technology, drawn against a shared time axis. The numbered markers along the top are the policy events of the ticked types, coloured by type; hover over a marker for its description, and over a line for its value. A thin vertical line runs from every marker through every panel so that a change in any series can be read against the events that preceded it.
+
+```{ojs}
+{
+  const x0 = new Date(Date.UTC(from, 0, 1)), x1 = new Date(Date.UTC(2027, 0, 1));
+  const E = evT.filter(e => e.d >= x0);
+  const W = width, ml = W < 600 ? 44 : 56, mr = 14;
+  // Markers that would overlap are moved to extra rows (lanes) so every number stays readable.
+  const xs = d3.scaleUtc([x0, x1], [ml, W - mr]), lanes = [];
+  const EL = E.map(e => {
+    const px = xs(e.d); let k = lanes.findIndex(last => px - last >= 20);
+    if (k < 0) { k = lanes.length; lanes.push(px); } else lanes[k] = px;
+    return {...e, lane: k};
+  });
+  const nL = Math.max(1, lanes.length);
+  const strip = Plot.plot({
+    width: W, height: 14 + nL * 20, marginLeft: ml, marginRight: mr, marginTop: 10, marginBottom: 4,
+    x: {domain: [x0, x1], axis: null}, y: {axis: null, domain: [nL - 0.5, -0.5]},
+    marks: [
+      Plot.ruleX(EL, {x: "d", y1: -0.5, y2: "lane", stroke: d => KCOL[d.kind], strokeOpacity: 0.5}),
+      Plot.dot(EL, {x: "d", y: "lane", r: 9, fill: d => KCOL[d.kind], stroke: "var(--bs-body-bg, white)", strokeWidth: 1.5}),
+      Plot.text(EL, {x: "d", y: "lane", text: "n", fill: "white", fontSize: 9, fontWeight: 700}),
+      Plot.tip(EL, Plot.pointer({x: "d", y: "lane", maxRadius: 12,
+        title: d => `${d.n}. ${d.name}\n${fmtDay(d.d)} · ${d.kind} · ${DIR[d.direction]}\n\n${d.summary}`}))
+    ]
+  });
+  const panels = seriesFor(tech).map(m => {
+    const pts = view(m.id).filter(p => p.d >= x0);
+    if (!pts.length) return "";
+    const annual = m.frequency !== "monthly";
+    const col = m.measure === "deployment" ? "#257de0" : m.measure === "price" ? "#f47230" : "#00b894";
+    return html`<div class="ep-panel"><div class="ep-panel-title"><b>${m.label}</b> <span class="ep-unit">${VIEW[m.id]?.unit ?? m.unit} · ${MEASURE[m.measure]}</span></div>${Plot.plot({
+      width: W, height: W < 600 ? 120 : 140, marginLeft: ml, marginRight: mr, marginTop: 6, marginBottom: 22,
+      x: {domain: [x0, x1], label: null, ticks: W < 600 ? 5 : 10},
+      y: {grid: true, label: null, nice: true, zero: m.measure !== "price" || m.id === "bess_pack", ticks: 4},
+      marks: [
+        Plot.ruleX(E, {x: "d", stroke: d => KCOL[d.kind], strokeOpacity: 0.35}),
+        annual ? Plot.line(pts, {x: "d", y: "v", stroke: col, strokeWidth: 2, strokeDasharray: "4,3"}) : Plot.line(pts, {x: "d", y: "v", stroke: col, strokeWidth: 2}),
+        annual ? Plot.dot(pts, {x: "d", y: "v", fill: col, r: 4, stroke: "var(--bs-body-bg, white)", strokeWidth: 2}) : null,
+        Plot.ruleX(pts, Plot.pointerX({x: "d", stroke: "currentColor", strokeOpacity: 0.3})),
+        Plot.tip(pts, Plot.pointerX({x: "d", y: "v", title: p => `${annual ? p.d.getUTCFullYear() : fmtMonth(p.d)}: ${d3.format(",.3~r")(p.v)}`}))
+      ]
+    })}</div>`;
+  });
+  const legend = html`<div class="ep-legend">${KINDS.filter(k => kinds.includes(k)).map(k => html`<span><i style="background:${KCOL[k]}"></i>${k}</span>`)}
+    <span class="ep-sep">Lines:</span><span><i style="background:#257de0"></i>Deployment</span><span><i style="background:#f47230"></i>Prices and costs</span><span><i style="background:#00b894"></i>Supply chain</span></div>`;
+  return html`${legend}${strip}${panels}`;
+}
+```
+
+```{ojs}
+{
+  const rows = evT.filter(e => e.d >= new Date(Date.UTC(from, 0, 1)));
+  return html`<details class="ep-list"><summary>List the ${rows.length} events shown above</summary><ol class="ep-events">${rows.map(e =>
+    html`<li value=${e.n}><span class="ep-chip" style="background:${KCOL[e.kind]}">${e.n}</span> <b>${e.name}</b> <span class="ep-meta">${fmtDay(e.d)} · ${e.kind} · ${e.lever} · ${DIR[e.direction]}</span><br>${e.summary} <a href=${e.source} target="_blank" rel="noopener">Source</a></li>`)}</ol></details>`;
+}
+```
+
+### Before and after an event
+
+Choose an event to compare each measure in the months before it with the months after it. The second column repeats the same comparison one window earlier, which shows the trend that was already under way: a policy can only be credited with the part of a change that departs from that earlier trend, and even then other forces (interest rates, commodity prices, the pandemic, a warm winter) may account for it.
+
+```{ojs}
+viewof pick = Inputs.select(ev.filter(e => e.techList.includes(tech)).reverse(),
+  {label: "Event", format: e => `${e.n}. ${e.name} (${fmtMonth(e.d)})`,
+   value: ev.filter(e => e.techList.includes(tech)).find(e => e.id === "ira") ?? ev.filter(e => e.techList.includes(tech)).slice(-2)[0]})
+viewof win = Inputs.radio(new Map([["12 months", 12], ["24 months", 24]]), {label: "Window on each side", value: 12})
+```
+
+```{ojs}
+ba = {
+  const m0 = d3.utcMonth.floor(pick.d);
+  const add = (d, k) => d3.utcMonth.offset(m0, k);
+  return seriesFor(tech).map(m => {
+    const pts = raw.get(m.id) ?? [], monthly = m.frequency === "monthly", sum = (VIEW[m.id]?.k === "sum12");
+    const inR = (a, b) => pts.filter(p => p.d >= add(m0, a) && p.d < add(m0, b));
+    const agg = arr => arr.length ? (sum ? d3.sum(arr, p => p.value) * 12 / arr.length : d3.mean(arr, p => p.value)) : null;
+    const need = monthly ? Math.ceil(win * 0.8) : 1;
+    const before = inR(-win, 0), after = inR(1, win + 1), prior = inR(-2 * win, -win);
+    const ok = before.length >= need && after.length >= need;
+    const b = agg(before), a = ok ? agg(after) : null, p = prior.length >= need ? agg(prior) : null;
+    const pct = (x, y) => x != null && y != null && x !== 0 ? y / x - 1 : null;
+    const isShare = m.unit.startsWith("%");
+    return {m, b, a, p, ok, after: after.length, need, isShare,
+            chg: isShare ? (a != null ? a - b : null) : pct(b, a), pre: isShare ? (p != null ? b - p : null) : pct(p, b)};
+  });
+}
+{
+  const f = (r, x) => x == null ? "–" : r.isShare ? d3.format("+.1f")(x) + " pts" : sp0(x);
+  const v = (r, x) => x == null ? "–" : d3.format(",.3~r")(x * (VIEW[r.m.id]?.s ?? 1) * (VIEW[r.m.id]?.k === "sum12" ? 1 : 1));
+  const unitNote = r => VIEW[r.m.id]?.k === "sum12" ? (r.m.id.endsWith("_add") ? "GW per year" : "$ billion per year") : r.m.unit;
+  return html`<div class="ep-ba-wrap"><table class="ep-ba"><thead><tr><th>Measure</th><th>Before → after</th><th>Change across the event</th><th>Change in the window before</th></tr></thead><tbody>
+    ${ba.map(r => html`<tr><td>${r.m.label}<div class="ep-meta">${unitNote(r)}</div></td>
+      <td>${r.ok ? html`${v(r, r.b)} → ${v(r, r.a)}` : r.b == null ? "No data" : html`<span class="ep-meta">${r.m.frequency === "monthly" ? `Only ${r.after} of ${r.need} months after so far` : "No annual figure on both sides of the event"}</span>`}</td>
+      <td class=${r.chg == null ? "" : (r.chg > 0 ? "up" : "down")}>${f(r, r.chg)}</td>
+      <td class="ep-meta">${f(r, r.pre)}</td></tr>`)}
+  </tbody></table></div>
+  <p class="ep-meta">${pick.n}. ${pick.name}, ${fmtDay(pick.d)}. Before = the ${win} months up to the event month; after = the ${win} months following it; the event month itself is left out. Additions and imports are compared as yearly rates, shares as percentage-point differences and prices as averages. Annual series (battery pack prices, factory capacity) use whatever annual points fall in each window.</p>`;
+}
+```
+
+```{ojs}
+{
+  const m0 = d3.utcMonth.floor(pick.d);
+  const lo = d3.utcMonth.offset(m0, -2 * win - 6), hi = d3.utcMonth.offset(m0, win + 6);
+  const W = width, cols = W < 700 ? 1 : 2, cw = Math.floor((W - (cols - 1) * 16) / cols);
+  const charts = ba.filter(r => r.b != null).map(r => {
+    const pts = view(r.m.id).filter(p => p.d >= lo && p.d <= hi);
+    return html`<div><div class="ep-panel-title"><b>${r.m.label}</b> <span class="ep-unit">${VIEW[r.m.id]?.unit ?? r.m.unit}</span></div>${Plot.plot({
+      width: cw, height: 150, marginLeft: 46, marginRight: 8, marginBottom: 22, marginTop: 6,
+      x: {domain: [lo, hi], ticks: 4, label: null}, y: {grid: true, ticks: 4, label: null, nice: true},
+      marks: [
+        Plot.rectX([{a: d3.utcMonth.offset(m0, -win), b: m0}], {x1: "a", x2: "b", fill: "#8a8a85", fillOpacity: 0.12}),
+        Plot.rectX([{a: d3.utcMonth.offset(m0, 1), b: d3.utcMonth.offset(m0, win + 1)}], {x1: "a", x2: "b", fill: KCOL[pick.kind], fillOpacity: 0.14}),
+        Plot.ruleX([pick.d], {stroke: KCOL[pick.kind], strokeWidth: 2}),
+        Plot.line(pts, {x: "d", y: "v", strokeWidth: 2, stroke: "currentColor"}),
+        r.m.frequency !== "monthly" ? Plot.dot(pts, {x: "d", y: "v", r: 4, fill: "currentColor"}) : null,
+        Plot.tip(pts, Plot.pointerX({x: "d", y: "v", title: p => `${fmtMonth(p.d)}: ${d3.format(",.3~r")(p.v)}`}))
+      ]})}</div>`;
+  });
+  return html`<p class="ep-meta"><span class="ep-swatch" style="background:rgba(138,138,133,.3)"></span>Before window <span class="ep-swatch" style="background:${KCOL[pick.kind]};opacity:.4"></span>After window</p><div class="ep-grid" style="grid-template-columns:repeat(${cols},1fr)">${charts}</div>`;
+}
+```
+
+### Where the parts come from
+
+The supply-chain effect of trade policy is clearest in the origin of imports. The chart stacks the monthly value of U.S. imports by supplier group, so that a shift from one group to another after an antidumping order, a forced-labour import ban or a tariff increase is visible directly; the markers are the trade actions for the same products.
+
+```{ojs}
+viewof prod = Inputs.radio(new Map([["Solar modules", "pv_modules"], ["Solar cells", "pv_cells"], ["Lithium-ion batteries", "liion"]]),
+  {label: "Product", value: tech === "bess" ? "liion" : "pv_modules"})
+```
+
+```{ojs}
+{
+  const GRP = ["China", "Cambodia, Malaysia, Thailand, Vietnam", "India, Indonesia, Laos", "South Korea and Japan", "Mexico and Canada", "All others"];
+  const GC = ["#ec4647", "#f2a600", "#00b894", "#257de0", "#6a4ce2", "#8a8a85"];
+  const rows = imports.filter(r => r.product === prod).map(r => ({...r, d: parse(r.date)}));
+  if (!rows.length) return html`<p class="ep-meta"><b>Import data are not available yet.</b> The Census Bureau's trade API now requires a (free) key; the chart will appear after the next monthly run once the key is added.</p>`;
+  // three-month rolling sums smooth the lumpy month-to-month shipments
+  const byG = d3.group(rows, r => r.group), months = [...new Set(rows.map(r => +r.d))].sort((a, b) => a - b);
+  const sm = [];
+  for (const g of GRP) {
+    const m = new Map((byG.get(g) ?? []).map(r => [+r.d, r.value_musd]));
+    months.forEach((t, i) => { if (i < 2) return; sm.push({d: new Date(t), group: g, v: d3.sum(months.slice(i - 2, i + 1), u => m.get(u) ?? 0) / 3}); });
+  }
+  const T = ev.filter(e => e.kind === "Trade action" && e.techList.includes(prod === "liion" ? "bess" : "pv"));
+  return Plot.plot({
+    width, height: width < 600 ? 300 : 380, marginLeft: 56, marginTop: 24,
+    x: {label: null}, y: {label: "$ million per month (3-month average)", grid: true},
+    color: {domain: GRP, range: GC, legend: true},
+    marks: [
+      Plot.areaY(sm, {x: "d", y: "v", fill: "group", order: GRP, stroke: "var(--bs-body-bg, white)", strokeWidth: 0.5}),
+      Plot.ruleX(T.filter(e => e.d >= sm[0].d), {x: "d", stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "3,3"}),
+      Plot.text(T.filter(e => e.d >= sm[0].d), {x: "d", frameAnchor: "top", dy: -14, text: "n", fontWeight: 700}),
+      Plot.tip(sm, Plot.pointer({x: "d", y: "v", fill: "group", order: GRP, channels: {Group: "group"},
+        title: p => `${p.group}\n${fmtMonth(p.d)}: $${d3.format(",.0f")(p.v)} million`}))
+    ]
+  });
+}
+```
+
+```{ojs}
+html`<p class="ep-meta">Dashed lines mark trade actions; the numbers match the event list. Solar cells and modules shared a broad tariff heading with LEDs until 2022, so before then the chart uses the narrower statistical lines for solar products; the change of classification in January 2022 can produce a small break.</p>`
+```
+
+## Reading the evidence
+
+Three patterns stand out, and each comes with a caution. First, the trade record for solar reads as a sequence of substitutions rather than reductions: each order aimed at one supplier country has been followed by a rise in imports from the next, from China to Taiwan after 2012, to Southeast Asia after 2015, and to India, Indonesia and Laos once duties on Cambodia, Malaysia, Thailand and Vietnam arrived in 2025, which in turn prompted the 2026 case against those three countries. Total import value has responded more to U.S. demand than to any single action. Second, deployment responds to tax policy with a lag set by project development, so the Inflation Reduction Act shows up most clearly in battery and solar additions one to two years after enactment, at the same time as falling module and battery prices and a large build-out of state procurement in California and Texas. Third, the natural gas series are dominated by forces that dwarf individual rules: the price of gas follows weather, storage and global LNG demand, and LNG exports were essentially unchanged in 2024 before rising steeply in 2025, a pattern that reflects when terminals already authorised and under construction came into service rather than the approval pause itself, which affected only projects not yet authorised and whose terminals would not have operated for years.
+
+The comparisons on this page are associations, not estimates of causal effects. Policies arrive in clusters, are anticipated before they take effect (a tax-credit deadline pulls projects forward and leaves a gap behind it), and coincide with interest-rate cycles, the pandemic, commodity booms and technological learning that would have moved these series regardless. A credible estimate of any single policy's effect requires a comparison group, such as states or products not covered by it, which this dashboard does not attempt.
+
+## Methods and caveats
+
+- **Events.** Thirty-six U.S. federal, regulatory, trade and state actions chosen because they changed the incentives, market access or import costs of solar, batteries or gas. Each is dated by enactment, signature or effective date as noted, tagged with the technologies it touches, and linked to a primary or reputable secondary source; the `verified` column in the data file marks the dates checked against a source for this page. The direction tag (supports, restricts, mixed) is a simple editorial judgement about the immediate effect on the technology's deployment, not on prices or domestic manufacturing, which a trade action may help even as it slows deployment.
+- **Capacity additions.** EIA's monthly generator inventory (Form EIA-860M) lists every operating utility-scale generator of at least 1 MW with its first month of operation. Summing by that month gives additions. Small-scale rooftop solar and residential batteries are excluded, and generators retired before the latest inventory are absent, which understates older gas additions.
+- **Generation shares, gas prices and LNG exports.** EIA monthly data, all sectors, through the latest month published.
+- **Imports.** U.S. Census Bureau general imports by country, customs value. Supplier groups combine countries; China includes Hong Kong and Macau. The value per watt, where shown, is an import unit value rather than an installed cost.
+- **Battery pack prices.** BloombergNEF's annual survey averages across all segments, as published in each year's press release; each figure is in the real dollars of its year, so small differences between adjacent years should not be over-read.
+- **Solar factory capacity.** Point estimates from SEIA and Wood Mackenzie's US Solar Market Insight reports.
+- **BAAJA.** The Bipartisan American Affordability and Jobs Act was signed on December 3, 2026, too recently for any of these series to show a response; it is included so the timeline is current and will acquire an "after" window as data arrive.
+
+## Data sources
+
+EIA API v2 (electricity/operating-generator-capacity, electric-power-operational-data, natural-gas prices and exports); U.S. Census Bureau international trade API; BloombergNEF battery price survey press releases; SEIA/Wood Mackenzie US Solar Market Insight; event sources linked individually in the event list and in [events.csv](data/events.csv). Download the plotted data as [series.csv](data/series.csv) and [imports.csv](data/imports.csv).
+
+```{python}
+#| output: asis
+S = pd.DataFrame(load("series.csv")); E = pd.DataFrame(load("events.csv")); I = pd.DataFrame(load("imports.csv"))
+qs = []
+kinds = E["kind"].value_counts()
+opts, ans = pick_options(kinds.index[0], list(kinds.index[1:]))
+qs.append(dict(type="choice", q=f"Of the {len(E)} policy events on this page, which type is the most common?", options=opts, answer=ans,
+               target="Annotated timeline",
+               explain=f"{kinds.index[0]}: {kinds.iloc[0]} of the {len(E)} events, followed by {kinds.index[1].lower()}s ({kinds.iloc[1]}). Trade policy has been the most frequently used lever for solar in particular."))
+def rate(sid, a, b):
+    s = S[S["id"] == sid].copy(); s["date"] = s["date"].astype(str).str[:10]
+    return s[(s["date"] >= a) & (s["date"] < b)]["value"].sum() / 1000
+if (S["id"] == "bess_add").any():
+    pre, post = rate("bess_add", "2021-08-01", "2022-08-01"), rate("bess_add", "2023-08-01", "2024-08-01")
+    if pre > 0:
+        qs.append(dict(type="number", q="Compare utility-scale battery capacity added in the year before the Inflation Reduction Act (Aug 2021–Jul 2022) with the year starting one year after it (Aug 2023–Jul 2024). How many times larger was the later year?",
+                       min=0, max=10, step=0.5, unit="times", decimals=1, answer=round(post / pre, 1), tolerance=0.6,
+                       target="Before and after an event",
+                       explain=f"About {post/pre:.1f} times: {pre:.1f} GW against {post:.1f} GW. The credit for standalone storage helped, but so did falling battery prices and California's and Texas's demand for evening capacity."))
+if len(I):
+    m = I[I["product"] == "pv_modules"].copy(); m["y"] = m["date"].astype(str).str[:4]
+    full = m.groupby("y").filter(lambda g: g["date"].nunique() == 12)
+    if len(full):
+        y = full["y"].max(); t = full[full["y"] == y]; sh = t.groupby("group")["value_musd"].sum() / t["value_musd"].sum()
+        top = sh.idxmax()
+        opts, ans = pick_options(top, list(sh.sort_values(ascending=False).index))
+        qs.append(dict(type="choice", q=f"In {y}, which supplier group sent the U.S. the largest value of solar modules?", options=opts, answer=ans,
+                       target="Where the parts come from",
+                       explain=f"{top}, with {sh.max()*100:.0f}% of import value. China's own share is {sh.get('China', 0)*100:.0f}%, a long way down from the years before the 2012 and 2015 duty orders, as production moved to avoid them."))
+bp = S[S["id"] == "bess_pack"]
+if len(bp) >= 2:
+    v22 = bp[bp["date"].astype(str).str.startswith("2022")]["value"]; v25 = bp[bp["date"].astype(str).str.startswith("2025")]["value"]
+    if len(v22) and len(v25):
+        qs.append(dict(type="number", q="By about what percentage did BloombergNEF's average lithium-ion battery pack price fall from 2022 to 2025?",
+                       min=0, max=80, step=1, unit="%", answer=round((1 - v25.iloc[0] / v22.iloc[0]) * 100), tolerance=6,
+                       target="Annotated timeline",
+                       explain=f"About {(1 - v25.iloc[0]/v22.iloc[0])*100:.0f}%, from ${v22.iloc[0]:.0f} to ${v25.iloc[0]:.0f} per kWh, even as U.S. tariffs on Chinese batteries rose. Stationary-storage packs fell furthest, to about $70."))
+lng = S[S["id"] == "lng_exports"].copy()
+if len(lng):
+    lng["date"] = lng["date"].astype(str).str[:10]
+    b = lng[(lng["date"] >= "2023-01-01") & (lng["date"] < "2024-01-01")]["value"].sum()
+    a = lng[(lng["date"] >= "2024-02-01") & (lng["date"] < "2025-02-01")]["value"].sum()
+    if b > 0:
+        d = "Rose" if a > b * 1.02 else ("Fell" if a < b * 0.98 else "Stayed about the same")
+        o = ["Fell", "Rose", "Stayed about the same"]
+        qs.append(dict(type="choice", q="In the year after DOE paused new LNG export approvals in January 2024, what happened to U.S. LNG exports compared with 2023?",
+                       options=o, answer=o.index(d), target="Before and after an event",
+                       explain=f"{d}: about {a:,.0f} Bcf against {b:,.0f} Bcf. The pause applied only to new approvals for projects not yet authorised, so terminals already built or under construction kept running and expanding."))
+print(quiz(qs[:5], title="Before you look: policy and the energy market"))
+```

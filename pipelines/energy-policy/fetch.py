@@ -7,7 +7,7 @@ Sources
     - natural-gas/pri/fut                        : Henry Hub spot price (RNGWHHD), monthly
     - natural-gas/move/expc                      : U.S. LNG exports (N9133US2), monthly
     - electricity/electric-power-operational-data: U.S. generation by fuel, monthly
-  U.S. Census international trade API (no key):
+  U.S. Census international trade API (needs CENSUS_API_KEY, free from api.census.gov/data/key_signup.html):
     - imports by country of solar modules, solar cells and lithium-ion batteries, monthly
 
 Each source is written to its own raw file. If a download fails, the previous raw file is kept
@@ -29,6 +29,7 @@ RAW.mkdir(exist_ok=True)
 EIA = "https://api.eia.gov/v2/"
 KEY = os.environ.get("EIA_API_KEY", "")
 CENSUS = "https://api.census.gov/data/timeseries/intltrade/imports/"
+CKEY = os.environ.get("CENSUS_API_KEY", "")
 FAIL: list[str] = []
 
 
@@ -44,7 +45,10 @@ def get(url: str, params: list[tuple[str, str]], tries: int = 3, timeout: int = 
                 body = r.read()
                 return json.loads(body) if body else None
         except Exception as e:  # noqa: BLE001
-            msg = str(e).replace(KEY, "***") if KEY else str(e)
+            msg = str(e)
+            for k in (KEY, CKEY):
+                if k:
+                    msg = msg.replace(k, "***")
             log(f"    try {i + 1} failed: {msg[:200]}")
             time.sleep(3 * (i + 1))
     return "ERROR"
@@ -139,6 +143,9 @@ PRODUCTS = [
 
 def imports():
     log("Census imports")
+    if not CKEY:
+        log("::warning::CENSUS_API_KEY not set: the Census trade API requires a key, so imports are skipped.")
+        return
     old = RAW / "census_imports.json"
     have = json.loads(old.read_text()) if old.exists() else []
     done = {(r["product"], r["time"][:4]) for r in have}
@@ -150,7 +157,7 @@ def imports():
                 continue
             d = get(CENSUS + "hs", [("get", "CTY_CODE,CTY_NAME,GEN_VAL_MO,GEN_QY1_MO,UNIT_QY1"),
                                     ("COMM_LVL", lvl), ("I_COMMODITY", code),
-                                    ("time", f"from {y}-01 to {y}-12")])
+                                    ("time", f"from {y}-01 to {y}-12"), ("key", CKEY)])
             if d == "ERROR":
                 FAIL.append(f"Census {product} {code} {y}")
                 continue

@@ -21,6 +21,8 @@ website:
           - text: "---"
           - text: Raw Materials of New Energy
             href: dashboards/minerals/index.qmd
+          - text: Policy and the Energy Market
+            href: dashboards/energy-policy/index.qmd
           - text: Copper, Uranium and Lithium ETF Tools
             href: dashboards/etf/index.qmd
           - text: Flu Vaccine Efficacy
