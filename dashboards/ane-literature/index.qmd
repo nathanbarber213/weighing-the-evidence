@@ -165,10 +165,17 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
 ```
 
 ```{ojs}
-html`<div class="ve-legend">
-  ${Object.entries(CAMPCOL).map(([k, c]) => html`<span class="ve-key"><svg width="22" height="10"><line x1="2" x2="20" y1="5" y2="5" stroke="${c}" stroke-width="5" stroke-linecap="round"/></svg>${k} (biblical)</span>`)}
-  <span class="ve-key"><svg width="22" height="10"><line x1="2" x2="20" y1="5" y2="5" stroke="#a9a8a0" stroke-width="5" stroke-linecap="round"/></svg>Oldest surviving copy</span>
-</div>`
+{
+  const bar = (c, o = 1) => html`<svg width="22" height="10"><line x1="2" x2="20" y1="5" y2="5" stroke="${c}" stroke-opacity="${o}" stroke-width="5" stroke-linecap="round"/></svg>`;
+  const langs = [...new Set(texts.filter(d => d.corpus !== "Hebrew Bible").map(d => d.language))];
+  return html`<div class="ve-legend tl-legend">
+  <div><b>Older texts, date of composition:</b> ${langs.map(k => html`<span class="ve-key">${bar(LANGCOL[k] ?? "#888")}${k}</span>`)}
+    <span class="ve-key">${bar("#a9a8a0")}Oldest surviving copy (any language)</span></div>
+  <div><b>Biblical texts, by dating camp:</b> ${Object.entries(CAMPCOL).map(([k, c]) => html`<span class="ve-key">${bar(c)}${k}</span>`)}
+    <span class="ve-key">${bar("#888", 0.45)}Faded: camps other than the one selected above</span></div>
+  <div><span class="ve-key"><svg width="22" height="10"><line x1="11" x2="11" y1="0" y2="10" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/></svg>Year by which the older text in the selected parallel existed in writing</span></div>
+</div>`;
+}
 ```
 
 ### How strong is each parallel?

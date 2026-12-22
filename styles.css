@@ -99,3 +99,7 @@ body.quarto-dark .theory-card{background:#25282d;border-color:#3d4148}
 body.quarto-dark .theory-two>div{background:#2e3137}
 body.quarto-dark .theory-claim{color:#e3e3e0}
 @media (max-width:560px){.theory-two{grid-template-columns:1fr}.theory-grid{grid-template-columns:1fr}}
+.tl-legend{display:block}
+.tl-legend>div{margin:3px 0}
+.tl-legend .ve-key{margin-right:14px;display:inline-flex;align-items:center;gap:4px}
+.tl-legend b{font-weight:600;margin-right:6px}
