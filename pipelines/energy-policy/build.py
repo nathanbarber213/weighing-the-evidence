@@ -111,7 +111,10 @@ GROUPS = {
     "China": ["CHINA", "HONG KONG", "MACAU"],
     "Cambodia, Malaysia, Thailand, Vietnam": ["CAMBODIA", "MALAYSIA", "THAILAND", "VIETNAM"],
     "India, Indonesia, Laos": ["INDIA", "INDONESIA", "LAOS"],
-    "South Korea and Japan": ["KOREA, SOUTH", "JAPAN"],
+    "Africa": ["ETHIOPIA", "KENYA", "NIGERIA", "DJIBOUTI", "GHANA", "EGYPT", "SOUTH AFRICA", "MOROCCO", "TANZANIA",
+               "RWANDA", "UGANDA", "TUNISIA", "ALGERIA", "SENEGAL", "COTE D", "MAURITIUS", "NAMIBIA", "ZAMBIA", "TOGO"],
+    "Other Asia": ["KOREA, SOUTH", "JAPAN", "TAIWAN", "PHILIPPINES", "SINGAPORE", "TURKEY", "SRI LANKA", "BANGLADESH",
+                   "PAKISTAN", "OMAN", "SAUDI ARABIA", "UNITED ARAB EMIRATES", "ISRAEL", "BRUNEI", "BURMA", "MONGOLIA"],
     "Mexico and Canada": ["MEXICO", "CANADA"],
 }
 
@@ -129,6 +132,9 @@ def imports():
     if not rows:
         return None
     df = pd.DataFrame(rows)
+    # 8541406015 ("SOLAR CELLS,CRYSLN SILIC PHOTV ASSMB MODS OR PANLS", 2019-21) is modules; earlier
+    # downloads filed it with cells because of the abbreviated description.
+    df.loc[df["code"] == "8541406015", "product"] = "pv_modules"
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
     df["qty"] = pd.to_numeric(df["qty"], errors="coerce")
     df["date"] = df["time"].map(month)

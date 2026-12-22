@@ -143,9 +143,9 @@ def generation():
 # photosensitive devices, so the 10-digit statistical lines for solar are used; from 2022 HS 2022 gave
 # them their own 6-digit headings (8541.42 cells, 8541.43 modules).
 PRODUCTS = [
-    ("pv_modules", "HS10", "8541406020", 2013, 2021),
+    ("pv_modules", "HS10", "8541406020", 2013, 2017),
     ("pv_modules", "HS6", "854143", 2022, None),
-    ("pv_cells", "HS10", "8541406030", 2013, 2021),
+    ("pv_cells", "HS10", "8541406030", 2013, 2017),
     ("pv_cells", "HS6", "854142", 2022, None),
     ("liion", "HS6", "850760", 2013, None),
 ]
@@ -187,9 +187,9 @@ def imports():
                 n += 1
             log(f"  {product} {code} {y}: {n} rows")
             time.sleep(0.5)
-    # 2019-2021: the 10-digit statistical lines for solar were renumbered, so fetch every line under
+    # Mid-2018 to 2021: the 10-digit statistical lines for solar were renumbered, so fetch every line under
     # 8541.40.60 and sort cells from modules by Census's own short description.
-    for y in (2019, 2020, 2021):
+    for y in (2018, 2019, 2020, 2021):
         if any(p in done for p in (("pv_modules", str(y)), ("pv_cells", str(y)))):
             continue
         d = get(CENSUS + "hs", [("get", "CTY_CODE,CTY_NAME,GEN_VAL_MO,GEN_QY1_MO,UNIT_QY1,I_COMMODITY,I_COMMODITY_SDESC"),
@@ -206,7 +206,7 @@ def imports():
             t = r["I_COMMODITY_SDESC"].upper()
             if "LIGHT" in t or "LED" in t.split() or "DIODE" in t:
                 continue
-            prod = "pv_modules" if ("MODULE" in t or "PANEL" in t) else ("pv_cells" if "CELL" in t else None)
+            prod = "pv_modules" if any(k in t for k in ("MODULE", "PANEL", "MODS", "PANLS")) else ("pv_cells" if "CELL" in t else None)
             if prod:
                 out.append({"product": prod, "code": r["I_COMMODITY"], "time": r["time"], "cty_code": r["CTY_CODE"],
                             "cty": r["CTY_NAME"], "value": r["GEN_VAL_MO"], "qty": r.get("GEN_QY1_MO"),

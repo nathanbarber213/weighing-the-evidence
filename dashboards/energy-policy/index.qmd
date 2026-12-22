@@ -233,8 +233,8 @@ viewof prod = Inputs.radio(new Map([["Solar modules", "pv_modules"], ["Solar cel
 
 ```{ojs}
 {
-  const GRP = ["China", "Cambodia, Malaysia, Thailand, Vietnam", "India, Indonesia, Laos", "South Korea and Japan", "Mexico and Canada", "All others"];
-  const GC = ["#ec4647", "#f2a600", "#00b894", "#257de0", "#6a4ce2", "#8a8a85"];
+  const GRP = ["China", "Cambodia, Malaysia, Thailand, Vietnam", "India, Indonesia, Laos", "Other Asia", "Africa", "Mexico and Canada", "All others"];
+  const GC = ["#ec4647", "#f2a600", "#00b894", "#257de0", "#ee7fac", "#6a4ce2", "#8a8a85"];
   const rows = imports.filter(r => r.product === prod).map(r => ({...r, d: parse(r.date)}));
   if (!rows.length) return html`<p class="ep-meta"><b>Import data are not available yet.</b> The Census Bureau's trade API now requires a (free) key; the chart will appear after the next monthly run once the key is added.</p>`;
   // three-month rolling sums smooth the lumpy month-to-month shipments
