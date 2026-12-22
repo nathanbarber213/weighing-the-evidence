@@ -205,17 +205,20 @@ The presets come from the CDC estimates above. They count vaccinated and unvacci
 
 ```{ojs}
 forest = q => {
-  const rows = evidence.filter(d => d.question === q).map(d => ({...d, label: `${d.outcome} (${d.population})`}));
+  const rows = evidence.filter(d => d.question === q).map(d => ({...d, label: `${d.outcome} (${d.population})`,
+    kind: d.design.startsWith("Randomized") ? "Randomized trials" : "Observational studies"}));
   return html`<div class="forest"><h4>${q}</h4>${Plot.plot({
-    width: Math.min(width, 820), height: (width < 600 ? 50 : 34) * rows.length + 46, marginLeft: width < 600 ? 12 : 400, marginRight: 40, marginTop: width < 600 ? 18 : 8,
-    x: {label: "Lower risk, vaccinated vs. unvaccinated (%) →", domain: [-25, 75], grid: true},
+    width: Math.min(width, 820), height: (width < 600 ? 50 : 34) * rows.length + 64, marginLeft: width < 600 ? 12 : 400, marginRight: 40, marginTop: width < 600 ? 34 : 26,
+    x: {label: "Reduction in risk with the vaccine (%; 0 = no difference)", labelAnchor: "center", labelArrow: "none", domain: [-25, 75], grid: true, tickFormat: d => d === 0 ? "0" : `${d > 0 ? "" : "−"}${Math.abs(d)}%`},
     y: {label: null, domain: rows.map(d => d.label), axis: width < 600 ? null : "left"},
-    color: {domain: ["Randomized trials", "Randomized trial + model", "Observational"], range: ["#2a78d6", "#1b9e77", "#eb6834"]},
+    color: {domain: ["Randomized trials", "Observational studies"], range: ["#2a78d6", "#eb6834"]},
     marks: [
       width < 600 ? Plot.text(rows, {x: -25, y: "label", text: "label", textAnchor: "start", dy: -16, fontSize: 11, fill: "currentColor", lineWidth: 40}) : null,
       Plot.ruleX([0], {stroke: "#52514e"}),
-      Plot.ruleY(rows.filter(d => d.lo != null), {y: "label", x1: "lo", x2: "hi", stroke: "design", strokeWidth: 2.5}),
-      Plot.dot(rows, {y: "label", x: "reduction", fill: "design", r: 5.5, symbol: d => d.design === "Observational" ? "square" : "circle"}),
+      Plot.text([0], {x: 0, frameAnchor: "top", dy: -14, dx: -6, textAnchor: "end", fontSize: 11, fill: "#6b6a65", text: () => width < 600 ? "← Worse" : "← Worse with vaccine"}),
+      Plot.text([0], {x: 0, frameAnchor: "top", dy: -14, dx: 6, textAnchor: "start", fontSize: 11, fill: "#6b6a65", text: () => width < 600 ? "Better →" : "Better with vaccine →"}),
+      Plot.ruleY(rows.filter(d => d.lo != null), {y: "label", x1: "lo", x2: "hi", stroke: "kind", strokeWidth: 2.5}),
+      Plot.dot(rows, {y: "label", x: "reduction", fill: "kind", r: 5.5, symbol: d => d.kind === "Observational studies" ? "square" : "circle"}),
       Plot.text(rows, {y: "label", x: d => d.hi ?? d.reduction, text: d => `${d.reduction}%`, dx: 9, textAnchor: "start", fill: "#52514e"}),
       Plot.tip(rows, Plot.pointerY({y: "label", x: "reduction",
         title: d => `${d.outcome}\n${d.population} · ${d.design}\n${d.reduction}% lower${d.lo != null ? ` (95% range ${d.lo} to ${d.hi})` : " (no range reported)"}${d.risk_unvax != null ? `\nRisk if unvaccinated ${d.risk_unvax}%${d.risk_vax != null ? `, vaccinated ${d.risk_vax}%` : ""}` : ""}\n${d.source}`}))
@@ -225,11 +228,11 @@ forest = q => {
 ```
 
 ```{ojs}
-html`${Plot.legend({color: {domain: ["Randomized trials", "Randomized trial + model", "Observational"], range: ["#2a78d6", "#1b9e77", "#eb6834"]}})}
+html`${Plot.legend({color: {domain: ["Randomized trials", "Observational studies"], range: ["#2a78d6", "#eb6834"]}})}
 ${[...new Set(evidence.map(d => d.question))].map(forest)}`
 ```
 
-Lines show 95% ranges. A range that crosses zero means the study couldn't rule out no effect.
+Each dot is the percentage reduction in risk among vaccinated people compared with unvaccinated people, so values further to the right indicate greater protection, zero indicates no difference, and negative values would indicate higher risk among the vaccinated. The horizontal lines show 95% confidence intervals; where an interval crosses zero, the study could not exclude the possibility that the vaccine had no effect on that outcome.
 
 **Will it keep me from getting sick?** Partly. In randomized trials of healthy adults, lab-confirmed flu over a season fell from 2.3% to 0.9%, so about 71 people needed a shot to prevent one case. Flu-like illness from all causes fell much less, from 21.5% to 18.1%, because most winter colds aren't flu. This is the evidence with the least room for bias.
 
