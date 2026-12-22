@@ -25,7 +25,7 @@ MCS_LABELS = ["LITHIUM", "COBALT", "NICKEL", "GRAPHITE (NATURAL)", "MANGANESE", 
 SCIENCEBASE = {"mcs2026": "69837e43b66b01367d7ec7c7", "mcs2026_salient": "69837ec8b66b01367d7ec7d9",
                "mcs2025_world": "6798fd34d34ea8c18376e8ee"}
 FRED = ["PCOPPUSDM", "PALUMUSDM", "PNICKUSDM", "PZINCUSDM", "PTINUSDM", "PLEADUSDM", "PIORECRUSDM", "PURANUSDM",
-        "PCOBAUSDM", "PLITHUSDM", "PMOLYUSDM", "CPIAUCNS", "INDPRO", "PALLFNFINDEXM", "PMETAINDEXM"]
+        "CPIAUCNS", "INDPRO", "PALLFNFINDEXM", "PMETAINDEXM"]
 
 class _Log(list):
     # print each line as it is logged, so a slow step shows up in the run log
