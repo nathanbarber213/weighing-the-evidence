@@ -28,3 +28,4 @@ zinc,Zinc,metric tons (t) zinc content,world production,World Bank Zinc price,20
 iron-ore,Iron ore,metric tons (t) gross weight,world production,"World Bank Iron ore, cfr spot price",2021.0,2021.0
 iron-and-steel,Steel,metric tons (t),world production,"Producer price index, steel mill products (1982=100)",,2021.0
 cement,Cement,metric tons (t) gross weight,world production,"Price, average mill unit value, dollars per metric ton",2021.0,2021.0
+uranium,Uranium,metric tons U3O8 (price only),,IMF uranium spot price,,
