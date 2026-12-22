@@ -1,6 +1,6 @@
 ---
 title: "Raw Materials of New Energy"
-subtitle: "Mineral prices and world production since 1900 as a long-run read on batteries, fusion and fission, solar and wind, the grid and chips"
+subtitle: "Mineral prices and world production since 1900 as a long-run read on batteries, nuclear technology, solar and wind, the grid, and chips"
 description: "Real prices and world production for 30 minerals since 1900, linked to the batteries, reactors, solar panels, wind turbines, grids and chips that use them, with an industrial baseline for comparison."
 categories: [Energy]
 date: 2026-12-20
