@@ -1,7 +1,11 @@
 {
- "refreshed_at": "2026-12-15T22:43:00Z",
- "sources": ["Yahoo Finance daily prices", "FRED (first-published values)", "EIA retail electricity sales"],
- "note": "Seeded from the earlier Claude dashboard (close of Dec 15, 2026). History charts appear after the first pipeline run.",
- "latest_close": "2026-12-15",
+ "refreshed_at": "2026-12-22T13:45:12Z",
+ "sources": [
+  "Yahoo Finance daily prices",
+  "FRED (first-published values via ALFRED)",
+  "EIA retail electricity sales"
+ ],
+ "note": "",
+ "latest_close": "2026-12-21",
  "tickers": 12
 }
