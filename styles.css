@@ -80,3 +80,22 @@ html, body { overflow-x: hidden; }
   .stat-tiles { grid-template-columns: 1fr; }
 }
 .parallel-card, .mineral-card { overflow-x: auto; }
+
+/* ANE page: unproven theories */
+.theory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin:10px 0 18px}
+.theory-card{border:1px solid #dcdad3;border-radius:10px;padding:14px 16px;background:#fff;font-size:.92rem;line-height:1.45}
+.theory-card h4{margin:6px 0 6px;font-size:1.05rem}
+.theory-card p{margin:0 0 8px}
+.theory-claim{color:#33332f}
+.theory-by{color:#5b5a55;font-size:.86rem}
+.theory-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.theory-two>div{background:#f6f5f1;border-radius:8px;padding:8px 10px}
+.theory-two b{font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:#5b5a55}
+.theory-two p{margin:4px 0 0;font-size:.88rem}
+.theory-rel,.theory-src{font-size:.82rem;color:#6b6a65;margin:4px 0 0}
+.theory-status{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff}
+.th-s0{background:#1f7a5c}.th-s1{background:#2a78d6}.th-s2{background:#b7791f}.th-s3{background:#9a6a6a}.th-s4{background:#7a7a75}
+body.quarto-dark .theory-card{background:#25282d;border-color:#3d4148}
+body.quarto-dark .theory-two>div{background:#2e3137}
+body.quarto-dark .theory-claim{color:#e3e3e0}
+@media (max-width:560px){.theory-two{grid-template-columns:1fr}.theory-grid{grid-template-columns:1fr}}

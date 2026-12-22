@@ -17,7 +17,8 @@ import sys; sys.path.insert(0, "../..")
 from site_helpers import load, refreshed
 from IPython.display import Markdown
 ojs_define(texts=load("texts.csv"), dat=load("datings.csv"), par=load("parallels.csv"),
-           el=load("elements.csv"), ord=load("order.csv"), dirs=load("directions.csv"))
+           el=load("elements.csv"), ord=load("order.csv"), dirs=load("directions.csv"),
+           theories=load("theories.csv"))
 Markdown(refreshed())
 ```
 
@@ -231,6 +232,31 @@ viewof pick = Inputs.select(par.map(d => d.id), {label: "Parallel", value: "floo
 
 Element descriptions are paraphrased summaries, not translations. References give tablet or chapter and line numbers so you can read the full passages; line numbers for Gilgamesh follow Andrew George's edition.
 
+### Intriguing but unproven theories
+
+The parallels above are ones most scholars accept as real, even when they disagree about direction. These are bolder ideas about how traditions met: some are taken seriously and still argued over, others are widely doubted. Each card gives who proposed it, the best case for it and the main objections. The label is a rough reading of where scholars stand, not a verdict.
+
+```{ojs}
+STATUSES = ["Widely held, still debated", "Debated", "Speculative", "Doubted by most", "Largely rejected"]
+viewof thStatus = Inputs.checkbox(STATUSES, {label: "Show", value: STATUSES})
+```
+
+```{ojs}
+statusClass = s => "th-s" + STATUSES.indexOf(s)
+html`<div class="theory-grid">${theories.filter(t => thStatus.includes(t.status)).map(t => html`<div class="theory-card">
+  <div class="theory-head"><span class="theory-status ${statusClass(t.status)}">${t.status}</span></div>
+  <h4>${t.title}</h4>
+  <p class="theory-claim">${t.claim}</p>
+  <p class="theory-by"><b>Proposed by:</b> ${t.proposed_by}</p>
+  <div class="theory-two">
+    <div><b>Case for</b><p>${t.case_for}</p></div>
+    <div><b>Case against</b><p>${t.case_against}</p></div>
+  </div>
+  ${t.related_title ? html`<p class="theory-rel">Related parallel above: <a href="#side-by-side">${t.related_title}</a></p>` : ""}
+  <p class="theory-src">Sources: ${t.sources.split(" | ").map((u, i) => html`<a href=${u} target="_blank" rel="noopener">${new URL(u).hostname.replace(/^www\./, "")}</a>${i < t.sources.split(" | ").length - 1 ? " · " : ""}`)}</p>
+</div>`)}</div>`
+```
+
 ### All texts
 
 ```{ojs}
@@ -242,7 +268,7 @@ Inputs.table(texts, {
 })
 ```
 
-Downloads: [texts.csv](data/texts.csv) · [datings.csv](data/datings.csv) · [parallels.csv](data/parallels.csv) · [elements.csv](data/elements.csv) · [order.csv](data/order.csv)
+Downloads: [theories.csv](data/theories.csv) · [texts.csv](data/texts.csv) · [datings.csv](data/datings.csv) · [parallels.csv](data/parallels.csv) · [elements.csv](data/elements.csv) · [order.csv](data/order.csv)
 
 ## How the strength scores work
 

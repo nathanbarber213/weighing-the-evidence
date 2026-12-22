@@ -86,8 +86,17 @@ def main():
     texts["links"] = texts.id.map(deg).fillna(0).astype(int)
     span = dat[dat.camp != "Still copied"].groupby("text_id").agg(earliest=("from_year", "min"), latest=("to_year", "max"))
     texts = texts.join(span, on="id")
+    # unproven theories of contact between traditions: hand-curated, each with a case for and against
+    th = pd.read_csv(source_dir(NAME) / "theories.csv")
+    STATUS = ["Widely held, still debated", "Debated", "Speculative", "Doubted by most", "Largely rejected"]
+    assert th.status.isin(STATUS).all(), set(th.status) - set(STATUS)
+    assert th.related.fillna("").isin(["", *par.id]).all(), "theory links to an unknown parallel"
+    assert th.sources.str.startswith("http").all()
+    th["status_rank"] = th.status.map(STATUS.index)
+    th["related_title"] = th.related.map(par.set_index("id").title)
+    th = th.sort_values(["status_rank", "title"])
     for df, f in [(texts, "texts.csv"), (dat, "datings.csv"), (par, "parallels.csv"), (el, "elements.csv"),
-                  (order(par, dat), "order.csv"), (dirs, "directions.csv")]:
+                  (order(par, dat), "order.csv"), (dirs, "directions.csv"), (th, "theories.csv")]:
         write_csv(df, NAME, f)
     record_refresh(NAME, ["Hand-curated texts, dates and parallels with a source link on every row (sources/*.csv)"],
                    note=f"{len(texts)} texts, {len(par)} parallels, {len(el)} compared elements.")
