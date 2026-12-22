@@ -49,11 +49,18 @@ def get(url, dest, **kw):
         time.sleep(3 * (i + 1))
     log.append(f"FAIL  {dest.relative_to(RAW)}  {err}  <- {url.split('api_key=')[0]}")
 
-def main():
-    only = set(sys.argv[1:])
+# USGS releases (DS140 workbooks, Mineral Commodity Summaries) are fixed once published, so files already in
+# raw/ are reused; set FULL_REFRESH=1 to download them again. ScienceBase can be very slow.
+FULL = os.environ.get("FULL_REFRESH") == "1"
+have = lambda folder, n=1: not FULL and folder.is_dir() and len([f for f in folder.iterdir() if f.is_file()]) >= n
+
+
+def usgs(only=()):
     for m in ([] if "mcs-only" in only else DS140):
         # the usgs.gov media page links to the workbook on S3
         dest = RAW / "ds140" / f"{m}.xlsx"
+        if dest.exists() and not FULL:
+            log.append(f"keep  ds140/{m}.xlsx (already downloaded)"); continue
         try:
             page = requests.get(f"https://www.usgs.gov/media/files/{m}-historical-statistics-data-series-140", headers=UA, timeout=60).text
             link = re.search(r'href="(https://[^"]+?\.xlsx)"', page)
@@ -63,6 +70,8 @@ def main():
             log.append(f"FAIL  ds140/{m}: {e!r}"[:200])
         time.sleep(0.5)
     for tag, item in SCIENCEBASE.items():
+        if have(RAW / "mcs" / tag):
+            log.append(f"keep  mcs/{tag} (already downloaded)"); continue
         try:
             j = requests.get(f"https://www.sciencebase.gov/catalog/item/{item}?format=json", headers=UA, timeout=60).json()
             files = j.get("files", []) + [f for a in j.get("facets", []) for f in a.get("files", [])]
@@ -80,6 +89,8 @@ def main():
     # per-mineral MCS 2022 and 2024 releases (salient statistics and world production) bridge the years
     # between the end of each DS140 workbook and the latest summaries
     for year in (2022, 2024):
+        if have(RAW / "mcs" / f"mcs{year}", 2 * len(MCS_LABELS)):
+            log.append(f"keep  mcs/mcs{year} (already downloaded)"); continue
         for label in MCS_LABELS:
             title = f"Mineral Commodity Summaries {year} - {label} Data Release"
             try:
@@ -95,6 +106,9 @@ def main():
                 log.append(f"FAIL  mcs{year} {label}: {e!r}"[:200])
             time.sleep(0.3)
 
+
+def live():
+    """Sources that update monthly or more often: FRED, BLS CPI, World Bank."""
     key = os.environ.get("FRED_API_KEY")
     if key:
         for s in FRED:
@@ -124,6 +138,11 @@ def main():
         else: log.append("FAIL  worldbank: link not found on commodity-markets page")
     except Exception as e:
         log.append(f"FAIL  worldbank: {e!r}"[:200])
+
+
+def main():
+    live()
+    usgs(set(sys.argv[1:]))
     (RAW / "fetch_log.txt").write_text("\n".join(log) + "\n")
     print("\n".join(log))
     print(sum(l.startswith("ok") for l in log), "ok,", sum(l.startswith("FAIL") for l in log), "failed")
