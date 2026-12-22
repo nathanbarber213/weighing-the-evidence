@@ -1,7 +1,7 @@
 ---
 title: "Raw Materials of New Energy"
-subtitle: "Mineral prices and world production since 1900 as a long-run read on batteries, fusion and fission, the grid and chips"
-description: "Real prices and world production for 30 minerals since 1900, linked to the batteries, reactors, grids and chips that use them, with an industrial baseline for comparison."
+subtitle: "Mineral prices and world production since 1900 as a long-run read on batteries, fusion and fission, solar and wind, the grid and chips"
+description: "Real prices and world production for 30 minerals since 1900, linked to the batteries, reactors, solar panels, wind turbines, grids and chips that use them, with an industrial baseline for comparison."
 categories: [Energy]
 date: 2026-12-20
 include-after-body: mineral-margin.html
@@ -22,14 +22,15 @@ Markdown(refreshed())
 ```
 
 ```{ojs}
-GROUPS = ["Batteries and storage", "Fusion and fission", "Grid, solar and wind", "Chips and data centers", "Industry baseline"]
-GCOL = ({"Batteries and storage": "#257de0", "Fusion and fission": "#f47230", "Grid, solar and wind": "#00b894",
+GROUPS = ["Batteries and storage", "Fusion and fission", "Grid and transmission", "Solar and wind", "Chips and data centers", "Industry baseline"]
+GCOL = ({"Batteries and storage": "#257de0", "Fusion and fission": "#f47230", "Grid and transmission": "#7b5ea7",
+         "Solar and wind": "#00b894",
          "Chips and data centers": "#d99500", "Industry baseline": "#8a8a85"})
 pct0 = d3.format(".0%"); sp0 = d3.format("+.0%"); sp1 = d3.format("+.1%")
 money = v => v == null ? "–" : v >= 1e6 ? "$" + d3.format(",.2~f")(v / 1e6) + "M" : "$" + d3.format(",.0f")(v)
 tons = v => v == null ? "–" : v >= 1e9 ? d3.format(".2~f")(v / 1e9) + " bn t" : v >= 1e6 ? d3.format(".3~f")(v / 1e6) + " Mt" : v >= 1e3 ? d3.format(".3~f")(v / 1e3) + " kt" : d3.format(".3~f")(v) + " t"
 nameOf = new Map([["uranium", "Uranium"], ...meta.map(d => [d.mineral, d.name])])
-SHORT = ({"Batteries and storage": "Batteries", "Fusion and fission": "Fusion/fission", "Grid, solar and wind": "Grid/solar/wind",
+SHORT = ({"Batteries and storage": "Batteries", "Fusion and fission": "Fusion/fission", "Grid and transmission": "Grid", "Solar and wind": "Solar/wind",
           "Chips and data centers": "Chips", "Industry baseline": "Industry"})
 groupsOf = id => [...new Set(tmap.filter(t => t.mineral === id).map(t => t.group))]
 ```
@@ -65,7 +66,7 @@ Each dot links a mineral to a technology group; bigger dots mean the mineral is 
   const rows = tmap.filter(t => show.includes(t.group));
   const mins = [...new Set(GROUPS.flatMap(g => rows.filter(r => r.group === g).sort((a, b) => b.weight - a.weight).map(r => r.mineral)))];
   return Plot.plot({
-    width: Math.min(width, 900), height: 40 + mins.length * 19, marginLeft: width < 600 ? 100 : 130, marginTop: width < 600 ? 80 : 70,
+    width: Math.min(width, 900), height: 40 + mins.length * 19, marginLeft: width < 600 ? 100 : 130, marginTop: width < 600 ? 80 : 70, marginRight: width < 600 ? 30 : 70,
     x: {domain: GROUPS.filter(g => show.includes(g)), axis: "top", label: null, tickRotate: width < 600 ? -45 : -18, tickFormat: g => width < 600 ? SHORT[g] : g},
     y: {domain: mins, label: null, tickFormat: id => nameOf.get(id) ?? id},
     r: {domain: [1, 3], range: [4, 9]},
@@ -82,6 +83,10 @@ Each dot links a mineral to a technology group; bigger dots mean the mineral is 
 ### Is the technology growing? World production by group
 
 Each line is the geometric average of its minerals' world production, indexed so that 2000–04 = 100, on a log scale (equal steps are equal percentage changes). A group's line starts once at least 60% of its main minerals have data. Minerals only lightly used by a group (dot size 1 above) are left out of its average.
+
+*Reading the index:* "2000–04 = 100" means each line is scaled so that its average over 2000 to 2004 equals 100. A value of 250 means 2.5 times that early-2000s level, and 80 means 20% below it. This puts minerals measured in tons, kilograms or cubic meters on one comparable scale, and the five-year base smooths out any single odd year.
+
+*Grid vs. solar and wind:* the grid line uses copper, aluminum and steel, which are also in the industry baseline, so the two lines move together. The gap between them is the grid story: whether power networks are pulling these bulk metals faster than ordinary industry. Solar and wind carry the more distinctive minerals: silicon, silver and rare earths.
 
 ```{ojs}
 groupChart = (measure, ylabel) => {
@@ -282,5 +287,5 @@ print(quiz([
        options=r_opts, answer=r_ans, target="Every mineral at a glance",
        explain=f"{s.loc[riser,'name']}: up about {s.loc[riser,'price_vs_2015']*100:.0f}% after inflation. Its role here: {riser_use}."),
 ], title="Test your instincts first?",
-   intro="Five quick guesses about the minerals behind batteries, reactors, the grid and chips. Each answer comes from this page's data."))
+   intro="Five quick guesses about the minerals behind batteries, reactors, solar and wind, the grid and chips. Each answer comes from this page's data."))
 ```

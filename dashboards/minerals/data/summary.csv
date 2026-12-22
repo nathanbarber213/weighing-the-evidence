@@ -11,21 +11,21 @@ niobium,Niobium,Fusion and fission,36932.67686,2000,0.0,,0.75676,112000.0,2025.0
 helium,Helium,Chips and data centers|Fusion and fission,40487.69388,2022,1.06237,0.33987,0.64706,26900.0,2022.0,-0.00918,0.02825,1938,1935.0,United States,0.42632
 hafnium,Hafnium,Fusion and fission,3386687.48162,2025,8.68797,3.11216,0.95522,1600000.0,2023.0,,,1959,2020.0,,
 zirconium,Zirconium,Fusion and fission,1277.05005,2025,0.8216,-0.08723,0.76852,1200000.0,2025.0,-0.02207,0.02486,1918,1944.0,Australia,0.33333
-rare-earths,Rare earths,"Chips and data centers|Fusion and fission|Grid, solar and wind",3851.47838,2025,-0.68083,-0.80881,0.10577,390000.0,2025.0,0.11699,0.02797,1922,1900.0,China,0.69231
-copper,Copper,"Batteries and storage|Chips and data centers|Grid, solar and wind|Industry baseline",10181.49808,2025,1.80172,0.32865,0.79365,23000000.0,2025.0,0.01769,0.03342,1900,1900.0,Chile,0.23043
-aluminum,Aluminum,"Batteries and storage|Chips and data centers|Grid, solar and wind|Industry baseline",3254.99424,2025,0.06328,0.22992,0.19048,74000000.0,2025.0,0.02502,0.05529,1900,1900.0,China,0.60811
-silver,Silver,"Grid, solar and wind",1282886.39888,2025,3.27342,0.86655,0.96032,26000.0,2025.0,-0.00595,0.0313,1900,1900.0,Mexico,0.24231
-silicon,Silicon,"Chips and data centers|Grid, solar and wind",2796.16207,2025,0.3109,-0.18163,0.26214,12779291.55313,2025.0,0.05061,0.04722,1923,1964.0,China,0.7
-tellurium,Tellurium,"Grid, solar and wind",118010.43521,2025,0.83288,0.12739,0.65138,1000.0,2025.0,0.09299,0.04361,1917,1930.0,China,0.8
+rare-earths,Rare earths,Chips and data centers|Fusion and fission|Solar and wind,3851.47838,2025,-0.68083,-0.80881,0.10577,390000.0,2025.0,0.11699,0.02797,1922,1900.0,China,0.69231
+copper,Copper,Batteries and storage|Chips and data centers|Grid and transmission|Industry baseline|Solar and wind,10181.49808,2025,1.80172,0.32865,0.79365,23000000.0,2025.0,0.01769,0.03342,1900,1900.0,Chile,0.23043
+aluminum,Aluminum,Batteries and storage|Chips and data centers|Grid and transmission|Industry baseline|Solar and wind,3254.99424,2025,0.06328,0.22992,0.19048,74000000.0,2025.0,0.02502,0.05529,1900,1900.0,China,0.60811
+silver,Silver,Solar and wind,1282886.39888,2025,3.27342,0.86655,0.96032,26000.0,2025.0,-0.00595,0.0313,1900,1900.0,Mexico,0.24231
+silicon,Silicon,Chips and data centers|Solar and wind,2796.16207,2025,0.3109,-0.18163,0.26214,12779291.55313,2025.0,0.05061,0.04722,1923,1964.0,China,0.7
+tellurium,Tellurium,Solar and wind,118010.43521,2025,0.83288,0.12739,0.65138,1000.0,2025.0,0.09299,0.04361,1917,1930.0,China,0.8
 gallium,Gallium,Chips and data centers,715099.49951,2025,-0.40252,0.66089,0.13253,900.0,2025.0,0.06644,0.10739,1943,1973.0,China,1.0
 germanium,Germanium,Chips and data centers,4113516.92834,2025,0.76507,0.69332,0.81481,140.0,2021.0,0.01724,0.01962,1945,1957.0,,
-indium,Indium,"Chips and data centers|Grid, solar and wind",369336.75859,2025,0.05059,-0.47764,0.14444,1100.0,2025.0,0.02832,0.06435,1936,1972.0,China,0.69091
+indium,Indium,Chips and data centers|Solar and wind,369336.75859,2025,0.05059,-0.47764,0.14444,1100.0,2025.0,0.02832,0.06435,1936,1972.0,China,0.69091
 tantalum,Tantalum,Chips and data centers|Fusion and fission,244724.48953,2025,-0.77834,-0.23512,0.59677,2500.0,2025.0,0.0418,0.07927,1964,1969.0,Congo (Kinshasa),0.52
-molybdenum,Molybdenum,"Grid, solar and wind",52952.74019,2025,4.03028,1.57802,0.85965,260000.0,2025.0,-0.01052,0.03841,1912,1900.0,China,0.37308
-chromium,Chromium,"Grid, solar and wind",4153.90462,2025,1.91711,0.43077,0.96032,15701670.64439,2025.0,0.03253,0.04723,1900,1900.0,South Africa,0.45098
+molybdenum,Molybdenum,Solar and wind,52952.74019,2025,4.03028,1.57802,0.85965,260000.0,2025.0,-0.01052,0.03841,1912,1900.0,China,0.37308
+chromium,Chromium,Solar and wind,4153.90462,2025,1.91711,0.43077,0.96032,15701670.64439,2025.0,0.03253,0.04723,1900,1900.0,South Africa,0.45098
 tin,Tin,Chips and data centers,36713.6311,2025,1.4048,0.61644,0.83333,290000.0,2025.0,-0.00568,0.0214,1900,1905.0,China,0.24483
-zinc,Zinc,"Grid, solar and wind|Industry baseline",3445.74214,2025,0.50403,0.20322,0.65079,13000000.0,2025.0,-0.00228,0.03059,1900,1900.0,China,0.31538
+zinc,Zinc,Grid and transmission|Industry baseline|Solar and wind,3445.74214,2025,0.50403,0.20322,0.65079,13000000.0,2025.0,-0.00228,0.03059,1900,1900.0,China,0.31538
 iron-ore,Iron ore,Industry baseline,87.84045,2025,0.83709,-0.20351,0.5873,2600000000.0,2025.0,0.00931,0.04306,1900,1904.0,Australia,0.37692
-iron-and-steel,Steel,"Grid, solar and wind|Industry baseline",1366.70654,2010,0.9493,,0.82883,1300000000.0,2025.0,-0.02116,0.0388,1900,1943.0,China,0.63846
+iron-and-steel,Steel,Grid and transmission|Industry baseline|Solar and wind,1366.70654,2010,0.9493,,0.82883,1300000000.0,2025.0,-0.02116,0.0388,1900,1943.0,China,0.63846
 cement,Cement,Industry baseline,157.89497,2025,0.07455,0.09067,0.29365,3800000000.0,2025.0,-0.0066,0.05301,1900,1926.0,China,0.44737
 uranium,Uranium,Fusion and fission,129554.50255,2025,2.79404,0.17515,0.73529,,,,,1992,,,
