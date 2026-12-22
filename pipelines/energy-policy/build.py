@@ -157,7 +157,7 @@ def imports():
         add(f"{prod}_china", tech, "supply", pd.DataFrame({"date": t.index, "value": (100 * ch / t).round(1).values}),
             f"{label}: share from China", "% of import value", "monthly",
             "U.S. Census Bureau international trade API", "China including Hong Kong and Macau.")
-        if prod.startswith("pv"):
+        if prod == "pv_modules":
             se = c[(c["product"] == prod) & (c["group"] == GROUPS_KEY_SEA)].groupby("date")["value"].sum().reindex(t.index, fill_value=0)
             add(f"{prod}_sea", tech, "supply", pd.DataFrame({"date": t.index, "value": (100 * se / t).round(1).values}),
                 f"{label}: share from Cambodia, Malaysia, Thailand and Vietnam", "% of import value", "monthly",

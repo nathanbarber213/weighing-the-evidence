@@ -1,5 +1,5 @@
 {
- "refreshed_at": "2026-12-22T19:43:23Z",
+ "refreshed_at": "2026-12-22T19:46:37Z",
  "sources": [
   "EIA API v2",
   "U.S. Census international trade API",
@@ -8,6 +8,6 @@
  ],
  "note": "EIA and Census series refresh monthly; policy events and hand tables are edited by hand.",
  "inventory_month": "2026-09",
- "series": 17,
+ "series": 16,
  "events": 36
 }
