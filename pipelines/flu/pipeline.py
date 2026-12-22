@@ -41,7 +41,43 @@ def seasons():
             hist.append(r.actual)
     s["baseline_forecast"] = fc
     s["miss"] = (s.actual - s.baseline_forecast).round(1)
+    # Estimate for the upcoming season, reproducible from the rows above: the central value is the
+    # four-season average (the rule with the smallest past error in a backtest of simple rules), and
+    # the range is that average plus the 10th and 90th percentiles of its own past misses.
+    misses = s.miss.dropna()
+    lo_q, hi_q = misses.quantile([0.1, 0.9])
+    up = s.forecast
+    s.loc[up, "ve"] = s.loc[up, "baseline_forecast"]
+    s.loc[up, "ve_lo"] = (s.loc[up, "baseline_forecast"] + lo_q).round(0)
+    s.loc[up, "ve_hi"] = (s.loc[up, "baseline_forecast"] + hi_q).round(0)
+    s.attrs["estimate"] = {"n_misses": int(len(misses)), "mae": round(float(misses.abs().mean()), 1),
+                           "q10": round(float(lo_q), 1), "q90": round(float(hi_q), 1)}
     return s.iloc[SEEDS:].reset_index(drop=True)
+
+
+def backtest():
+    """Compare simple pre-season rules on every past season, using only earlier seasons.
+    The rule used for the estimate (four-season average) is the one with the smallest mean absolute error."""
+    s = pd.read_csv(source_dir("flu") / "seasons.csv")
+    s = s[s.forecast.ne("yes")]
+    actual = s.ve.fillna((s.ve_lo + s.ve_hi) / 2).tolist()
+    rules = {"Four-season average": lambda h: np.mean(h[-4:]),
+             "Mean of all earlier seasons": np.mean,
+             "Eight-season average": lambda h: np.mean(h[-8:]),
+             "Eight-season median": lambda h: np.median(h[-8:]),
+             "Exponentially weighted (alpha 0.3)": lambda h: pd.Series(h).ewm(alpha=0.3).mean().iloc[-1],
+             "Exponentially weighted (alpha 0.15)": lambda h: pd.Series(h).ewm(alpha=0.15).mean().iloc[-1]}
+    hist, err = [], {k: [] for k in rules}
+    for i, a in enumerate(actual):
+        if np.isnan(a):
+            continue
+        if i >= SEEDS:
+            for k, f in rules.items():
+                err[k].append(a - f(hist))
+        hist.append(a)
+    out = pd.DataFrame([{"rule": k, "seasons": len(e), "mean_abs_error": round(float(np.mean(np.abs(e))), 1),
+                         "mean_error": round(float(np.mean(e)), 1)} for k, e in err.items()])
+    return out.sort_values("mean_abs_error").reset_index(drop=True)
 
 
 def mmwr_week_start(year: int, week: int) -> date:
@@ -136,6 +172,7 @@ def burden() -> tuple[pd.DataFrame, str]:
 
 def main():
     write_csv(seasons(), NAME, "seasons.csv")
+    write_csv(backtest(), NAME, "forecast_backtest.csv")
     write_csv(pd.read_csv(source_dir("flu") / "evidence.csv"), NAME, "evidence.csv")
     b, note = burden()
     write_csv(b, NAME, "burden.csv")

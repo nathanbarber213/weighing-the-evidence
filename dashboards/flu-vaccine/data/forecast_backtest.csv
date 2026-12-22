@@ -1,0 +1,7 @@
+rule,seasons,mean_abs_error,mean_error
+Four-season average,11,7.9,-2.0
+Exponentially weighted (alpha 0.3),11,8.4,-2.5
+Exponentially weighted (alpha 0.15),11,8.5,-3.6
+Mean of all earlier seasons,11,8.9,-5.4
+Eight-season average,11,9.2,-3.8
+Eight-season median,11,9.9,-5.0

@@ -11,4 +11,4 @@ season,ve,ve_lo,ve_hi,partial,forecast,verified,note,actual,baseline_forecast,mi
 2023–24,,25.0,67.0,False,False,no,"Interim. Children 59–67%, adults 18–64 25–52% (outpatient). Hospitalization: children 52–61%, adults 40–49%.",46.0,38.8,7.2
 2024–25,,32.0,60.0,False,False,no,"Children 32–60%, adults 36–54% (outpatient). Hospitalization: children 63–78%, adults 41–55%.",46.0,43.0,3.0
 2025–26,35.0,22.0,40.0,False,False,no,"Interim. ~35% vs ER/urgent care, ~27% vs hospitalization. Adults ~22–34%; Canada ~40% vs H3N2. Vaccine mismatched to H3N2 subclade K.",35.0,44.8,-9.8
-2026–27,45.0,40.0,55.0,False,True,,Forecast (author's estimate). Updated H3N2 strain should match better; drift could still pull it to 25–35%.,,44.5,
+2026–27,44.5,35.0,52.0,False,True,,"Estimate computed by the pipeline: four-season average, with a range from its past misses.",,44.5,

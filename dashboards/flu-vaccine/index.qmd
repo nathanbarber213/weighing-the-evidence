@@ -37,7 +37,7 @@ html`<div class="stat-tiles">
   ${tile("Typical effectiveness, 2014–22", `~${Math.round(avg)}%`, "Lower risk of doctor-visit flu vs. unvaccinated (CDC end-of-season average)")}
   ${tile("Effectiveness in good seasons", "50–60%", "2015–16, 2023–24, 2024–25, when the vaccine matched the main strain")}
   ${tile("Typical forecast miss", `±${Math.round(mae)} pts`, "How far a four-season average was from the measured VE")}
-  ${tile(`Estimate for ${fc.season}`, `${fc.ve_lo}–${fc.ve_hi}%`, `Effectiveness, central guess ~${fc.ve}%`)}
+  ${tile(`Estimate for ${fc.season}`, `${fc.ve_lo}–${fc.ve_hi}%`, `Effectiveness; central value ${fc.ve}%, from the four-season average`)}
 </div>`
 ```
 
@@ -53,7 +53,7 @@ veLegend = {
     ${sw(s(svg`<path d="M11 2 L17 13 L5 13 Z" fill="${C.child}"/>`), "Measured, children only")}
     ${sw(s(svg`<rect x="7" y="1" width="8" height="14" rx="4" fill="${C.range}" fill-opacity="0.22"/><line x1="5" x2="17" y1="8" y2="8" stroke="${C.range}" stroke-width="2"/>`), "Range across ages/outcomes (line = midpoint used)")}
     ${sw(s(svg`<line x1="1" x2="21" y1="8" y2="8" stroke="${C.forecast}" stroke-width="2" stroke-dasharray="4 3"/><rect x="8" y="5" width="6" height="6" fill="white" stroke="${C.forecast}" stroke-width="1.5"/>`), "Pre-season forecast (average of prior 4 seasons)")}
-    ${sw(s(svg`<path d="M11 1 L18 8 L11 15 L4 8 Z" fill="${C.estimate}"/>`), "My estimate for 2026–27 (shaded = range)")}
+    ${sw(s(svg`<path d="M11 1 L18 8 L11 15 L4 8 Z" fill="${C.estimate}"/>`), `Estimate for ${fc.season}: four-season average (shaded = range from past misses)`)}
   </div>`;
 }
 ```
@@ -76,14 +76,14 @@ Plot.plot({
     Plot.dot(past.filter(d => d.ve != null && d.partial), {x: "season", y: "ve", r: 7, symbol: "triangle", fill: C.child}),
     Plot.dot([fc], {x: "season", y: "ve", r: 7, symbol: "diamond", fill: C.estimate}),
     Plot.tip(seasons, Plot.pointerX({x: "season", y: d => d.actual ?? d.ve ?? 0,
-      title: d => [d.season, d.forecast ? `My estimate ~${d.ve}% (${d.ve_lo}–${d.ve_hi}%)` : d.actual == null ? "Not estimated" : `Effectiveness ${pct(d.actual)}${d.partial ? " (children only)" : d.ve == null ? " (midpoint of range)" : ""}`,
+      title: d => [d.season, d.forecast ? `Estimate ${d.ve}% (${d.ve_lo}–${d.ve_hi}%)` : d.actual == null ? "Not estimated" : `Effectiveness ${pct(d.actual)}${d.partial ? " (children only)" : d.ve == null ? " (midpoint of range)" : ""}`,
         d.baseline_forecast != null ? `Pre-season forecast ${d.baseline_forecast}%${d.miss != null ? ` (miss ${d.miss > 0 ? "+" : ""}${d.miss})` : ""}` : "",
         d.note].filter(Boolean).join("\n")}))
   ]
 })
 ```
 
-The forecast line is drawn through 2026–27 too, so you can compare the four-season average (44.5%) with my judgment-based estimate.
+The forecast line extends through 2026–27, where its value is also the central estimate for the coming season; the shaded band around it shows the range implied by the rule's past errors.
 
 ### How many people get flu each season
 
@@ -241,12 +241,20 @@ Lines show 95% ranges. A range that crosses zero means the study couldn't rule o
 
 ## Forecast for 2026–27
 
-My estimate is **moderate effectiveness, about 40–55% against outpatient flu (central guess ~45%)**, better than last season and around or slightly above the long-run average. It is a judgment, not a model output.
+```{ojs}
+//| echo: false
+q10 = d3.quantile(past.filter(d => d.miss != null).map(d => d.miss), 0.1)
+q90 = d3.quantile(past.filter(d => d.miss != null).map(d => d.miss), 0.9)
+nm = past.filter(d => d.miss != null).length
+html`<p>The estimate for ${fc.season} is <strong>${fc.ve}% effectiveness against outpatient flu, with a plausible range of ${fc.ve_lo}–${fc.ve_hi}%</strong>. It is produced by a fixed rule rather than by judgment, so anyone can reproduce it from the season table on this page. The central value is the average effectiveness of the four most recent measured seasons. This rule was chosen by testing several simple alternatives (the mean of all earlier seasons, an eight-season mean and median, and exponentially weighted averages) against every season since 2014–15, using only data available before each season began; the four-season average had the smallest typical error, about ${Math.round(mae)} percentage points, and the least tendency to overestimate. The range is taken from the rule's own record: across the ${nm} seasons it can be tested on, its miss fell between ${d3.format("+.1f")(q10)} and ${d3.format("+.1f")(q90)} points in eight cases out of ten, and those bounds are applied to this year's central value. Both the estimate and its range are recalculated automatically whenever a season's figure is added or corrected. The comparison of rules is published as <a href="data/forecast_backtest.csv">forecast_backtest.csv</a>.</p>`
+```
 
-- **Better H3N2 match.** Last season's vaccine missed H3N2 "subclade K", which pulled VE down to about 35%. In February 2026 the WHO updated the H3N2 component to an A/Darwin/1454/2025-like virus, chosen after subclade K spread. The H1N1 component was also updated (A/Missouri/11/2025-like).
-- **Southern Hemisphere hint.** Mid-season 2026 data from six Latin American and Caribbean countries show about 37% protection against hospitalization overall and about 45% against influenza B. Their vaccine was picked before subclade K had fully spread, so it is a weak guide.
-- **Biggest risk: drift.** If a new subclade escapes the updated strain, VE could fall back to 25–35%. If H1N1 or influenza B dominates, VE tends to come in higher, around 50–60%.
-- **When we'll know.** The CDC usually publishes interim VE in February or March.
+The rule deliberately ignores information that is known to matter but cannot yet be encoded consistently, and the following considerations may therefore move the outcome away from the estimate.
+
+- **Strain composition.** The 2025–26 vaccine was poorly matched to the H3N2 "subclade K" viruses that dominated that season. In February 2026 the WHO updated the H3N2 component to an A/Darwin/1454/2025-like virus and the H1N1 component to an A/Missouri/11/2025-like virus, which, other things being equal, should improve the match.
+- **Southern Hemisphere experience.** Mid-season 2026 estimates from six Latin American and Caribbean countries indicate about 37% protection against hospitalization overall and about 45% against influenza B. Their vaccine was selected before subclade K had spread widely, which limits its value as a guide to the Northern Hemisphere season.
+- **Subtype and drift.** Seasons dominated by H1N1 or influenza B have historically produced effectiveness in the 50–60% range, whereas the emergence of a new H3N2 subclade that escapes the updated strain could reduce it to 25–35%.
+- **Timing of evidence.** The CDC ordinarily publishes interim effectiveness estimates in February or March; once those appear they will replace the estimate on this page.
 
 ## Data sources
 
@@ -261,6 +269,7 @@ My estimate is **moderate effectiveness, about 40–55% against outpatient flu (
 
 - **What VE means here:** the reduction in risk of flu bad enough to see a doctor, vaccinated vs. unvaccinated, from test-negative studies.
 - **Baseline forecast:** each season's forecast is the average VE of the four seasons before it, seeded with 2010–11 to 2013–14 (60%, 47%, 49%, 52%). It uses only information available before the season.
+- **Estimate for the coming season:** the same four-season average, with a range formed by adding the 10th and 90th percentiles of the rule's past misses. Both are computed in `pipelines/flu/pipeline.py`, not entered by hand. Because the historical seasons from 2014–15 to 2021–22 have not yet been checked against the CDC's published table, the estimate inherits any errors they contain.
 - **Ranges:** where a season is reported only as a range across age groups or outcomes, the midpoint counts as the actual.
 
 ## Limitations and open questions
