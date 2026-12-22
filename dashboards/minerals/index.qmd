@@ -49,7 +49,10 @@ viewof show = Inputs.checkbox(GROUPS, {label: "Technology groups", value: GROUPS
   const up = s.filter(d => d.price_vs_2015 != null && d.price_year >= 2024).sort((a, b) => b.price_vs_2015 - a.price_vs_2015)[0];
   const conc = s.filter(d => d.top_share != null).sort((a, b) => b.top_share - a.top_share)[0];
   return html`<div class="stat-tiles">
-    ${tile("Minerals shown", s.length, `of ${summ.length} tracked`)}
+    ${tile("Minerals in your selection", s.length,
+      show.length === 0 ? "Tick a technology group above" :
+      show.length === GROUPS.length ? `All ${GROUPS.length} groups ticked above; untick some to narrow these tiles` :
+      `From the ${show.length} group${show.length > 1 ? "s" : ""} ticked above, of ${summ.length} tracked; the other tiles follow this selection`)}
     ${fast ? tile("Fastest-growing output", fast.name, `World production up ${pct0(fast.world_cagr_10)} a year over the last 10 years`) : ""}
     ${up ? tile("Biggest real price rise since 2015", up.name, `${sp0(up.price_vs_2015)} after inflation, ${up.price_year}`) : ""}
     ${conc ? tile("Most concentrated supply", conc.name, `${conc.top_country}: ${conc.top_share >= 0.995 ? "nearly all" : pct0(conc.top_share)} of reported world output`) : ""}
