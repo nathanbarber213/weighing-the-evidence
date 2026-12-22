@@ -27,7 +27,13 @@ SCIENCEBASE = {"mcs2026": "69837e43b66b01367d7ec7c7", "mcs2026_salient": "69837e
 FRED = ["PCOPPUSDM", "PALUMUSDM", "PNICKUSDM", "PZINCUSDM", "PTINUSDM", "PLEADUSDM", "PIORECRUSDM", "PURANUSDM",
         "PCOBAUSDM", "PLITHUSDM", "PMOLYUSDM", "CPIAUCNS", "INDPRO", "PALLFNFINDEXM", "PMETAINDEXM"]
 
-log = []
+class _Log(list):
+    # print each line as it is logged, so a slow step shows up in the run log
+    def append(self, line):
+        print(line, flush=True)
+        super().append(line)
+
+log = _Log()
 def get(url, dest, **kw):
     for i in range(2):
         try:
