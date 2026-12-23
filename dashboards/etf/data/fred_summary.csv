@@ -6,7 +6,7 @@ TLPWRCONS,Power construction spending,12,0,-0.0048,"URA, 1 mo",0,No edge,2026-10
 TLMFGCONS,Factory construction spending,12,1,0.0102,"URNM, 1 mo",0,"Isolated, likely chance",2026-10,-0.2125,-1.21
 HOUST,Housing starts,12,4,0.02,"URA, 6 mo",3,"Isolated, likely chance",2026-11,-0.0991,-0.5
 INDPRO,Industrial production,12,3,0.162,"COPX, 6 mo",7,"Not reliable: driven by 2020–21, reversed since 2022",2026-11,0.0049,0.19
-EIA_COM,Commercial electricity use (EIA),12,1,0.0386,"URNM, 6 mo",1,"Isolated, likely chance",2026-09,0.0949,2.58
-EIA_ALL,Total electricity use (EIA),12,1,0.0147,"CPER, 3 mo",0,"Isolated, likely chance",2026-09,0.0901,2.47
+EIA_COM,Commercial electricity use (EIA),12,1,0.0386,"URNM, 6 mo",1,"Isolated, likely chance",2026-10,0.0534,1.33
+EIA_ALL,Total electricity use (EIA),12,1,0.0147,"CPER, 3 mo",0,"Isolated, likely chance",2026-10,0.0303,0.71
 PCOPPUSDM,Copper price (IMF),12,1,0.0232,"URNM, 1 mo",0,"Isolated, likely chance",2026-11,-0.0853,-0.79
 PURANUSDM,Uranium price (IMF),12,1,0.0182,"COPX, 3 mo",4,"Isolated, likely chance",2026-11,0.0296,0.19
