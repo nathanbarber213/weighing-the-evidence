@@ -120,3 +120,72 @@ table.ep-ba { width:100%; font-size:.88rem; border-collapse:collapse; }
 table.ep-ba th, table.ep-ba td { padding:.35rem .5rem; border-bottom:1px solid rgba(128,128,128,.25); vertical-align:top; }
 table.ep-ba td.up { color:#008a17; font-weight:600; } table.ep-ba td.down { color:#c0392b; font-weight:600; }
 .ep-grid { display:grid; gap:1rem; }
+
+/* A Century of Jazz Trumpet */
+.jt-cmp-wrap { overflow-x:auto; }
+table.jt-cmp { width:100%; border-collapse:collapse; font-size:.88rem; min-width:620px; }
+table.jt-cmp th, table.jt-cmp td { padding:.5rem .6rem; vertical-align:top; border-bottom:1px solid rgba(128,128,128,.25); text-align:left; }
+table.jt-cmp thead th { font-size:1rem; }
+table.jt-cmp tbody th { width:9rem; font-weight:600; color: var(--bs-secondary-color,#6c757d); }
+table.jt-cmp td.sel { background: rgba(128,128,128,.08); }
+.jt-colhead { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color: var(--bs-secondary-color,#6c757d); }
+.jt-diff { margin-top:.8rem; }
+.jt-legend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.82rem; margin-bottom:.4rem; }
+.jt-legend i { display:inline-block; width:.75rem; height:.75rem; border-radius:50%; margin-right:.3rem; vertical-align:-1px; }
+.jt-legend svg { vertical-align:middle; margin-right:.3rem; }
+.jt-legend .jt-sep { opacity:.7; margin-left:.4rem; }
+
+.jt-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1.1rem; margin-top:.5rem; }
+.jt-card { border-radius:10px; padding:1rem 1.1rem .8rem; font-size:.9rem; line-height:1.45; display:flex; flex-direction:column; gap:.35rem; box-shadow:0 1px 3px rgba(0,0,0,.12); overflow:hidden; position:relative; }
+.jt-card p { margin:0; }
+.jt-card header { margin-bottom:.2rem; }
+.jt-card h3 { margin:.1rem 0 0; font-size:1.3rem; line-height:1.2; border:0; }
+.jt-card h3 a { color:inherit; text-decoration:none; }
+.jt-card h3 a:hover { text-decoration:underline; }
+.jt-era { font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
+.jt-dates { font-size:.82rem; opacity:.8; }
+.jt-listen { margin:.3rem 0 0; padding-left:1.1rem; font-size:.84rem; }
+.jt-listen li { margin:.2rem 0; }
+.jt-foot { font-size:.78rem; margin-top:auto; padding-top:.4rem; opacity:.9; }
+.jt-foot a { color:inherit; }
+.jt-play { display:flex; align-items:center; gap:.7rem; width:100%; text-align:left; border:0; border-radius:8px; padding:.6rem .7rem; margin-top:.35rem; cursor:pointer; background:rgba(0,0,0,.18); color:inherit; font:inherit; }
+.jt-play:hover { background:rgba(0,0,0,.28); }
+.jt-tri { display:inline-flex; align-items:center; justify-content:center; width:2.2rem; height:2.2rem; border-radius:50%; background:rgba(255,255,255,.9); color:#222; font-size:.9rem; flex:none; }
+.jt-frame { position:relative; width:100%; aspect-ratio:16/9; margin-top:.35rem; border-radius:8px; overflow:hidden; }
+.jt-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+
+/* era idioms: original designs, loosely evoking each period */
+.jt-early { background:#f3e6cc; color:#3b2a17; font-family:Georgia,"Times New Roman",serif; border:3px double #8a6a3d; }
+.jt-early h3 { font-variant:small-caps; letter-spacing:.03em; }
+.jt-early .jt-play { background:rgba(90,60,20,.12); }
+.jt-swing { background:#14213d; color:#f1e3b5; border:2px solid #c9a227; }
+.jt-swing::before { content:""; position:absolute; left:0; right:0; top:0; height:8px; background:repeating-linear-gradient(90deg,#c9a227 0 10px,transparent 10px 16px); }
+.jt-swing h3 { text-transform:uppercase; letter-spacing:.12em; font-size:1.1rem; color:#e9c95b; }
+.jt-swing .jt-play { background:rgba(201,162,39,.18); }
+.jt-bebop { background:#fafafa; color:#111; border-left:10px solid #ec4647; }
+.jt-bebop h3 { font-weight:900; text-transform:uppercase; letter-spacing:-.01em; font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif; }
+.jt-bebop .jt-play { background:#111; color:#fff; }
+.jt-cool { background:linear-gradient(160deg,#e8f4fb,#cfe7f3); color:#1d3b4f; }
+.jt-cool h3 { font-weight:300; letter-spacing:.04em; }
+.jt-cool .jt-play { background:rgba(63,167,214,.18); }
+.jt-hardbop { background:#fff; color:#111; border-top:46px solid #257de0; padding-top:.6rem; }
+.jt-hardbop header { margin-top:-2.6rem; }
+.jt-hardbop .jt-era { color:#fff; }
+.jt-hardbop h3 { font-weight:800; text-transform:lowercase; font-size:1.45rem; margin-top:.9rem; }
+.jt-hardbop .jt-play { background:#257de0; color:#fff; }
+.jt-modal { background:radial-gradient(circle at 80% 0%,#2f56b8,#0f1f4d 70%); color:#e6ecff; }
+.jt-modal h3 { font-weight:400; letter-spacing:.06em; }
+.jt-modal .jt-play { background:rgba(255,255,255,.12); }
+.jt-free { background:radial-gradient(circle at 15% 20%,#ffd6e5 0 22%,transparent 23%),radial-gradient(circle at 90% 80%,#fff0b3 0 25%,transparent 26%),#fff8f2; color:#2a1720; }
+.jt-free h3 { transform:rotate(-2deg); font-style:italic; }
+.jt-free .jt-play { background:rgba(238,127,172,.22); }
+.jt-fusion { background:linear-gradient(180deg,#3a1240 0%,#3a1240 60%,#f47230 60%,#f47230 64%,#f2a600 64%,#f2a600 68%,#ec4647 68%,#ec4647 72%,#3a1240 72%); color:#ffe9d6; }
+.jt-fusion h3 { font-family:"Trebuchet MS","Avenir Next",sans-serif; font-weight:700; border-radius:4px; }
+.jt-fusion .jt-play { background:rgba(0,0,0,.45); }
+.jt-neotrad { background:#121212; color:#ece6d6; border:1px solid #b8975a; }
+.jt-neotrad h3 { font-family:Georgia,serif; color:#d8b46a; font-weight:400; }
+.jt-neotrad .jt-play { background:rgba(216,180,106,.16); }
+.jt-contemporary { background:#fff; color:#1a1a1a; border:1px solid #d9d9d9; }
+.jt-contemporary h3 { font-family:ui-monospace,"SFMono-Regular",Menlo,monospace; font-weight:500; font-size:1.15rem; letter-spacing:-.02em; }
+.jt-contemporary .jt-era { color:#00b894; }
+.jt-contemporary .jt-play { background:#f1f1f1; }

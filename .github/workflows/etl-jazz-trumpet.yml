@@ -1,0 +1,25 @@
+name: "Pipeline: Jazz trumpet"
+
+# On demand: runs when files in pipelines/jazz-trumpet/ change (new sources or re-scored rows)
+# or when started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/jazz-trumpet/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: jazz-trumpet
+      command: python pipelines/jazz-trumpet/pipeline.py
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml

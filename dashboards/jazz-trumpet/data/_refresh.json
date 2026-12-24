@@ -1,0 +1,10 @@
+{
+ "refreshed_at": "2026-12-24T15:11:15Z",
+ "sources": [
+  "Wikipedia (dates)",
+  "YouTube label uploads (clips)"
+ ],
+ "note": "Curated by hand; edit the CSVs in pipelines/jazz-trumpet/sources to update.",
+ "players": 20,
+ "clips": 20
+}

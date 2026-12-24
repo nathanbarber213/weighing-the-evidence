@@ -21,6 +21,8 @@ website:
           - text: "---"
           - text: Raw Materials of New Energy
             href: dashboards/minerals/index.qmd
+          - text: A Century of Jazz Trumpet
+            href: dashboards/jazz-trumpet/index.qmd
           - text: Policy and the Energy Market
             href: dashboards/energy-policy/index.qmd
           - text: Copper, Uranium and Lithium ETF Tools

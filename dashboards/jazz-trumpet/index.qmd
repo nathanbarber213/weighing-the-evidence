@@ -1,0 +1,228 @@
+---
+title: "A Century of Jazz Trumpet"
+subtitle: "Twenty trumpeters from King Oliver to Ambrose Akinmusire, the styles they shaped, and a recording that shows each one's sound"
+description: "A timeline of twenty influential jazz trumpet and cornet players, a comparison of ten jazz styles and how each departed from the one before, an influence network, and an embedded recording with a listening guide for every player."
+categories: [Music, History]
+date: 2026-12-24
+---
+
+::: {.callout-note appearance="simple"}
+**Question this explores:** How did the sound and role of the trumpet change as jazz moved from New Orleans polyphony through swing, bebop, cool, hard bop, modal, free, fusion and the acoustic revival to the present, and which players carried each change?
+:::
+
+```{python}
+import sys; sys.path.insert(0, "../..")
+import pandas as pd
+from site_helpers import load, refreshed, quiz, pick_options
+from IPython.display import Markdown
+ojs_define(players=load("players.csv"), clips=load("clips.csv"), styles=load("styles.csv"), links=load("links.csv"))
+Markdown(refreshed())
+```
+
+```{ojs}
+ERA = ({early: "#b5651d", swing: "#c9a227", bebop: "#ec4647", cool: "#3fa7d6", hardbop: "#257de0",
+        modal: "#1b3a8a", free: "#ee7fac", fusion: "#f47230", neotrad: "#6a4ce2", contemporary: "#00b894"})
+styleById = new Map(styles.map(s => [s.id, s]))
+clipBy = new Map(clips.map(c => [c.player, c]))
+P = players.map(p => ({...p, died: p.died === "" || p.died == null ? null : +p.died, born: +p.born,
+  styleList: String(p.styles).split("|"), clip: clipBy.get(p.id), short: p.name.replace(/.*\u201d\s*/, "").split(" ").slice(-1)[0]}))
+  .sort((a, b) => a.born - b.born)
+NOW = 2026
+life = p => p.died ? `${p.born}\u2013${p.died}` : `born ${p.born}`
+```
+
+## Timeline
+
+Each row is one player. The thin line spans the player's life; the thick bar spans their recording career and is coloured by the style they are most associated with; the white-ringed dot marks the year of the recording featured below. The coloured bands across the top show when each style was at its most influential; the bands overlap because new styles rarely replaced old ones outright.
+
+```{ojs}
+viewof pickStyles = Inputs.checkbox(styles.map(s => s.id), {label: "Styles", value: styles.map(s => s.id),
+  format: id => html`<span style="border-bottom:3px solid ${ERA[id]}">${styleById.get(id).name}</span>`})
+```
+
+```{ojs}
+{
+  const rows = P.filter(p => p.styleList.some(s => pickStyles.includes(s)));
+  const W = width, narrow = W < 640;
+  // greedy lanes so overlapping style periods never sit on top of each other
+  const SHORT = ({early: "Early", swing: "Swing", bebop: "Bebop", cool: "Cool", hardbop: "Hard bop", modal: "Modal",
+                  free: "Free", fusion: "Fusion", neotrad: "Neo-trad", contemporary: "Contemporary"});
+  const ends = [];
+  const bands = styles.map(s => { let k = ends.findIndex(e => s.start >= e); if (k < 0) { k = ends.length; ends.push(0); } ends[k] = +s.end; return {...s, lane: k}; });
+  const nLanes = ends.length;
+  const top = Plot.plot({
+    width: W, height: nLanes * 24 + 8, marginLeft: narrow ? 92 : 150, marginRight: 16, marginTop: 4, marginBottom: 4,
+    x: {domain: [1880, NOW + 1], axis: null}, y: {domain: d3.range(nLanes), axis: null, padding: 0.1},
+    marks: [
+      Plot.barX(bands, {x1: "start", x2: "end", y: d => d.lane, fill: d => ERA[d.id], fillOpacity: d => pickStyles.includes(d.id) ? 0.85 : 0.15, inset: 2, rx: 4}),
+      Plot.text(bands, {x: d => (d.start + d.end) / 2, y: d => d.lane, text: d => narrow ? "" : SHORT[d.id], fill: "white", fontSize: 10, fontWeight: 600}),
+      Plot.tip(bands, Plot.pointer({x: d => (d.start + d.end) / 2, y: "lane", title: d => `${d.name}, about ${d.start}\u2013${d.end >= NOW ? "today" : d.end}\n${d.where}`}))
+    ]
+  });
+  const main = Plot.plot({
+    width: W, height: rows.length * (narrow ? 24 : 26) + 40, marginLeft: narrow ? 92 : 150, marginRight: 16, marginBottom: 30,
+    x: {domain: [1880, NOW + 1], label: null, tickFormat: d => String(d), ticks: narrow ? 6 : 12, grid: true},
+    y: {domain: rows.map(p => p.name), label: null, tickFormat: n => narrow ? rows.find(p => p.name === n).short : n},
+    marks: [
+      Plot.ruleY(rows, {x1: "born", x2: d => d.died ?? NOW, y: "name", stroke: "currentColor", strokeOpacity: 0.35}),
+      Plot.ruleY(rows, {x1: "active_from", x2: d => Math.min(+d.active_to, d.died ?? NOW), y: "name", stroke: d => ERA[d.era], strokeWidth: 8, strokeLinecap: "round"}),
+      Plot.dot(rows, {x: d => +d.clip.year, y: "name", r: 4.5, fill: "white", stroke: d => ERA[d.era], strokeWidth: 2}),
+      Plot.tip(rows, Plot.pointer({x: d => +d.clip.year, y: "name", maxRadius: 40,
+        title: d => `${d.name} (${life(d)})\n${styleById.get(d.era).name}\n${d.horn}\n\nFeatured: \u201c${d.clip.tune}\u201d (${d.clip.year})`}))
+    ]
+  });
+  return html`${top}${main}`;
+}
+```
+
+## How the styles differ
+
+Select a style to set it beside the one that came before and the one that followed. Each column describes the same five things (rhythm, harmony, how the band is organised, the trumpet's role, and what changed) so that the contrasts can be read across a row.
+
+```{ojs}
+viewof sel = Inputs.select(styles.map(s => s.id), {label: "Style", value: "bebop", format: id => styleById.get(id).name})
+```
+
+```{ojs}
+{
+  const i = styles.findIndex(s => s.id === sel), cols = [styles[i - 1], styles[i], styles[i + 1]];
+  const rows = [["When and where", s => `About ${s.start}\u2013${s.end >= NOW ? "today" : s.end}; ${s.where}`], ["Rhythm", s => s.rhythm], ["Harmony", s => s.harmony],
+                ["The band", s => s.ensemble], ["The trumpet", s => s.trumpet]];
+  const who = s => P.filter(p => p.era === s.id).map(p => p.name).join(", ") || "\u2013";
+  const head = (s, label) => s ? html`<th style="border-top:5px solid ${ERA[s.id]}"><div class="jt-colhead">${label}</div>${s.name}</th>` : html`<th></th>`;
+  return html`<div class="jt-cmp-wrap"><table class="jt-cmp">
+    <thead><tr><th></th>${head(cols[0], "Before")}${head(cols[1], "Selected")}${head(cols[2], "After")}</tr></thead>
+    <tbody>${rows.map(([k, f]) => html`<tr><th>${k}</th>${cols.map((s, j) => html`<td class=${j === 1 ? "sel" : ""}>${s ? f(s) : ""}</td>`)}</tr>`)}
+    <tr><th>Players on this page</th>${cols.map((s, j) => html`<td class=${j === 1 ? "sel" : ""}>${s ? who(s) : ""}</td>`)}</tr></tbody></table></div>
+    <div class="jt-diff">
+      <p><b>How ${cols[1].name.toLowerCase()} departed from what came before.</b> ${cols[1].vs_before}.</p>
+      <p><b>What came next.</b> ${cols[1].vs_after}.</p>
+    </div>`;
+}
+```
+
+## The players and their recordings
+
+Each card links to the player's Wikipedia article, where photographs and a full biography can be found, and describes the instrument and equipment they were known for. Press play to load the recording, which comes from the record label's own YouTube channel; the three notes beneath it suggest what to listen for. The cards follow the selection of styles in the timeline above, and each card's design borrows loosely from the visual idiom of its era.
+
+```{ojs}
+viewof order = Inputs.radio(new Map([["By birth", "born"], ["By style", "era"]]), {label: "Order", value: "born"})
+```
+
+```{ojs}
+{
+  const idx = new Map(styles.map((s, i) => [s.id, i]));
+  const rows = P.filter(p => p.styleList.some(s => pickStyles.includes(s)))
+    .sort((a, b) => order === "era" ? idx.get(a.era) - idx.get(b.era) || a.born - b.born : a.born - b.born);
+  const card = p => {
+    const c = p.clip;
+    const player = html`<button class="jt-play" aria-label="Play ${c.tune}"><span class="jt-tri">\u25B6</span><span><b>\u201c${c.tune}\u201d</b><br><small>${c.leader}, ${c.year}</small></span></button>`;
+    player.onclick = () => {
+      const f = html`<div class="jt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${c.video}?autoplay=1&rel=0" title="${c.tune}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+      player.replaceWith(f);
+    };
+    return html`<article class="jt-card jt-${p.era}">
+      <header><div class="jt-era">${styleById.get(p.era).name}</div>
+        <h3><a href=${p.wiki} target="_blank" rel="noopener">${p.name}</a></h3>
+        <div class="jt-dates">${life(p)}</div></header>
+      <p class="jt-horn"><b>The horn:</b> ${p.horn}.</p>
+      <p><b>The sound:</b> ${p.sound}.</p>
+      <p><b>Why they matter:</b> ${p.known_for}.</p>
+      ${player}
+      <ol class="jt-listen">${[c.listen1, c.listen2, c.listen3].map(t => html`<li>${t}</li>`)}</ol>
+      <div class="jt-foot"><a href=${p.wiki} target="_blank" rel="noopener">Photos and biography on Wikipedia \u2197</a> · <a href="https://www.youtube.com/watch?v=${c.video}" target="_blank" rel="noopener">Open on YouTube \u2197</a></div>
+    </article>`;
+  };
+  return html`<div class="jt-grid">${rows.map(card)}</div>`;
+}
+```
+
+## Who learned from whom
+
+The network links players through documented relationships: a mentor and a younger player, bandmates who succeeded one another in the same chair, a player whose recorded style another absorbed, and an explicit musical tribute. Arrows point from the elder or earlier figure. Hover over a line to read the connection; drag a player to rearrange the layout.
+
+```{ojs}
+{
+  const W = Math.min(width, 900), H = width < 640 ? 520 : 440;
+  const TYPE = ({mentor: {c: "#257de0", d: null, n: "Mentor"}, bandmate: {c: "#f47230", d: "6,3", n: "Bandmates or successors in a band"},
+                 influence: {c: "#8a8a85", d: null, n: "Influence"}, tribute: {c: "#00b894", d: "2,3", n: "Tribute"}, lineage: {c: "#ee7fac", d: "2,3", n: "Shared lineage"}});
+  const nodes = P.map(p => ({id: p.id, name: p.short, full: p.name, era: p.era, born: p.born}));
+  const edges = links.map(l => ({...l}));
+  const xs = d3.scaleLinear([1880, 1985], [60, W - 60]);
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(edges).id(d => d.id).distance(70).strength(0.6))
+    .force("charge", d3.forceManyBody().strength(-260))
+    .force("x", d3.forceX(d => xs(d.born)).strength(0.25))
+    .force("y", d3.forceY(H / 2).strength(d => edges.some(e => e.source === d.id || e.target === d.id || e.source.id === d.id || e.target.id === d.id) ? 0.06 : 0.6))
+    .force("collide", d3.forceCollide(30)).stop();
+  for (let i = 0; i < 400; i++) sim.tick();
+  nodes.forEach(n => { n.x = Math.max(40, Math.min(W - 40, n.x)); n.y = Math.max(24, Math.min(H - 24, n.y)); });
+  const svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).attr("height", H).style("max-width", "100%").style("font", "12px var(--bs-body-font-family, sans-serif)");
+  svg.append("defs").selectAll("marker").data(Object.keys(TYPE)).join("marker").attr("id", d => "jt-arrow-" + d)
+    .attr("viewBox", "0 -5 10 10").attr("refX", 22).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
+    .append("path").attr("d", "M0,-4L10,0L0,4").attr("fill", d => TYPE[d].c);
+  const link = svg.append("g").selectAll("line").data(edges).join("line").attr("stroke", d => TYPE[d.type].c).attr("stroke-width", 2)
+    .attr("stroke-dasharray", d => TYPE[d.type].d).attr("marker-end", d => `url(#jt-arrow-${d.type})`);
+  link.append("title").text(d => `${d.source.full} \u2192 ${d.target.full} (${TYPE[d.type].n.toLowerCase()})\n${d.note}`);
+  const hit = svg.append("g").selectAll("line").data(edges).join("line").attr("stroke", "transparent").attr("stroke-width", 12);
+  hit.append("title").text(d => `${d.source.full} \u2192 ${d.target.full} (${TYPE[d.type].n.toLowerCase()})\n${d.note}`);
+  const node = svg.append("g").selectAll("g").data(nodes).join("g").style("cursor", "grab");
+  node.append("circle").attr("r", 9).attr("fill", d => ERA[d.era]).attr("stroke", "var(--bs-body-bg, white)").attr("stroke-width", 2);
+  node.append("text").text(d => d.name).attr("x", 12).attr("y", 4).attr("fill", "currentColor").attr("paint-order", "stroke").attr("stroke", "var(--bs-body-bg, white)").attr("stroke-width", 3);
+  node.append("title").text(d => d.full + (edges.some(e => e.source.id === d.id || e.target.id === d.id) ? "" : "\nNo documented link to the other players on this page"));
+  const place = () => {
+    for (const s of [link, hit]) s.attr("x1", d => d.source.x).attr("y1", d => d.source.y).attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    node.attr("transform", d => `translate(${d.x},${d.y})`);
+  };
+  place();
+  node.call(d3.drag().on("drag", (e, d) => { d.x = Math.max(20, Math.min(W - 20, e.x)); d.y = Math.max(16, Math.min(H - 16, e.y)); place(); }));
+  const legend = html`<div class="jt-legend">${Object.entries(TYPE).map(([k, t]) => html`<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${t.c}" stroke-width="2" stroke-dasharray="${t.d ?? ""}"/></svg>${t.n}</span>`)}
+    <span class="jt-sep">Dots:</span>${styles.map(s => html`<span><i style="background:${ERA[s.id]}"></i>${s.name}</span>`)}</div>`;
+  return html`${legend}${svg.node()}`;
+}
+```
+
+## Reading the history
+
+Read as a sequence, the trumpet's history in jazz is less a straight line of progress than an alternation between heat and restraint, and between the soloist and the ensemble. Armstrong's recordings of the late 1920s turned a collective music into a soloist's art, and Eldridge and Gillespie then extended that soloist's speed, range and harmonic vocabulary until bebop had made the trumpet the vehicle of the music's most demanding improvisation. Davis and Baker answered with understatement, Brown and Morgan restored the blues and the gospel church to the centre of the style, and Davis, Hubbard and Shaw opened the harmony through modal practice, while Cherry and Bowie abandoned fixed harmony altogether and treated the sound of the instrument itself as material for expression. The acoustic revival of the 1980s, led by Marsalis, deliberately reconnected the instrument to Armstrong and the bebop masters, and the players who followed, among them Hargrove, Blanchard and Akinmusire, have drawn on that historical grounding while absorbing soul, hip-hop, film music and the avant-garde.
+
+Two cautions apply. The style labels are a convenience imposed largely after the fact; many of these musicians rejected them, and most played in several idioms over long careers, which is why the timeline shows each player's full career rather than a single point. And twenty players cannot represent the whole tradition: important trumpeters such as Bunk Johnson, Cootie Williams, Rex Stewart, Harry "Sweets" Edison, Kenny Dorham, Booker Little, Art Farmer, Donald Byrd, Blue Mitchell, Nicholas Payton, Christian Scott aTunde Adjuah and many women trumpeters, among them Valaida Snow and Ingrid Jensen, deserve a place in any fuller account.
+
+## Methods and sources
+
+- **Players.** Twenty players were chosen to give at least one representative of each major style and to include the figures most often cited as innovators. Birth and death years were checked against each player's Wikipedia article in December 2026 (Woody Shaw's still needs that check because the site was rate-limiting requests; it is flagged in the data). Recording careers are approximate.
+- **Clips.** Each recording is embedded from the record label's official YouTube channel (the "Topic" channels that labels create for licensed audio), and each was confirmed to be available for embedding through YouTube's oEmbed service. Recording years are the years of the original sessions, which can differ from the year the upload was released. Videos are loaded only when you press play, through YouTube's privacy-enhanced embed.
+- **Photographs.** The cards link to each player's Wikipedia article for photographs rather than reproducing them, because photographs of these musicians belong to their photographers and archives.
+- **Styles and relationships.** The style descriptions and the network are syntheses of standard jazz histories and the players' Wikipedia articles, written for this page. Relationships are limited to well-documented connections; "influence" in particular is a simplification of what musicians absorb from many sources.
+- **Data.** [players.csv](data/players.csv), [clips.csv](data/clips.csv), [styles.csv](data/styles.csv) and [links.csv](data/links.csv).
+
+```{python}
+#| output: asis
+Pl = pd.DataFrame(load("players.csv")); Cl = pd.DataFrame(load("clips.csv")); St = pd.DataFrame(load("styles.csv"))
+dead = Pl[Pl["died"].notna() & (Pl["died"].astype(str) != "")].copy()
+dead["age"] = dead["died"].astype(float) - dead["born"].astype(float)
+young = dead.sort_values("age").iloc[0]
+others = list(dead.sort_values("age")["name"].iloc[1:4])
+opts, ans = pick_options(young["name"], [young["name"]] + others)
+qs = [dict(type="choice", q="Which of these trumpeters died youngest?", options=opts, answer=ans, target="Timeline",
+           explain=f"{young['name']}, at about {int(young['age'])}, in a car crash in 1956. {others[0]} died at about {int(dead.sort_values('age')['age'].iloc[1])}; both left a short but enormously influential recorded legacy.")]
+sw = Cl[Cl["player"] == "davis"].iloc[0]
+qs.append(dict(type="number", q="In what year was Miles Davis's \u201cSo What\u201d recorded?", min=1940, max=1980, step=1, unit="", answer=int(sw["year"]), tolerance=1,
+               target="The players and their recordings",
+               explain=f"{int(sw['year'])}, for Kind of Blue, the best-known recording of modal jazz."))
+nd = len(str(Pl[Pl["id"] == "davis"].iloc[0]["styles"]).split("|"))
+qs.append(dict(type="number", q=f"Of the {len(St)} styles on this page, in how many did Miles Davis play a leading part?", min=1, max=10, step=1, unit="styles", answer=nd, tolerance=0,
+               target="Timeline",
+               explain=f"{nd}: bebop, cool jazz, hard bop, modal jazz and electric fusion. No other trumpeter on the page spans as many."))
+s = St.reset_index(drop=True); i = s.index[s["id"] == "cool"][0]
+nxt = s.iloc[i + 1]["name"]
+opts, ans = pick_options(nxt, [nxt, "Swing and big band", "Free jazz and the avant-garde", "Fusion and crossover"])
+qs.append(dict(type="choice", q="Which style emerged in the mid-1950s partly as a hotter, bluesier answer to cool jazz?", options=opts, answer=ans, target="How the styles differ",
+               explain=f"{nxt}: Clifford Brown, Lee Morgan and others brought back driving rhythm, the blues and gospel feeling."))
+corn = Pl[Pl["horn"].str.startswith("Cornet")]["name"].tolist()
+pickc = [n for n in corn if "Bix" in n][0]
+opts, ans = pick_options(pickc, [pickc, "Dizzy Gillespie", "Lee Morgan", "Wynton Marsalis"])
+qs.append(dict(type="choice", q="Which of these players was known mainly as a cornetist rather than a trumpeter?", options=opts, answer=ans, target="The players and their recordings",
+               explain=f"{pickc}. The cornet, mellower and more compact than the trumpet, was the standard lead horn of early jazz; King Oliver played it too, and Don Cherry later revived it alongside a pocket trumpet."))
+print(quiz(qs, title="Before you listen: a century of jazz trumpet"))
+```
