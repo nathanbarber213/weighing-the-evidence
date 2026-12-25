@@ -1,11 +1,11 @@
 {
- "refreshed_at": "2026-12-24T02:58:10Z",
+ "refreshed_at": "2026-12-25T02:47:57Z",
  "sources": [
   "Yahoo Finance daily prices",
   "FRED (first-published values via ALFRED)",
   "EIA retail electricity sales"
  ],
  "note": "",
- "latest_close": "2026-12-23",
+ "latest_close": "2026-12-24",
  "tickers": 12
 }
