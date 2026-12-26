@@ -13,11 +13,57 @@ date: 2026-12-20
 
 ```{python}
 import sys; sys.path.insert(0, "../..")
-from site_helpers import load, refreshed
-from IPython.display import Markdown
+from site_helpers import load, headline, provenance, evidence_values, what_would_change
+import numpy as np, pandas as pd
+# Sampling uncertainty (design standards: show uncertainty by default): resample each administration's
+# scored actions 2,000 times and take the 5th and 95th percentiles of the size-weighted score.
+_a = pd.read_csv("data/actions.csv")
+_rng = np.random.default_rng(20261226)
+def _ci(g):
+    s, w = g.score.to_numpy(float), g.scope.to_numpy(float)
+    idx = _rng.integers(0, len(g), size=(2000, len(g)))
+    sw = (s[idx] * w[idx]).sum(1) / np.maximum(w[idx].sum(1), 1e-9)
+    return pd.Series({"lo": np.percentile(sw, 5), "hi": np.percentile(sw, 95)})
+_CI = _a.groupby("administration").apply(_ci).reset_index()
 ojs_define(actions=load("actions.csv"), by_adm=load("by_administration.csv"),
-           by_type=load("by_action_type.csv"), by_cong=load("by_congress_control.csv"))
-Markdown(refreshed())
+           by_type=load("by_action_type.csv"), by_cong=load("by_congress_control.csv"),
+           ci=_CI.round(2).to_dict("records"))
+```
+
+```{python}
+#| output: asis
+_b = pd.read_csv("data/by_administration.csv").merge(_CI, on="administration")
+_mod = _b[_b.group == "Modern"]
+_g = lambda n: _b[_b.administration.str.startswith(n)].iloc[0]
+_nc = _a[_a.group == "Modern"].direction.eq("No change").mean()
+print(headline(
+    f"Judged by a random sample of what they actually did, every president since 1993 scored within about "
+    f"{max(abs(_mod.size_weighted_avg)):.0f} points of zero on a scale from −100 (toward markets) to +100 (toward government), "
+    f"far below FDR (+{_g('FDR').size_weighted_avg:.0f}) and Britain's self-described socialist Attlee government (+{_g('Attlee').size_weighted_avg:.0f}).",
+    range_=f"Modern administrations {_mod.size_weighted_avg.min():+.1f} to {_mod.size_weighted_avg.max():+.1f}; a different random sample would likely move each score by up to "
+           f"about {((_mod.hi - _mod.lo) / 2).max():.0f} points (90% resampling range). About {_nc * 100:.0f}% of sampled actions moved the economy neither way.",
+    confidence="moderate",
+    why="Whether a politician's record is “socialist” is often argued from labels and speeches; this measures the direction of the actions themselves."))
+print(provenance("Federal Register executive orders, significant rules from reginfo.gov, laws from Congress.gov, UK legislation.gov.uk, NYC official sources",
+                 "seven-part rubric, size-weighted, random samples of about 100 actions per administration, v1 (20 Dec 2026)"))
+print(evidence_values(
+    known=[f"{len(_a)} actions drawn at random from {_a.administration.nunique()} administrations and governments, each linked to its source.",
+           f"About {_nc * 100:.0f}% of modern actions are routine and score zero; the averages are driven by the few that move the economy.",
+           "FDR and the Attlee government score far higher than any modern president, mainly through nationalization and new public programmes."],
+    unsure=["Sampling error: about 100 actions per administration leaves each score uncertain by a few points (the ranges in the first chart).",
+            "Each action is scored by one person (the author) against the rubric; a second scorer could disagree on some actions.",
+            "How big each action is (the scope weight from 0 to 4) is estimated, and large actions dominate the averages."],
+    values=["The definition of socialism, and the weights given to ownership, property, control, planning, distribution, pluralism and end goals, are choices; they are set out under Definitions.",
+            "Whether moving the economy toward government or toward markets is good is a political judgment this page does not make.",
+            "Comparing a city with national governments requires judgment; the New York scores are relative to the city's own economy."]))
+print(what_would_change([
+    ("A different definition or weighting", "of what counts as socialist could move every score; the rubric and all seven sub-scores are published so others can reweight them."),
+    ("Independent second scoring", "of a subset of actions would show how much the scores depend on the scorer."),
+    ("Larger samples", "would narrow the ranges, especially for the benchmarks, which have only 50 actions each.")]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 ```{python}
@@ -70,7 +116,8 @@ signed = v => v == null ? "n/a" : (v > 0 ? "+" : "") + v.toFixed(1)
 Size-weighted average of about 100 randomly drawn actions per administration. The scale runs from −100 (toward markets) to +100 (toward government). Use the boxes above to add the benchmarks: grey for the US benchmarks, dark red for Britain's Attlee government, which called itself socialist and nationalized coal, rail, steel, aviation and the Bank of England, and purple for New York City, where democratic socialist Zohran Mamdani (dark purple) is compared with his predecessor Eric Adams's last year (light purple). The city bars are scored against the city's own economy, so compare the two mayors with each other rather than with the presidents.
 
 ```{ojs}
-Plot.plot({
+ciBy = new Map(ci.map(d => [d.administration, d]))
+figure(Plot.plot({
     width: Math.min(width, 900),
   height: 380, marginLeft: 50, marginBottom: 70, insetBottom: 18, insetTop: 14,
   x: {domain: order, label: null, tickRotate: -25},
@@ -80,10 +127,13 @@ Plot.plot({
     Plot.text(by_admS.filter(d => d.size_weighted_avg >= 0), {x: "administration", y: "size_weighted_avg", text: d => signed(d.size_weighted_avg), dy: -8}),
     Plot.text(by_admS.filter(d => d.size_weighted_avg < 0), {x: "administration", y: "size_weighted_avg", text: d => signed(d.size_weighted_avg), dy: 10}),
     Plot.ruleY([0]),
+    Plot.ruleX(by_admS, {x: "administration", y1: d => ciBy.get(d.administration)?.lo, y2: d => ciBy.get(d.administration)?.hi, stroke: "currentColor", strokeOpacity: 0.55, strokeWidth: 1.5}),
     Plot.tip(by_admS, Plot.pointerX({x: "administration", y: "size_weighted_avg",
-      title: d => `${d.administration} (${d.years})\nSize-weighted ${signed(d.size_weighted_avg)} · simple average ${signed(d.avg_score)}\n${d.actions_scored} actions scored`}))
+      title: d => `${d.administration} (${d.years})\nSize-weighted ${signed(d.size_weighted_avg)} (90% resampling range ${signed(ciBy.get(d.administration)?.lo)} to ${signed(ciBy.get(d.administration)?.hi)})\nSimple average ${signed(d.avg_score)} · ${d.actions_scored} actions scored`}))
   ]
-})
+}), {takeaway: (() => { const m = by_admS.filter(d => kind(d.administration) === "modern"); return `Modern presidents score between ${signed(d3.min(m, d => d.size_weighted_avg))} and ${signed(d3.max(m, d => d.size_weighted_avg))} on a −100 to +100 scale${bench.length ? "; the benchmarks you added are shown alongside" : "; tick the boxes above to compare FDR, Attlee and New York"}.`; })(),
+  note: "Thin vertical lines show the 90% range from resampling each administration's actions: how much the score could shift with a different random sample.",
+  data: by_admS.map(d => ({...d, lo: ciBy.get(d.administration)?.lo, hi: ciBy.get(d.administration)?.hi})), columns: {administration: "Administration", years: "Years", size_weighted_avg: "Size-weighted score", lo: "90% low", hi: "90% high", avg_score: "Simple average", actions_scored: "Actions scored"}, filename: "scores-by-administration.csv"})
 ```
 
 ### Which way did each action point?
@@ -95,7 +145,7 @@ direction = by_admS.flatMap(d => [
   {administration: d.administration, direction: "Toward markets", n: d.toward_markets},
   {administration: d.administration, direction: "No change", n: d.no_change},
   {administration: d.administration, direction: "Toward government", n: d.toward_government}])
-Plot.plot({
+figure(Plot.plot({
     width: Math.min(width, 900),
   height: 330, marginBottom: 70,
   x: {domain: order, label: null, tickRotate: -25},
@@ -103,7 +153,8 @@ Plot.plot({
   color: {legend: true, domain: ["Toward markets", "No change", "Toward government"], range: ["#eb6834", "#e1e0d9", "#2a78d6"]},
   marks: [Plot.barY(direction, {x: "administration", y: "n", fill: "direction", order: ["Toward markets", "No change", "Toward government"], offset: "normalize",
     title: d => `${d.administration}\n${d.direction}: ${d.n} actions`, tip: true})]
-})
+}), {takeaway: (() => { const sh = by_admS.map(d => d.no_change / (d.toward_markets + d.no_change + d.toward_government)); return `Between ${d3.format(".0%")(d3.min(sh))} and ${d3.format(".0%")(d3.max(sh))} of each sample moved the economy neither way.`; })(),
+  data: by_admS, columns: {administration: "Administration", toward_markets: "Toward markets", no_change: "No change", toward_government: "Toward government"}, filename: "direction-of-actions.csv"})
 ```
 
 ### Who acted: executive orders, agency rules or laws
@@ -112,7 +163,7 @@ Plot.plot({
 TYPES = [["executive_orders", "Executive orders (president alone)"], ["agency_rules", "Agency rules"], ["laws", "Laws (Congress + president)"]]
 byType = by_type.filter(d => shown(d.administration)).flatMap(d => TYPES.filter(([k]) => d[k] != null).map(([k, label]) =>
   ({administration: d.administration, type: label, score: d[k], n: d[k + "_n"], moved: d[k + "_moved"]})))
-Plot.plot({
+figure(Plot.plot({
     width: Math.min(width, 900),
   height: 340, marginBottom: 60,
   fx: {domain: order, label: null, tickRotate: -20, padding: 0.15},
@@ -124,7 +175,8 @@ Plot.plot({
       title: d => `${d.administration} · ${d.type}\n${signed(d.score)} (${d.moved} of ${d.n} moved)`, tip: true}),
     Plot.ruleY([0])
   ]
-})
+}), {takeaway: (() => { const t = d3.rollups(byType.filter(d => kind(d.administration) === "modern"), v => d3.max(v, d => Math.abs(d.score)), d => d.type).sort((a, b) => b[1] - a[1]); return t.length ? `Among modern presidents, ${t[0][0].split(" (")[0].toLowerCase()} produced the largest swings in either direction (up to ${t[0][1].toFixed(1)} points).` : ""; })(),
+  data: byType, columns: {administration: "Administration", type: "Action type", score: "Size-weighted score", n: "Actions", moved: "Moved the economy"}, filename: "scores-by-action-type.csv"})
 ```
 
 With benchmarks on: Reagan has no agency-rule sample, FDR is scored on executive orders only, and the Attlee government on Acts of Parliament only (Britain has no equivalent of executive orders or significant rules). Compare like with like: Attlee's Acts against each president's laws. For New York, "executive orders" are the mayor's, "agency rules" are all adopted city rules, and "laws" are local laws passed by the City Council, most of which take effect without the mayor's signature.

@@ -13,10 +13,51 @@ date: 2026-12-22
 ```{python}
 import sys; sys.path.insert(0, "../..")
 import pandas as pd
-from site_helpers import load, refreshed, quiz, pick_options
-from IPython.display import Markdown
+from site_helpers import load, quiz, pick_options
 ojs_define(series=load("series.csv"), meta=load("series_meta.csv"), imports=load("imports.csv"), events=load("events.csv"))
-Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+# Layer 1 (design standards), computed from the series.
+from site_helpers import headline, provenance, evidence_values, what_would_change
+_S = pd.read_csv("data/series.csv"); _S["date"] = _S.date.astype(str).str[:10]
+_r = lambda i, a, b: _S[(_S.id == i) & (_S.date >= a) & (_S.date < b)].value.sum() / 1000
+_b0, _b1 = _r("bess_add", "2021-08-01", "2022-08-01"), _r("bess_add", "2023-08-01", "2024-08-01")
+_p0, _p1 = _r("pv_add", "2021-08-01", "2022-08-01"), _r("pv_add", "2023-08-01", "2024-08-01")
+_I = pd.read_csv("data/imports.csv"); _I["y"] = _I.date.astype(str).str[:4]
+_m = _I[_I["product"] == "pv_modules"].pivot_table(index="y", columns="group", values="value_musd", aggfunc="sum").fillna(0)
+_sh = _m.div(_m.sum(axis=1), axis=0)
+_y0 = _m.index.min(); _full = [y for y in _m.index if _I[(_I["product"] == "pv_modules") & (_I.y == y)].date.nunique() == 12]
+_yl = max(_full); _lead = _sh.loc[_yl].idxmax()
+_E = pd.read_csv("data/events.csv")
+print(headline(
+    f"Utility-scale battery and solar construction roughly {'doubled' if min(_b1/_b0, _p1/_p0) >= 1.8 else 'rose sharply'} in the second year after the Inflation Reduction Act, "
+    f"and each round of solar trade duties moved imports to new supplier countries; these are associations in time, not measured causal effects.",
+    range_=f"Batteries {_b0:.1f} → {_b1:.1f} GW a year, solar {_p0:.1f} → {_p1:.1f} GW a year (Aug 2021–Jul 2022 against Aug 2023–Jul 2024). "
+           f"China's share of module imports went from {_sh.loc[_y0, 'China'] * 100:.0f}% in {_y0} to {_sh.loc[_yl, 'China'] * 100:.0f}% in {_yl}, when {_lead} supplied {_sh.loc[_yl, _lead] * 100:.0f}%.",
+    confidence="moderate",
+    why="Investors, developers and policymakers judging a new law, trade case or rule want to know how much past measures actually moved deployment, prices and supply chains."))
+print(provenance("EIA API v2 (EIA-860M, Electric Power Monthly, natural gas), U.S. Census Bureau trade API, BloombergNEF and SEIA/Wood Mackenzie press releases, and a source for every event",
+                 "event list and before/after comparison v1 (22 Dec 2026)", cadence_days=30))
+print(evidence_values(
+    known=[f"{len(_E)} dated federal, FERC, trade, agency and state actions since 2005, each linked to a source.",
+           "Monthly capacity additions, generation shares, gas prices and LNG exports from the EIA; monthly imports by country from the Census Bureau.",
+           f"U.S. solar module imports fell from about ${_m.sum(axis=1).max() / 1000:.1f} billion in {_m.sum(axis=1).idxmax()} to ${_m.sum(axis=1).loc[_yl] / 1000:.1f} billion in {_yl}."],
+    unsure=["How much of any change the policy caused: interest rates, the pandemic, commodity prices and falling costs moved the same series at the same time.",
+            "Anticipation and deadlines: projects are pulled forward before a credit expires and delayed before one begins, which distorts simple before-and-after windows.",
+            "The effects of the 2025–26 laws (OBBBA, BAAJA), which are too recent to appear in the data."],
+    values=["Whether a policy is good is a judgment about goals (cost, climate, domestic manufacturing, energy security) that this page does not make.",
+            "The direction tag on each event (supports, restricts, mixed) is an editorial reading of its immediate effect on deployment.",
+            "Which events to include, and the 12- or 24-month comparison window, are design choices; the window is adjustable."]))
+print(what_would_change([
+    ("The OBBBA tax-credit deadlines", "(solar construction must begin by 4 July 2026) are expected to pull projects forward and then leave a gap, which could look like a policy effect in either direction."),
+    ("New duties on India, Indonesia and Laos", "would show whether imports move yet again, now towards the Philippines and African suppliers, or fall."),
+    ("Interest rates and equipment prices", "affect solar and battery economics as much as most individual policies and could reverse the recent trend.")]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 ```{ojs}
@@ -144,7 +185,12 @@ Each panel is one measure for the chosen technology, drawn against a shared time
   });
   const legend = html`<div class="ep-legend">${KINDS.filter(k => kinds.includes(k)).map(k => html`<span><i style="background:${KCOL[k]}"></i>${k}</span>`)}
     <span class="ep-sep">Lines:</span><span><i style="background:#257de0"></i>Deployment</span><span><i style="background:#f47230"></i>Prices and costs</span><span><i style="background:#00b894"></i>Supply chain</span></div>`;
-  return html`${legend}${strip}${panels}`;
+  const add = (raw.get(tech + "_add") ?? []), l12 = d3.sum(add.slice(-12), d => d.value) / 1000;
+  const take = `${TECHNAME.get(tech)}: ${E.length} policy events since ${from} shown against ${seriesFor(tech).length} measures${add.length ? `; ${d3.format(".1f")(l12)} GW was added in the latest 12 months` : ""}.`;
+  return figure(html`${legend}${strip}${panels}`, {takeaway: take,
+    data: seriesFor(tech).flatMap(m => (raw.get(m.id) ?? []).filter(p => p.d >= x0).map(p => ({series: m.label, unit: m.unit, date: p.date, value: p.value}))),
+    columns: {series: "Series", unit: "Unit", date: "Date", value: "Value"}, filename: `energy-policy-${tech}-series.csv`,
+    note: "Event markers and their descriptions are also listed in full below the chart."});
 }
 ```
 
@@ -218,7 +264,8 @@ ba = {
         Plot.tip(pts, Plot.pointerX({x: "d", y: "v", title: p => `${fmtMonth(p.d)}: ${d3.format(",.3~r")(p.v)}`}))
       ]})}</div>`;
   });
-  return html`<p class="ep-meta"><span class="ep-swatch" style="background:rgba(138,138,133,.3)"></span>Before window <span class="ep-swatch" style="background:${KCOL[pick.kind]};opacity:.4"></span>After window</p><div class="ep-grid" style="grid-template-columns:repeat(${cols},1fr)">${charts}</div>`;
+  return figure(html`<p class="ep-meta"><span class="ep-swatch" style="background:rgba(138,138,133,.3)"></span>Before window <span class="ep-swatch" style="background:${KCOL[pick.kind]};opacity:.4"></span>After window</p><div class="ep-grid" style="grid-template-columns:repeat(${cols},1fr)">${charts}</div>`,
+    {takeaway: `Around ${pick.name} (${fmtMonth(pick.d)}), shaded windows of ${win} months on each side; the table above gives the numbers.`});
 }
 ```
 
@@ -245,7 +292,12 @@ viewof prod = Inputs.radio(new Map([["Solar modules", "pv_modules"], ["Solar cel
     months.forEach((t, i) => { if (i < 2) return; sm.push({d: new Date(t), group: g, v: d3.sum(months.slice(i - 2, i + 1), u => m.get(u) ?? 0) / 3}); });
   }
   const T = ev.filter(e => e.kind === "Trade action" && e.techList.includes(prod === "liion" ? "bess" : "pv"));
-  return Plot.plot({
+  const byY = d3.rollups(rows, v => d3.sum(v, r => r.value_musd), r => r.date.slice(0, 4), r => r.group);
+  const yrs = byY.filter(([y]) => rows.filter(r => r.date.startsWith(y)).map(r => r.date).filter((d, i, a) => a.indexOf(d) === i).length === 12).map(([y]) => y).sort();
+  const lead = y => { const g = byY.find(d => d[0] === y)[1], tot = d3.sum(g, d => d[1]), top = g.sort((a, b) => b[1] - a[1])[0]; return [top[0], top[1] / tot]; };
+  const pname = {pv_modules: "solar modules", pv_cells: "solar cells", liion: "lithium-ion batteries"}[prod];
+  const take = yrs.length > 1 ? `The largest supplier of ${pname} was ${lead(yrs[0])[0]} in ${yrs[0]} (${d3.format(".0%")(lead(yrs[0])[1])}) and ${lead(yrs.at(-1))[0]} in ${yrs.at(-1)} (${d3.format(".0%")(lead(yrs.at(-1))[1])}).` : "";
+  return figure(Plot.plot({
     width, height: width < 600 ? 300 : 380, marginLeft: 56, marginTop: 24,
     x: {label: null}, y: {label: "$ million per month (3-month average)", grid: true},
     color: {domain: GRP, range: GC, legend: true},
@@ -256,7 +308,7 @@ viewof prod = Inputs.radio(new Map([["Solar modules", "pv_modules"], ["Solar cel
       Plot.tip(sm, Plot.pointer({x: "d", y: "v", fill: "group", order: GRP, channels: {Group: "group"},
         title: p => `${p.group}\n${fmtMonth(p.d)}: $${d3.format(",.0f")(p.v)} million`}))
     ]
-  });
+  }), {takeaway: take, data: rows, columns: {date: "Month", group: "Supplier group", value_musd: "Imports ($ million)"}, filename: `imports-${prod}.csv`});
 }
 ```
 

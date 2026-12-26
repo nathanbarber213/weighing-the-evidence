@@ -16,8 +16,7 @@ For the long-run view of the minerals themselves (prices back to 1900, world pro
 
 ```{python}
 import sys; sys.path.insert(0, "../..")
-from site_helpers import load, refreshed
-from IPython.display import Markdown
+from site_helpers import load
 ojs_define(
     trade_now=load("trade_now.csv"), trade_limits=load("trade_limits.csv"), trade_stops=load("trade_stops.csv"),
     vol_scores=load("vol_scores.csv"), vol_live=load("vol_live.csv"), vol_hist=load("vol_hist.csv"),
@@ -25,7 +24,43 @@ ojs_define(
     demand_sens=load("demand_sens.csv"), demand_lead=load("demand_lead.csv"), demand_baskets=load("demand_baskets.csv"),
     econ=load("fred_summary.csv"),
 )
-Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+# Layer 1 (design standards), computed from the model test results.
+import pandas as pd
+from site_helpers import headline, provenance, evidence_values, what_would_change
+_e = pd.read_csv("data/fred_summary.csv"); _v = pd.read_csv("data/vol_scores.csv"); _l = pd.read_csv("data/demand_lead.csv")
+_best = _v.groupby("ticker").qlike_skill.max()
+_beat, _tests = int(_e.beat_momentum.sum()), int(_e.tests.sum())
+_lead_ok, _lead_n = int((_l.oos_r2 > 0).sum()), len(_l)
+print(headline(
+    f"Public data did not predict which way these funds move, but it does forecast how much they will move: the best volatility model beat the simple baseline "
+    f"for {int((_best > 0).sum())} of {len(_best)} funds, which is what the trade planner's fill and stop odds rely on.",
+    range_=f"Demand data beat a momentum-only model in {_beat} of {_tests} tests (scattered in ways that look like chance); theme baskets forecast better than a fund's own average in "
+           f"{_lead_ok} of {_lead_n} walk-forward tests. Volatility forecast skill ranged from {_best.min() * 100:+.0f}% to {_best.max() * 100:+.0f}% by fund.",
+    confidence="moderate",
+    why="Anyone placing an order in these funds can size it and set limits from the volatility forecasts, but should not expect public data to time the market."))
+print(provenance("Yahoo Finance daily prices, FRED first-published values via ALFRED, EIA electricity sales",
+                 "EWMA, HAR and GARCH volatility models refit monthly; walk-forward demand tests; v1 (20 Dec 2026)", cadence_days=1.5))
+print(evidence_values(
+    known=["Fill and stop odds were tested on 2022–26 data they were not fitted on: a “50%” limit filled 48–52% of the time across funds.",
+           f"The best volatility model cut forecast error relative to the last 21 days' volatility for {int((_best > 0).sum())} of {len(_best)} funds.",
+           "Daily moves in these funds are largely explained by the stock market, the dollar and the underlying metal (see the drivers table)."],
+    unsure=["Whether past volatility patterns hold in a new regime, such as a supply shock or a change in uranium or copper policy.",
+            "The thinly traded funds (COPA, LITP) fill less often than their modelled odds.",
+            "Demand tests use first-published FRED data, but EIA data are assumed known two months after each month ends."],
+    values=["How much of a portfolio to put in volatile, concentrated funds is a question of risk tolerance and goals; nothing here is investment advice.",
+            "How close to place a stop is a trade-off between being shaken out by noise and limiting a loss; the planner shows the odds, not the right choice."]))
+print(what_would_change([
+    ("A regime change in volatility", "(a crash, a squeeze in physical uranium, a tariff shock) would make the fill and stop odds less reliable until the models refit."),
+    ("A signal that beats momentum consistently out of sample", "would overturn the finding that public demand data adds no edge; the tests rerun with every refresh."),
+    ("Changes in a fund's liquidity", "affect how closely real fills match the modelled odds, especially for the thinnest funds.")]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 ```{ojs}
@@ -57,7 +92,7 @@ html`<div class="stat-tiles">
 </div>
 <p class="small">Close of ${now.date}. A typical day's move for this fund is ${pct1(now.sigma_day)}; about one day in three moves more than that.
 Average daily trading: $${Intl.NumberFormat("en", {notation: "compact", maximumFractionDigits: 1}).format(now.avg_dollar_volume)}.</p>
-${now.avg_dollar_volume < 2e6 ? html`<p class="small warn-note">This fund trades thinly: use limit orders only, during regular hours, and expect a wide gap between bid and ask.</p>` : ""}`
+${now.avg_dollar_volume < 2e6 ? html`<p class="small wte-status wte-status-warning"><span aria-hidden="true">⚠</span> <b>Thinly traded:</b> use limit orders only, during regular hours, and expect a wide gap between bid and ask.</p>` : ""}`
 ```
 
 **Limit prices and the chance they fill**
@@ -65,8 +100,8 @@ ${now.avg_dollar_volume < 2e6 ? html`<p class="small warn-note">This fund trades
 ```{ojs}
 Inputs.table(trade_limits.filter(d => d.ticker === pt && d.side === side), {
   columns: ["horizon", "fill_prob", "distance", "price"],
-  header: {horizon: "Order", fill_prob: "Chance it fills", distance: "From last close", price: "Limit price"},
-  format: {fill_prob: pct0, distance: sp1, price: usd}, select: false
+  header: {horizon: "Order", fill_prob: "Chance it fills (and doesn't)", distance: "From last close", price: "Limit price"},
+  format: {fill_prob: v => `${pct0(v)} (${pct0(1 - v)} not)`, distance: sp1, price: usd}, select: false
 })
 ```
 
@@ -77,8 +112,8 @@ From the last close. "Day" is the next session only; "Week (GTC)" assumes the or
 ```{ojs}
 Inputs.table(trade_stops.filter(d => d.ticker === pt), {
   columns: ["window", "hit_prob", "trail_pct"],
-  header: {window: "Within", hit_prob: "Chance it's hit", trail_pct: "Trail distance"},
-  format: {hit_prob: pct0, trail_pct: pct1}, select: false
+  header: {window: "Within", hit_prob: "Chance it's hit (and isn't)", trail_pct: "Trail distance"},
+  format: {hit_prob: v => `${pct0(v)} (${pct0(1 - v)} not)`, trail_pct: pct1}, select: false
 })
 ```
 
@@ -109,13 +144,15 @@ vol_hist.length === 0 ? pending("The forecast-vs-actual chart") : (() => {
     {date: new Date(d.date), series: "Realized", v: d.actual},
     {date: new Date(d.date), series: "HAR", v: d.har},
     {date: new Date(d.date), series: "GARCH", v: d.garch}]);
-  return Plot.plot({
+  const sc = vol_scores.filter(d => d.ticker === vt).sort((a, b) => b.qlike_skill - a.qlike_skill)[0];
+  return figure(Plot.plot({
     width: Math.min(width, 900),
     height: 300, y: {label: "Annualized volatility", tickFormat: pct0, grid: true}, x: {label: null},
     color: {legend: true, domain: ["Realized", "HAR", "GARCH"], range: ["#c3c2b7", "#2a78d6", "#eb6834"]},
     marks: [Plot.line(rows, {x: "date", y: "v", stroke: "series", strokeWidth: d => d.series === "Realized" ? 1.5 : 2}),
             Plot.tip(rows, Plot.pointerX({x: "date", y: "v", stroke: "series", title: d => `${d.series} ${pct0(d.v)}`}))]
-  });
+  }), {takeaway: sc ? `For ${vt}, the ${sc.model} model forecast next-week volatility ${sc.qlike_skill > 0 ? "better" : "worse"} than the simple baseline (skill ${sp1(sc.qlike_skill)}).` : "",
+    data: vol_hist.filter(d => d.ticker === vt), columns: {date: "Date", actual: "Realized", har: "HAR forecast", garch: "GARCH forecast"}, filename: `${vt}-volatility.csv`});
 })()
 ```
 
@@ -159,13 +196,15 @@ viewof dt = Inputs.select(TICKERS, {label: "Sensitivity history for", value: "CO
 drivers_hist.length === 0 ? pending("The sensitivity history chart") : (() => {
   const NAMES = {SPY: "Stocks", UUP: "Dollar", CPER: "Copper", SRUUF: "Uranium"};
   const rows = drivers_hist.filter(d => d.ticker === dt).map(d => ({...d, date: new Date(d.date), driver: NAMES[d.factor]}));
-  return Plot.plot({
+  const lastB = d3.rollups(rows, v => v.at(-1), d => d.driver).map(d => d[1]).sort((a, b) => Math.abs(b.beta) - Math.abs(a.beta));
+  return figure(Plot.plot({
     width: Math.min(width, 900),
     height: 280, y: {label: "Rolling one-year beta", grid: true}, x: {label: null},
     color: {legend: true, domain: Object.values(NAMES), range: COLORS},
     marks: [Plot.ruleY([0]), Plot.line(rows, {x: "date", y: "beta", stroke: "driver"}),
             Plot.tip(rows, Plot.pointerX({x: "date", y: "beta", stroke: "driver", title: d => `${d.driver} ${f2(d.beta)}`}))]
-  });
+  }), {takeaway: lastB.length ? `${dt} currently moves most with ${lastB[0].driver.toLowerCase()} (beta ${f2(lastB[0].beta)}).` : "",
+    data: rows.map(d => ({date: d3.utcFormat("%Y-%m-%d")(d.date), driver: d.driver, beta: d.beta})), columns: {date: "Date", driver: "Driver", beta: "Beta"}, filename: `${dt}-drivers.csv`});
 })()
 ```
 
@@ -178,13 +217,15 @@ Two baskets stand in for demand from the end users of copper and uranium: grid a
 ```{ojs}
 demand_baskets.length === 0 ? pending("The theme-return chart") : (() => {
   const rows = demand_baskets.map(d => ({date: new Date(d.date), basket: d.basket === "grid" ? "Grid equipment" : "Nuclear build", v: Math.exp(d.cum) - 1}));
-  return Plot.plot({
+  const endv = d3.rollups(rows, v => v.at(-1), d => d.basket).map(d => d[1]);
+  return figure(Plot.plot({
     width: Math.min(width, 900),
     height: 280, y: {label: "Return beyond the S&P 500", tickFormat: "+.0%", grid: true}, x: {label: null},
     color: {legend: true, range: COLORS},
     marks: [Plot.ruleY([0]), Plot.line(rows, {x: "date", y: "v", stroke: "basket"}),
             Plot.tip(rows, Plot.pointerX({x: "date", y: "v", stroke: "basket", title: d => `${d.basket} ${d3.format("+.0%")(d.v)}`}))]
-  });
+  }), {takeaway: endv.map(d => `${d.basket}: ${d3.format("+.0%")(d.v)} beyond the S&P 500`).join("; ") + ` (to ${d3.utcFormat("%-d %b %Y")(endv[0].date)}).`,
+    data: rows.map(d => ({date: d3.utcFormat("%Y-%m-%d")(d.date), basket: d.basket, v: d.v})), columns: {date: "Date", basket: "Basket", v: "Return beyond S&P 500"}, filename: "theme-baskets.csv"});
 })()
 ```
 

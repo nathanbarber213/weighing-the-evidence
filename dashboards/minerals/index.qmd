@@ -14,11 +14,55 @@ resources: [images/*]
 
 ```{python}
 import sys; sys.path.insert(0, "../..")
-from site_helpers import load, refreshed
-from IPython.display import Markdown
+from site_helpers import load
 ojs_define(ann=load("annual.csv"), meta=load("minerals.csv"), summ=load("summary.csv"), grp=load("groups.csv"),
            prod=load("producers.csv"), tmap=load("tech_map.csv"), mon=load("monthly.csv"))
-Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+# Layer 1 (design standards), computed from the group indexes.
+import pandas as pd
+from site_helpers import headline, provenance, evidence_values, what_would_change
+_g = pd.read_csv("data/groups.csv")
+_last = lambda m: _g[_g.measure == m].sort_values("year").groupby("group").tail(1).set_index("group")
+_P, _R = _last("World production"), _last("Real price")
+_x = lambda v: f"{v / 100:.1f} times"
+_tech = _P.drop("Industry baseline")
+_top, _low = _tech.value.idxmax(), _tech.value.idxmin()
+_base = _P.loc["Industry baseline"]
+_s = pd.read_csv("data/summary.csv")
+_fast = _s.sort_values("world_cagr_10", ascending=False).iloc[0]
+_conc = _s.dropna(subset=["top_share"])
+_n_conc = int((_conc.top_share >= 0.5).sum())
+print(headline(
+    f"World output of battery minerals has grown to about {_x(_P.loc['Batteries and storage'].value)} its early-2000s level, against "
+    f"{_x(_base.value)} for the bulk industrial metals, while their real prices are up only about {round(_R.loc['Batteries and storage'].value - 100)}%: "
+    f"supply has broadly kept pace with the new technologies so far.",
+    range_=f"Production indexes for the five technology groups run from {_x(_tech.value.min())} ({_low.lower()}) to {_x(_tech.value.max())} ({_top.lower()}) "
+           f"their 2000–04 level, through {int(_P.year.max())}.",
+    confidence="moderate",
+    why="Mineral supply is one of the earliest physical signs of whether an energy technology is scaling, and where supply is concentrated it is also a risk to that growth."))
+print(provenance("USGS Data Series 140 and Mineral Commodity Summaries, World Bank Pink Sheet, BLS CPI-U, IEA and other sources for the technology map",
+                 "geometric-mean group indexes, 2000–04 = 100, v2 (22 Dec 2026: grid split from solar and wind)", cadence_days=30))
+print(evidence_values(
+    known=[f"Lithium output has grown about {_fast.world_cagr_10 * 100:.0f}% a year over the last decade, the fastest of the {len(_s)} minerals tracked.",
+           f"For {_n_conc} of the {len(_conc)} minerals with producer data, a single country supplies half or more of reported world output.",
+           "Prices after inflation are volatile: lithium, cobalt and rare earths all spiked and fell within the last five years."],
+    unsure=["What share of each mineral's demand comes from the new technologies; for copper, aluminum, nickel and silicon it is a minority.",
+            "Many minerals are by-products of others (gallium from alumina, tellurium from copper), so their supply does not respond to their own price.",
+            "The latest years are rounded by USGS and spliced from newer sources, so the most recent points are the least certain."],
+    values=["Which minerals belong to each technology, and how central each is (the dot sizes), are editorial choices informed by the IEA and other sources.",
+            "Using 2000–04 as the base period, and geometric rather than weighted averages, shapes how fast each group appears to grow.",
+            "Whether concentrated supply is a problem depends on judgments about trade and security that the data cannot settle."]))
+print(what_would_change([
+    ("Export controls or supply policy", "such as China's on gallium, germanium and graphite, can move prices sharply regardless of demand from new technologies."),
+    ("A slowdown in construction and in China's economy", "would pull the bulk-metal indexes (grid, industry baseline) down more than the battery and solar indexes."),
+    ("The annual USGS revisions each January", "often restate the latest year's production and price, and occasionally change a price definition.")]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 ```{ojs}
@@ -68,7 +112,9 @@ Each dot links a mineral to a technology group; bigger dots mean the mineral is 
 {
   const rows = tmap.filter(t => show.includes(t.group));
   const mins = [...new Set(GROUPS.flatMap(g => rows.filter(r => r.group === g).sort((a, b) => b.weight - a.weight).map(r => r.mineral)))];
-  return Plot.plot({
+  const nG = d3.rollups(rows, v => new Set(v.map(d => d.group)).size, d => d.mineral).sort((a, b) => b[1] - a[1]);
+  const most = nG.filter(d => d[1] === nG[0][1]).map(d => nameOf.get(d[0]));
+  return figure(Plot.plot({
     width: Math.min(width, 900), height: 40 + mins.length * 19, marginLeft: width < 600 ? 100 : 130, marginTop: width < 600 ? 80 : 70, marginRight: width < 600 ? 30 : 70,
     x: {domain: GROUPS.filter(g => show.includes(g)), axis: "top", label: null, tickRotate: width < 600 ? -45 : -18, tickFormat: g => width < 600 ? SHORT[g] : g},
     y: {domain: mins, label: null, tickFormat: id => nameOf.get(id) ?? id},
@@ -79,7 +125,8 @@ Each dot links a mineral to a technology group; bigger dots mean the mineral is 
         channels: {Technology: "technology", Role: "role", Process: "process"},
         tip: {format: {x: false, y: false, r: false, fill: false}}})
     ]
-  });
+  }), {takeaway: `${mins.length} minerals feed the ${GROUPS.filter(g => show.includes(g)).length} groups shown; ${most.join(" and ")} appear${most.length > 1 ? "" : "s"} in the most groups (${nG[0][1]}).`,
+    data: rows, columns: {mineral: "Mineral", group: "Group", technology: "Technology", weight: "Centrality (1–3)", role: "Role", process: "Processing chain", source: "Source"}, filename: "mineral-technology-map.csv"});
 }
 ```
 
@@ -96,7 +143,11 @@ groupChart = (measure, ylabel) => {
   const rows = grp.filter(d => d.measure === measure && show.includes(d.group) && d.year >= 1960);
   const last = d3.rollups(rows, v => v.at(-1), d => d.group).map(([, v]) => v);
   const gs = GROUPS.filter(g => show.includes(g));
-  return Plot.plot({
+  const ranked = last.filter(d => d.group !== "Industry baseline").sort((a, b) => b.value - a.value);
+  const base = last.find(d => d.group === "Industry baseline");
+  const x = v => `${(v / 100).toFixed(1)} times`;
+  const take = ranked.length ? `${measure === "World production" ? "Output" : "Real prices"}: ${ranked[0].group.toLowerCase()} ${measure === "World production" ? "has" : "have"} risen most, to ${x(ranked[0].value)} the 2000–04 level by ${ranked[0].year}${base ? `, against ${x(base.value)} for the industry baseline` : ""}.` : "Tick a technology group above to draw this chart.";
+  return figure(Plot.plot({
     width: Math.min(width, 900), height: 360, marginRight: 40,
     y: {type: "log", label: ylabel, grid: true, tickFormat: "~s"}, x: {label: null, tickFormat: "d"},
     color: {domain: gs, range: gs.map(g => GCOL[g]), legend: true},
@@ -108,7 +159,7 @@ groupChart = (measure, ylabel) => {
       Plot.tip(rows, Plot.pointerX({x: "year", y: "value", stroke: "group",
         title: d => `${d.group}, ${d.year}\nIndex ${d3.format(".0f")(d.value)} (2000–04 = 100)\n${d.n} of ${d.of} minerals with data`}))
     ]
-  });
+  }), {takeaway: take, data: rows, columns: {group: "Group", year: "Year", value: "Index (2000–04 = 100)", n: "Minerals with data", of: "Minerals in group"}, filename: `mineral-group-${measure === "World production" ? "production" : "prices"}.csv`});
 }
 groupChart("World production", "World production index (2000–04 = 100) ↑")
 ```
@@ -143,7 +194,8 @@ viewof pick = Inputs.select(summ.filter(d => groupsOf(d.mineral).some(g => show.
       Plot.tip(data, Plot.pointerX({x: "year", y, title: d => `${d.year}: ${fmt(d[y])}\nSource: ${d[srcKey]}`}))
     ]
   });
-  return html`<div class="mineral-card">
+  const take = `${m.name}: ${s.world_cagr_10 != null ? `world output up ${sp1(s.world_cagr_10)} a year over the last decade` : "no world production series"}${s.price_vs_2015 != null ? `, and its real price ${sp0(s.price_vs_2015)} since 2015` : ""}.`;
+  return figure(html`<div class="mineral-card">
     <div class="mineral-head"><strong>${m.name}</strong> ${groupsOf(pick).map(g => html`<span class="type-tag" style="border-color:${GCOL[g]}">${g}</span>`)}</div>
     <ul class="uses">${uses.map(u => html`<li><strong>${u.technology}:</strong> ${u.role}. <span class="text-muted">${u.process}</span> <a href="${u.source}" target="_blank" rel="noopener">Source</a></li>`)}</ul>
     <div class="stat-tiles">
@@ -156,7 +208,7 @@ viewof pick = Inputs.select(summ.filter(d => groupsOf(d.mineral).some(g => show.
     <h5>World production (${m.unit})</h5>
     ${w.length ? chart(w, "world", "Metric tons ↑", tons, "world_src") : html`<p class="text-muted">USGS does not publish a world production series for ${m.name.toLowerCase()}.</p>`}
     <p class="small text-muted">Blue: USGS historical statistics (Data Series 140). Orange dots: later years spliced on from ${m.recent_price_series ? `“${m.recent_price_series}”` : "newer sources"}${m.price_link_year ? `, linked at ${m.price_link_year}` : ""} and USGS Mineral Commodity Summaries production figures. Price splices carry over growth rates, not levels, so a change of price definition doesn't create a jump.</p>
-  </div>`;
+  </div>`, {takeaway: take, data: rows, columns: {year: "Year", price: "Real price (2025 $/t)", price_src: "Price source", world: "World production (t)", world_src: "Production source"}, filename: `${pick}-annual.csv`});
 }
 ```
 
@@ -191,7 +243,9 @@ viewof mets = Inputs.checkbox(METALS, {label: "Metals", value: ["Copper", "Alumi
   const PAL = ["#257de0", "#f47230", "#00b894", "#d99500", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"];
   const col = new Map(METALS.map((m, i) => [m, PAL[i]]));
   const last = d3.rollups(data, v => v.at(-1), d => d.metal).map(([, v]) => v);
-  return Plot.plot({
+  const srt = [...last].sort((a, b) => b.idx - a.idx);
+  const take = srt.length ? `Since January 2015, ${srt[0].metal.toLowerCase()} has risen most after inflation (index ${d3.format(".0f")(srt[0].idx)})${srt.length > 1 ? ` and ${srt.at(-1).metal.toLowerCase()} least (${d3.format(".0f")(srt.at(-1).idx)})` : ""}, through ${d3.utcFormat("%b %Y")(srt[0].date)}.` : "Tick a metal to draw this chart.";
+  return figure(Plot.plot({
     width: Math.min(width, 900), height: 340, marginRight: 80,
     y: {type: "log", label: "Real price index (Jan 2015 = 100) ↑", grid: true}, x: {label: null},
     color: {domain: sel, range: sel.map(m => col.get(m)), legend: true},
@@ -200,7 +254,7 @@ viewof mets = Inputs.checkbox(METALS, {label: "Metals", value: ["Copper", "Alumi
       Plot.text(last, {x: "date", y: "idx", text: "metal", dx: 5, textAnchor: "start", fontSize: 11, fill: "currentColor"}),
       Plot.tip(data, Plot.pointerX({x: "date", y: "idx", stroke: "metal",
         title: d => `${d.metal}, ${d3.utcFormat("%b %Y")(d.date)}\n${d3.format(",.0f")(d.real)} (2025 $, ${d.unit})\nIndex ${d3.format(".0f")(d.idx)}`}))]
-  });
+  }), {takeaway: take, data: data.map(d => ({...d, date: d3.utcFormat("%Y-%m")(d.date)})), columns: {metal: "Metal", date: "Month", real: "Real price (2025 $)", unit: "Unit", idx: "Index (Jan 2015 = 100)"}, filename: "metals-monthly.csv"});
 }
 ```
 
@@ -245,6 +299,7 @@ import json
 from pathlib import Path
 p = Path("images/images.json")
 imgs = json.loads(p.read_text()) if p.exists() else {}
+from IPython.display import Markdown
 Markdown("The mineral photos in the margin come from Wikimedia Commons, shown slightly faded over a drawn crystal-lattice background:\n\n" + "\n".join(
     f"- **{v['label']}:** [{v['title']}]({v['page']}) by {v['artist']}, [{v['license']}]({v['license_url']})" if v.get("license_url") else
     f"- **{v['label']}:** [{v['title']}]({v['page']}) by {v['artist']}, {v['license']}"

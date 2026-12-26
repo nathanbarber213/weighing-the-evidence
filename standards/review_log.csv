@@ -1,0 +1,28 @@
+group,item,flu,minerals,energy,etf,socialism,christian,ane,jazz,notes
+How readers may misread it,"First number seen is the finding or range, not a lone point estimate",Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+How readers may misread it,High-stakes probabilities shown in both frames,Pass,N/A,N/A,Fixed,N/A,N/A,N/A,N/A,"flu: Protection given as cases avoided per 100 and as a percentage. | etf: Fill and stop odds now show both, e.g. “48% (52% not)”."
+How readers may misread it,Relative changes come with absolute values,Fixed,Pass,Pass,Pass,Pass,N/A,N/A,N/A,flu: Headline gives “about 4 in 100” alongside the percentage.
+How readers may misread it,Base rates stated before conditional results,Fixed,N/A,N/A,N/A,N/A,N/A,N/A,N/A,flu: Headline opens with how many people catch flu in a typical season.
+How readers may misread it,Large quantities have a concrete comparison,Pass,Pass,Pass,Pass,Pass,N/A,N/A,N/A,
+How readers may misread it,Layer 1 states the main conclusion plainly,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+Choices we made as designers,Y-axis baseline is justified (bars start at zero),Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,minerals: Index lines use a labelled log scale.
+Choices we made as designers,Time window does not flatter a conclusion,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,flu: Window set by data availability (2014–15 onward). | energy: Start year is adjustable; default 2010.
+Choices we made as designers,Aggregation does not hide a subgroup reversal,Pass,Pass,Pass,Pass,Pass,Pass,Pass,N/A,socialism: Scores shown by administration and by action type.
+Choices we made as designers,"Default view is the most decision-relevant, not the most dramatic",Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,"energy: Defaults to solar and the Inflation Reduction Act, the largest recent measure. | ane: Defaults to mainstream critical dates; stated in the evidence box."
+Choices we made as designers,"Omitted data, regions or scenarios listed with reasons",Pass,Pass,Open,Pass,Pass,Pass,Open,Pass,"energy: Event list states its selection rule but does not yet name notable omitted policies. | ane: Only well-known parallels are included, which may favour striking resemblances; noted, not yet quantified."
+Choices we made as designers,Colour choices pass no unintended judgment,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,"socialism: Directions in orange and blue, not red and green. | christian: Leaning colours are brown and blue, not party red and blue; reviewed."
+Choices we made as designers,Someone argued for an alternative framing,Open,Open,Open,Open,Open,Open,Open,Open,
+The data and models,"Missing, imputed and stale data visibly marked",Fixed,Pass,Pass,Pass,Pass,Pass,Pass,Pass,flu: Seasons not yet checked against CDC now drawn hollow. | minerals: Spliced years shown as orange dots. | energy: Partial 2026 year and import code changes noted.
+The data and models,Selection and survivorship bias checked,Pass,Pass,Pass,Pass,Pass,Pass,Open,Pass,etf: Funds chosen before testing; demand tests walk forward. | socialism: Actions drawn at random. | ane: See omitted-data note.
+The data and models,Stated uncertainty says what it covers,Pass,Pass,Pass,Pass,Fixed,Pass,Pass,Pass,flu: Range reflects the rule's past misses only; stated. | socialism: Added 90% resampling ranges for sampling error; scorer and weighting uncertainty stated in words. | christian: Scores flagged as interpretive.
+The data and models,AI-assisted text checked against the source data,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,
+Accessibility,Meaning never carried by colour alone,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+Accessibility,Text contrast at least 4.5:1,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+Accessibility,Palette checked for colour-vision deficiency,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,
+Accessibility,Every chart has takeaway alt text,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+Accessibility,Every chart has a data table or download,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+Accessibility,Controls work by keyboard with visible focus,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+Accessibility,Tested with a screen reader,Open,Open,Open,Open,Open,Open,Open,Open,
+Accessibility,Nothing is shown only on hover,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,Fixed,
+Accessibility,Layout holds at 375 px and 200% zoom,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,
+Accessibility,Works in grayscale and on a projector,Open,Open,Open,Open,Open,Open,Open,Open,

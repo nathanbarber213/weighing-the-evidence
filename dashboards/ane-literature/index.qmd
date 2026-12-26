@@ -14,12 +14,49 @@ resources: [margin-texts.js]
 
 ```{python}
 import sys; sys.path.insert(0, "../..")
-from site_helpers import load, refreshed
-from IPython.display import Markdown
+from site_helpers import load
 ojs_define(texts=load("texts.csv"), dat=load("datings.csv"), par=load("parallels.csv"),
            el=load("elements.csv"), ord=load("order.csv"), dirs=load("directions.csv"),
            theories=load("theories.csv"))
-Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+# Layer 1 (design standards), computed from the parallels and dating tables.
+import pandas as pd
+from site_helpers import headline, provenance, evidence_values, what_would_change
+_p = pd.read_csv("data/parallels.csv"); _o = pd.read_csv("data/order.csv")
+_first = lambda c: int(((_o.camp == c) & (_o.order == "Ancient Near East text first")).sum())
+_n = lambda c: int((_o.camp == c).sum())
+_older = int(_p.main_view.str.startswith("older_to_bible").sum())
+print(headline(
+    f"In {_older} of {len(_p)} well-known parallels, most scholars think the biblical writers drew on older Near Eastern texts or traditions, "
+    f"usually indirectly; in the other {len(_p) - _older} they see a shared tradition, and in none is biblical priority the majority view.",
+    range_=f"{int((_p.strength >= 4).sum())} parallels rated 4–5 (specific correspondence or likely direct use), {int((_p.strength <= 2).sum())} rated 2 (a common theme). "
+           f"Whether the older text is clearly earlier depends on how the Bible is dated: {_first('Mainstream critical')} of {_n('Mainstream critical')} under mainstream critical dates, "
+           f"{_first('Traditional')} of {_n('Traditional')} under traditional dates.",
+    confidence="moderate",
+    why="Readers weighing what these resemblances mean for the Bible's origins can see how much depends on the evidence and how much on the dating assumptions brought to it."))
+print(provenance("published translations and scholarship cited for each text and parallel (see Data sources)",
+                 "five-point strength scale and three dating camps, v1 (20 Dec 2026)"))
+print(evidence_values(
+    known=["The older texts' existence by a given date rests on surviving tablets and papyri with archaeological or scribal dates (the grey bars).",
+           f"The {len(_p)} parallels and the shared elements behind each are documented in published scholarship, cited on every card.",
+           "Several older texts, such as the Gilgamesh flood story and the Instruction of Amenemope, survive in copies centuries older than any biblical manuscript."],
+    unsure=["When the biblical passages were written: the three dating camps differ by many centuries, and none can be settled by manuscripts alone.",
+            "Whether a resemblance reflects direct copying, a shared oral tradition or independent invention.",
+            "The strength scores are the author's synthesis of scholarly assessments, not a measurement."],
+    values=["What these parallels imply for faith or for the Bible's authority is a theological judgment the page leaves to the reader.",
+            "Which dating camp to treat as default is a choice; the page defaults to mainstream critical dates because they are the most common in the academic literature, and the other camps are one click away.",
+            "Including a theory under “intriguing but unproven” rather than in the main list reflects the author's reading of its support."]))
+print(what_would_change([
+    ("New manuscript finds", "such as an early copy of a biblical book, would narrow the dating ranges and could reverse which text appears to be first."),
+    ("Re-dating of an older text's oldest copy", "would move the dashed reference line and change the order for that parallel."),
+    ("A shift in scholarly consensus on a parallel", "(for example, toward a shared tradition rather than borrowing) would change its arrow and strength.")]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 
@@ -114,7 +151,9 @@ Older texts on the left, biblical texts on the right, each column in order of th
   const short = t => { t = t.split(" (")[0]; return t.length > n ? t.slice(0, n - 1) + "…" : t; };
   ane.forEach(d => node(g, d, xL, yL.get(d.id), "end", narrow ? short(d.title) : `${short(d.title)} · ${yr(d.earliest)}`));
   bib.forEach(d => node(g, d, xR, yR.get(d.id), "start", narrow ? short(d.title) : `${yr(bibFrom(d.id))} · ${short(d.title)}`));
-  return svg.node();
+  return figure(svg.node(), {takeaway: `${shownPar.length} parallels shown; under ${camp.toLowerCase()} dates the older text is clearly first in ${shownPar.filter(d => orderOf(d.id) === "Ancient Near East text first").length}.`,
+    data: shownPar.map(d => ({title: d.title, ane: textById.get(d.ane_text)?.title, bible: textById.get(d.bible_text)?.title, strength: d.strength, view: d.main_view_label, order: orderOf(d.id)})),
+    columns: {title: "Parallel", ane: "Older text", bible: "Biblical text", strength: "Strength (1–5)", view: "Majority view", order: `Order under ${camp} dates`}, filename: "ane-parallels.csv"});
 }
 ```
 
@@ -149,7 +188,7 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
   const marks = Object.entries(lane).map(([k, dy]) => Plot.ruleY(rows.filter(d => d.kind === k),
     {y: "title", x1: d => d.from_year === d.to_year ? d.from_year - 8 : d.from_year, x2: d => d.from_year === d.to_year ? d.to_year + 8 : d.to_year,
      dy, stroke: color, strokeWidth: 5, strokeLinecap: "round", strokeOpacity: d => d.t.corpus === "Hebrew Bible" && d.camp !== camp ? 0.45 : 1}));
-  return Plot.plot({
+  return figure(Plot.plot({
     width: Math.min(width, 1000), height: order.length * 24 + 60, marginLeft: width < 600 ? 120 : 290, marginRight: 20,
     x: {domain: [-2400, -100], grid: true, label: width < 600 ? "Years BCE" : null, tickFormat: width < 600 ? (v => -v) : yr, ticks: width < 600 ? 4 : undefined},
     y: {domain: order, label: null, tickFormat: t => { const n = width < 600 ? 20 : 42; t = width < 600 ? t.split(" (")[0] : t; return t.length > n ? t.slice(0, n - 1) + "…" : t; }},
@@ -160,7 +199,8 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
       sel ? Plot.text([sel], {x: "ane_by", y: () => order[0], text: d => `${textById.get(d.ane_text).title.split(" (")[0]} exists by ${yr(d.ane_by)}`, dy: -8, dx: 4, textAnchor: "start", fill: "#eb6834", fontSize: 11}) : null,
       Plot.tip(rows, Plot.pointer({y: "title", x: d => (d.from_year + d.to_year) / 2, title: d => `${d.title}\n${d.camp}: ${yr(d.from_year)}${d.from_year !== d.to_year ? " – " + yr(d.to_year) : ""}\n${d.basis}`}))
     ]
-  });
+  }), {takeaway: sel ? `${textById.get(sel.ane_text).title.split(" (")[0]} existed in writing by ${yr(sel.ane_by)}; the biblical dating camps place ${textById.get(sel.bible_text).title.split(" (")[0]} anywhere from ${yr(d3.min(rows.filter(d => d.text_id === sel.bible_text), d => d.from_year))} to ${yr(d3.max(rows.filter(d => d.text_id === sel.bible_text), d => d.to_year))}.` : "",
+    data: rows, columns: {title: "Text", camp: "Date type or camp", from_year: "From (negative = BCE)", to_year: "To", basis: "Basis"}, filename: "ane-dates.csv"});
 }
 ```
 
@@ -183,7 +223,7 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
 ```{ojs}
 {
   const rows = shownPar.slice().sort((a, b) => b.strength - a.strength || a.title.localeCompare(b.title));
-  return Plot.plot({
+  return figure(Plot.plot({
     width: Math.min(width, 900), height: rows.length * (width < 600 ? 40 : 26) + 50, marginLeft: width < 600 ? 8 : 380, marginRight: width < 600 ? 20 : 150, marginTop: width < 600 ? 22 : 20,
     x: {domain: [0, 5], ticks: [1, 2, 3, 4, 5], label: width < 600 ? "Strength →" : "Strength (1 = common theme, 5 = likely direct use) →", grid: true},
     y: {domain: rows.map(d => d.title), label: null, axis: width < 600 ? null : "left", tickFormat: t => t.length > 60 ? t.slice(0, 59) + "…" : t},
@@ -193,7 +233,8 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
       Plot.text(rows, {y: "title", x: "strength", text: d => `${d.strength_label}${orderOf(d.id) === "Ancient Near East text first" ? "" : " *"}`, dx: 6, textAnchor: "start", fill: "#52514e", fontSize: 11}),
       Plot.tip(rows, Plot.pointerY({y: "title", x: "strength", title: d => `${d.title}\n${d.types.replaceAll("|", ", ")}\n${d.summary}`}))
     ]
-  });
+  }), {takeaway: rows.length ? `The strongest is ${rows[0].title} (${rows[0].strength}, ${rows[0].strength_label.toLowerCase()}); ${rows.filter(d => d.strength >= 4).length} of ${rows.length} shown are rated 4 or 5.` : "",
+    data: rows, columns: {title: "Parallel", strength: "Strength (1–5)", strength_label: "Meaning", types: "Types of resemblance", summary: "Summary"}, filename: "ane-strength.csv"});
 }
 ```
 

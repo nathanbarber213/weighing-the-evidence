@@ -4,6 +4,7 @@ project:
   resources:
     - "assets/*"
     - "dashboards/*/data/*.csv"   # publish each dashboard's data so readers can download it
+    - "standards/*.csv"
 
 website:
   title: "Weighing the Evidence"          # TODO: rename your site
@@ -38,14 +39,18 @@ website:
       - text: Blog
         href: blog.qmd
       - text: About
-        href: about.qmd
+        menu:
+          - text: About this site
+            href: about.qmd
+          - text: How pages are designed and checked
+            href: standards.qmd
     right:
       - icon: github
         href: "https://github.com/nathanbarber213/weighing-the-evidence"
       - icon: rss
         href: blog.xml
   page-footer:
-    center: "Code and data for every page are public. Corrections welcome."
+    center: "Code and data for every page are public. Corrections welcome. [How pages are designed and checked](/standards.qmd)"
 
 format:
   html:

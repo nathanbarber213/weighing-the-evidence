@@ -1,0 +1,87 @@
+---
+title: "How these pages are designed and checked"
+subtitle: "The decision-communication standards behind every dashboard, the review of each page against them, and the record of changes"
+date: 2026-12-26
+toc: true
+---
+
+Every dashboard on this site is meant to help a reader understand what is known about a question, how sure anyone can be, and what that means for a decision of their own. To that end the pages follow a written set of design standards, drawn from research on risk communication, uncertainty visualization and decision science. This page explains how those standards appear on the dashboards, records the most recent review of each page against the standards' checklists, and keeps a log of changes.
+
+## What every page now has
+
+- **A key finding at the top.** The conclusion is stated as a full sentence, with its range and a plain statement of how sure the evidence allows anyone to be, so that a reader who stops after five seconds still leaves with the main point and its uncertainty.
+- **Evidence, uncertainty and value judgments kept apart.** A three-part box distinguishes what the data show, what remains uncertain, and which parts of the page rest on choices or values rather than evidence. Many disagreements about “the data” turn out to be disagreements about priorities.
+- **What would change the view.** Pages that make an estimate or draw a conclusion name the two or three developments that would move it most.
+- **Provenance and freshness.** Each page states its sources, its method and version, its owner and when its data were last updated, and shows a warning when an automatic refresh is overdue.
+- **Accessible charts.** Every chart states its takeaway in a sentence (which is also what a screen reader announces), and the numbers behind it are available in a table and as a download, so that nothing depends on hovering with a mouse.
+- **Words of likelihood with numbers.** Where a page says “likely” or “unlikely”, it uses one calibrated scale and gives the number as well.
+- **Consistent visual tokens.** Text, gridline and status colours, a single system typeface, tabular figures for numbers, and visible keyboard focus follow the standards' defaults.
+
+```{python}
+#| output: asis
+import sys; sys.path.insert(0, ".")
+import pandas as pd, html
+from site_helpers import likelihood_scale
+md = lambda df: "\n".join(["| " + " | ".join(df.columns) + " |", "|" + "---|" * len(df.columns)] + ["| " + " | ".join(str(v) for v in r) + " |" for r in df.itertuples(index=False)]) + "\n"
+print(likelihood_scale())
+```
+
+## Review against the checklists {#review}
+
+Each page was reviewed on 26 December 2026 against the bias-review and accessibility checklists. **Pass** means the page met the item before this review, **Fixed** means it was changed in this review to meet it, **Not applicable** means the item does not arise on that page, and **Open** means the item is not yet met; the reason is given in the notes. Two items are open on every page because they require people rather than code: a reviewer with a different stake who argues for an alternative framing, and a test with a screen reader. Grayscale and projector checks are also still to be done.
+
+```{python}
+#| output: asis
+log = pd.read_csv("standards/review_log.csv", keep_default_na=False)
+PAGES = {"flu": "Flu", "minerals": "Minerals", "energy": "Energy policy", "etf": "ETF tools", "socialism": "Socialism",
+         "christian": "Christian", "ane": "Ancient Near East", "jazz": "Jazz"}
+SYM = {"Pass": "✓ Pass", "Fixed": "✓ Fixed", "N/A": "– Not applicable", "Open": "○ Open"}
+out = []
+for g, rows in log.groupby("group", sort=False):
+    out.append(f"<h3>{html.escape(g)}</h3><div class='wte-table-wrap' tabindex='0' role='region' aria-label='{html.escape(g)}'><table class='review'><thead><tr><th scope='col'>Item</th>"
+               + "".join(f"<th scope='col'>{v}</th>" for v in PAGES.values()) + "</tr></thead><tbody>")
+    for _, r in rows.iterrows():
+        out.append("<tr><th scope='row'>" + html.escape(r["item"]) + "</th>" + "".join(
+            f"<td class='st-{r[k].lower().replace('/', '')}'>{SYM[r[k]]}</td>" for k in PAGES) + "</tr>")
+    out.append("</tbody></table></div>")
+    notes = [n for n in rows["notes"] if n]
+    if notes:
+        out.append("<ul class='review-notes'>" + "".join(
+            f"<li><b>{html.escape(r['item'])}.</b> " + " ".join(html.escape(PAGES[x.split(': ', 1)[0]] + ': ' + x.split(': ', 1)[1].rstrip('.') + '.') for x in r["notes"].split(" | ")) + "</li>"
+            for _, r in rows.iterrows() if r["notes"]) + "</ul>")
+print("```{=html}\n" + "".join(out) + "\n```")
+```
+
+## Intended readings {#intended-readings}
+
+The testing protocol begins by writing down what a reader should take away from each page and which decision it should help with. These are the readings each page is designed to produce, and the ones a test with readers would check against.
+
+```{python}
+#| output: asis
+ir = pd.read_csv("standards/intended_readings.csv")
+for _, r in ir.iterrows():
+    print(f"**{r.title}.** *Decision it supports:* {r.decision}.\n\n1. {r.takeaway1}\n2. {r.takeaway2}\n3. {r.takeaway3}\n")
+```
+
+## Testing log {#testing}
+
+Before a first release or a major redesign, the standards call for showing each page cold to five to eight people from its intended audience, on the device they would really use, and asking five questions: what is this telling you; what is the most likely outcome and what range is plausible; how sure are the authors; given this, what would you do; and what was confusing or missing. Misreadings of the range, the confidence and the conclusion are counted separately, and anything misread by two or more people is fixed and retested. Each round is recorded below; the template is [testing_log.csv](standards/testing_log.csv).
+
+```{python}
+#| output: asis
+t = pd.read_csv("standards/testing_log.csv")
+print("*No testing rounds have been recorded yet.*" if t.empty else md(t))
+```
+
+## Change log {#change-log}
+
+```{python}
+#| output: asis
+cl = pd.read_csv("standards/changelog.csv").sort_values("date", ascending=False)
+cl["date"] = pd.to_datetime(cl["date"]).dt.strftime("%-d %b %Y")
+print(md(cl.rename(columns={"date": "Date", "page": "Page", "change": "Change"})))
+```
+
+## Maintenance
+
+Each dashboard has one named owner (currently Nathan Barber for all of them). The checklists are re-run at least once a year and whenever a page's audience or purpose changes, and any methodological change is recorded in the change log above. Where the author has a stake in a decision a page informs, the page says so.

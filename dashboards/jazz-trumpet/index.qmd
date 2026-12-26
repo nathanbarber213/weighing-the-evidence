@@ -13,10 +13,34 @@ date: 2026-12-24
 ```{python}
 import sys; sys.path.insert(0, "../..")
 import pandas as pd
-from site_helpers import load, refreshed, quiz, pick_options
-from IPython.display import Markdown
+from site_helpers import load, quiz, pick_options, headline, provenance, evidence_values
 ojs_define(players=load("players.csv"), clips=load("clips.csv"), styles=load("styles.csv"), links=load("links.csv"))
-Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+_pl = pd.read_csv("data/players.csv"); _st = pd.read_csv("data/styles.csv")
+print(headline(
+    "Over a century the jazz trumpet swung between two poles, the brilliant soloist and the restrained or collective voice, and each new style "
+    "was largely a reaction to the one before it.",
+    range_=f"{len(_pl)} players and {len(_st)} styles, from New Orleans in the 1910s to the present; each player is heard in one recording chosen to show their sound.",
+    confidence="interpretive",
+    why="Hearing the styles side by side, with what changed between them, makes the history audible rather than a list of names.",
+    mode="Informs"))
+print(provenance("Wikipedia (dates), record-label YouTube channels (recordings), standard jazz histories (style descriptions)",
+                 "curated selection of 20 players, v1 (24 Dec 2026)"))
+print(evidence_values(
+    known=["Birth and death dates, checked against Wikipedia (Woody Shaw's still to be confirmed).",
+           "Every recording is the label's own upload, with its original session year.",
+           "Mentor and bandmate links are documented events, such as Armstrong joining King Oliver's band in 1922."],
+    unsure=["“Influence” links simplify what musicians absorb from many sources.",
+            "Style dates are approximate, and the styles overlapped for decades."],
+    values=["Which twenty players to include is a judgment; important trumpeters left out are named under Reading the history.",
+            "Assigning each player one main style, and choosing one recording to represent them, inevitably simplifies careers that spanned several idioms."]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 ```{ojs}
@@ -71,7 +95,8 @@ viewof pickStyles = Inputs.checkbox(styles.map(s => s.id), {label: "Styles", val
         title: d => `${d.name} (${life(d)})\n${styleById.get(d.era).name}\n${d.horn}\n\nFeatured: \u201c${d.clip.tune}\u201d (${d.clip.year})`}))
     ]
   });
-  return html`${top}${main}`;
+  return figure(html`${top}${main}`, {takeaway: `${rows.length} players shown; the longest recording career here is ${(p => `${p.name}'s (${p.active_from}–${Math.min(+p.active_to, p.died ?? NOW)})`)([...rows].sort((a, b) => (Math.min(+b.active_to, b.died ?? NOW) - b.active_from) - (Math.min(+a.active_to, a.died ?? NOW) - a.active_from))[0])}.`,
+    data: rows, columns: {name: "Player", born: "Born", died: "Died", active_from: "Career from", active_to: "Career to", era: "Main style", styles: "Styles", horn: "Instrument"}, filename: "jazz-trumpet-players.csv"});
 }
 ```
 
@@ -178,7 +203,8 @@ The network links players through documented relationships: a mentor and a young
   node.call(d3.drag().on("drag", (e, d) => { d.x = Math.max(20, Math.min(W - 20, e.x)); d.y = Math.max(16, Math.min(H - 16, e.y)); place(); }));
   const legend = html`<div class="jt-legend">${Object.entries(TYPE).map(([k, t]) => html`<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${t.c}" stroke-width="2" stroke-dasharray="${t.d ?? ""}"/></svg>${t.n}</span>`)}
     <span class="jt-sep">Dots:</span>${styles.map(s => html`<span><i style="background:${ERA[s.id]}"></i>${s.name}</span>`)}</div>`;
-  return html`${legend}${svg.node()}`;
+  return figure(html`${legend}${svg.node()}`, {takeaway: `${links.length} documented connections link ${new Set(links.flatMap(l => [l.source, l.target])).size} of the ${P.length} players; ${P.length - new Set(links.flatMap(l => [l.source, l.target])).size} has no documented link to the others.`,
+    data: links.map(l => ({from: P.find(p => p.id === (l.source.id ?? l.source)).name, to: P.find(p => p.id === (l.target.id ?? l.target)).name, type: l.type, note: l.note})), columns: {from: "From", to: "To", type: "Connection", note: "Detail"}, filename: "jazz-trumpet-network.csv"});
 }
 ```
 

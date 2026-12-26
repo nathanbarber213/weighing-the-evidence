@@ -11,10 +11,49 @@ date: 2026-12-20
 
 ```{python}
 import sys; sys.path.insert(0, "../..")
-from site_helpers import load, refreshed
-from IPython.display import Markdown
+from site_helpers import load
 ojs_define(seasons=load("seasons.csv"), ili=load("ili_weekly.csv"), evidence=load("evidence.csv"), burden=load("burden.csv"))
-Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+# Layer 1 (design standards): finding, range and confidence, computed from this page's data.
+import pandas as pd
+from site_helpers import headline, provenance, evidence_values, what_would_change, likelihood_scale
+_se = pd.read_csv("data/seasons.csv"); _fc = _se[_se.forecast.astype(bool)].iloc[0]
+_past = _se[(~_se.forecast.astype(bool)) & _se.actual.notna()]
+_b = pd.read_csv("data/burden.csv"); _ill = _b[(_b.measure == "illnesses") & ~_b.status.str.startswith("so far")].value
+_base = _ill.median(); _avoid = _base * _fc.ve / 100
+R = lambda x: int(float(x) + 0.5)  # round half up, matching the charts
+_bt = pd.read_csv("data/forecast_backtest.csv") if __import__("os").path.exists("data/forecast_backtest.csv") else None
+print(headline(
+    f"In a typical season about {R(_base)} in 100 Americans catch flu; this season's shot is expected to cut that risk by "
+    f"about {R(_fc.ve)}%, so roughly {R(_avoid)} in 100 vaccinated people avoid a case they would otherwise have caught.",
+    range_=f"Effectiveness {_fc.ve_lo:.0f}–{_fc.ve_hi:.0f}% for {_fc.season}, a range that would have contained the forecast rule's miss in 8 of 10 past seasons. "
+           f"Measured seasons since 2014–15 ran from {_past.actual.min():.0f}% to {_past.actual.max():.0f}%.",
+    confidence="moderate",
+    why="Whether to get a flu shot, and how much protection to expect from it, depends on both how well it works and how much flu is going around."))
+print(provenance("CDC Flu VE Network and MMWR, CDC disease-burden estimates, CDC FluView via Delphi Epidata, published trials and studies (linked below)",
+                 "four-season-average forecast rule v2 (22 Dec 2026)", cadence_days=7))
+print(evidence_values(
+    known=[f"Across {len(_past)} measured seasons the shot averaged about {_past.actual.mean():.0f}% effectiveness against doctor-visit flu, reaching 50% in only {int((_past.actual >= 50).sum())}.",
+           "In randomized trials of healthy adults, lab-confirmed flu fell from 2.3% to 0.9% of people over a season.",
+           f"In a typical season about {_base:.0f}% of Americans catch flu (CDC model estimates)."],
+    unsure=["How well the 2026–27 strains match the viruses that circulate; mismatch is the main reason effectiveness varies.",
+            "The 2014–22 seasonal figures are not yet checked against the CDC's own table.",
+            "Protection against severe illness and against spreading flu rests on observational studies, which may be confounded."],
+    values=["Whether a reduction of this size is worth a shot depends on personal risk, health, cost and convenience; this page does not make that call.",
+            "How to weigh a mild illness avoided against side effects and time is a matter of individual priorities.",
+            "Which outcome matters most (illness, hospital stays or passing flu on) is a choice the reader makes."]))
+print(what_would_change([
+    ("A new H3N2 subclade that escapes the updated strain", "could pull effectiveness down to about 25–35%, as in poorly matched past seasons."),
+    ("A season dominated by H1N1 or influenza B", "has historically produced 50–60%, above the central estimate."),
+    ("The CDC's interim estimate (usually February or March)", "will replace the rule-based estimate on this page when it is published.")]))
+print(likelihood_scale())
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 ## Dashboard
@@ -49,7 +88,8 @@ veLegend = {
   const sw = (svg, label) => html`<span class="ve-key">${svg}${label}</span>`;
   const s = inner => html`<svg width="22" height="16" viewBox="0 0 22 16">${inner}</svg>`;
   return html`<div class="ve-legend">
-    ${sw(s(svg`<circle cx="11" cy="8" r="5.5" fill="${C.measured}"/>`), "Measured, all ages")}
+    ${past.some(d => d.verified === "yes") ? sw(s(svg`<circle cx="11" cy="8" r="5.5" fill="${C.measured}"/>`), "Measured, all ages (checked against CDC)") : ""}
+    ${past.some(d => d.verified !== "yes" && d.ve != null && !d.partial) ? sw(s(svg`<circle cx="11" cy="8" r="5" fill="white" stroke="${C.measured}" stroke-width="2"/>`), "Measured, all ages (hollow: not yet checked against CDC's published table)") : ""}
     ${sw(s(svg`<path d="M11 2 L17 13 L5 13 Z" fill="${C.child}"/>`), "Measured, children only")}
     ${sw(s(svg`<rect x="7" y="1" width="8" height="14" rx="4" fill="${C.range}" fill-opacity="0.22"/><line x1="5" x2="17" y1="8" y2="8" stroke="${C.range}" stroke-width="2"/>`), "Range across ages/outcomes (line = midpoint used)")}
     ${sw(s(svg`<line x1="1" x2="21" y1="8" y2="8" stroke="${C.forecast}" stroke-width="2" stroke-dasharray="4 3"/><rect x="8" y="5" width="6" height="6" fill="white" stroke="${C.forecast}" stroke-width="1.5"/>`), "Pre-season forecast (average of prior 4 seasons)")}
@@ -59,7 +99,7 @@ veLegend = {
 ```
 
 ```{ojs}
-Plot.plot({
+figure(Plot.plot({
     width: Math.min(width, 900),
   height: 400, marginLeft: 44, marginBottom: 55,
   x: {label: null, domain: seasons.map(d => d.season), tickRotate: -30},
@@ -72,7 +112,7 @@ Plot.plot({
     Plot.tickY(past.filter(d => d.ve == null && d.actual != null), {x: "season", y: "actual", stroke: C.range, strokeWidth: 2, inset: 8}),
     Plot.line(seasons.filter(d => d.baseline_forecast != null), {x: "season", y: "baseline_forecast", stroke: C.forecast, strokeWidth: 2, strokeDasharray: "5 4"}),
     Plot.dot(seasons.filter(d => d.baseline_forecast != null), {x: "season", y: "baseline_forecast", symbol: "square", r: 3.5, stroke: C.forecast, fill: "white", strokeWidth: 1.5}),
-    Plot.dot(past.filter(d => d.ve != null && !d.partial), {x: "season", y: "ve", r: 6, fill: C.measured}),
+    Plot.dot(past.filter(d => d.ve != null && !d.partial), {x: "season", y: "ve", r: 6, fill: d => d.verified === "yes" ? C.measured : "white", stroke: C.measured, strokeWidth: 2}),
     Plot.dot(past.filter(d => d.ve != null && d.partial), {x: "season", y: "ve", r: 7, symbol: "triangle", fill: C.child}),
     Plot.dot([fc], {x: "season", y: "ve", r: 7, symbol: "diamond", fill: C.estimate}),
     Plot.tip(seasons, Plot.pointerX({x: "season", y: d => d.actual ?? d.ve ?? 0,
@@ -80,7 +120,8 @@ Plot.plot({
         d.baseline_forecast != null ? `Pre-season forecast ${d.baseline_forecast}%${d.miss != null ? ` (miss ${d.miss > 0 ? "+" : ""}${d.miss})` : ""}` : "",
         d.note].filter(Boolean).join("\n")}))
   ]
-})
+}), {takeaway: `The shot's effectiveness averaged about ${Math.round(avg)}% in 2014–22 and reached 50% in only ${measured.filter(d => d.actual >= 50).length} of ${measured.length} measured seasons; the ${fc.season} estimate is about ${Math.round(fc.ve)}% (likely ${fc.ve_lo}–${fc.ve_hi}%).`,
+  data: seasons, columns: {season: "Season", actual: "Measured VE (%)", baseline_forecast: "Pre-season forecast (%)", miss: "Miss (pts)", ve_lo: "Range low", ve_hi: "Range high", verified: "Checked vs CDC"}, filename: "flu-ve-by-season.csv"})
 ```
 
 The forecast line extends through 2026–27, where its value is also the central estimate for the coming season; the shaded band around it shows the range implied by the rule's past errors.
@@ -102,7 +143,11 @@ viewof outcome = Inputs.radio(new Map([["Got sick", "illnesses"], ["Saw a doctor
   const med = d3.median(past, d => d.value);
   const col = d => d.status === "final" ? "#2a78d6" : d.status === "preliminary" ? "#8fb8ea" : "#eb6834";
   const sea = [...new Set([...rows.map(d => d.season), "2020–21", "2025–26"])].sort();
-  return html`<div class="ve-legend">
+  const lo = d3.min(past, d => d.value), hi = d3.max(past, d => d.value);
+  const what = {illnesses: "catch flu", visits: "see a doctor for flu", hosp: "are hospitalized with flu", deaths: "die of flu"}[outcome];
+  const take = pctUnit ? `In a typical season about ${fmt(med)} of Americans ${what}, from ${fmt(lo)} in the mildest season shown to ${fmt(hi)} in the worst.`
+                       : `In a typical season about ${fmt(med)} in 100,000 Americans ${what}, from ${fmt(lo)} to ${fmt(hi)} per 100,000 across the seasons shown.`;
+  return figure(html`<div class="ve-legend">
       <span class="ve-key"><svg width="14" height="14"><rect width="14" height="14" fill="#2a78d6"/></svg>Final estimate</span>
       <span class="ve-key"><svg width="14" height="14"><rect width="14" height="14" fill="#8fb8ea"/></svg>Preliminary</span>
       <span class="ve-key"><svg width="14" height="14"><rect width="14" height="14" fill="#eb6834"/></svg>This season so far (range)</span>
@@ -118,10 +163,10 @@ viewof outcome = Inputs.radio(new Map([["Got sick", "illnesses"], ["Saw a doctor
       Plot.barY(past, {x: "season", y: "value", fill: col, insetLeft: 4, insetRight: 4}),
       Plot.ruleX(past, {x: "season", y1: "lo", y2: "hi", stroke: "#52514e", strokeWidth: 1.2}),
       Plot.barY(rows.filter(d => d.status.startsWith("so far")), {x: "season", y1: "lo", y2: "hi", fill: "#eb6834", insetLeft: 4, insetRight: 4}),
-      Plot.text(sea.filter(s => s === "2020–21" || s === "2025–26").map(s => ({s})), {x: "s", y: 0, text: d => d.s === "2020–21" ? "almost no flu" : "not yet published", rotate: -90, textAnchor: "start", dx: -4, fill: "#898781", fontSize: 10}),
+      Plot.text(sea.filter(s => s === "2020–21" || s === "2025–26").map(s => ({s})), {x: "s", y: 0, text: d => d.s === "2020–21" ? "almost no flu" : "not yet published", rotate: -90, textAnchor: "start", dx: -4, fill: "#666666", fontSize: 10}),
       Plot.tip(rows, Plot.pointerX({x: "season", y: "value", title: d => `${d.season} (${d.status})\n${fmt(d.value)}${pctUnit ? " of Americans" : " per 100,000"}${d.count ? ` (~${d3.format(".2s")(d.count).replace("M", " million").replace("k", ",000")})` : ""}\n95% range ${fmt(d.lo)} to ${fmt(d.hi)}`}))
     ]
-  })}`;
+  })}`, {takeaway: take, data: rows, columns: {season: "Season", status: "Status", value: pctUnit ? "Share of population (%)" : "Per 100,000", lo: "95% low", hi: "95% high", count: "Estimated count"}, filename: `flu-burden-${outcome}.csv`});
 }
 ```
 
@@ -139,7 +184,8 @@ ili.length === 0
       const start = new Date(ili.find(d => d.season === current && d.season_week === 1).date);
       const rows = ili.map(d => ({...d, x: d3.utcDay.offset(start, 7 * (d.season_week - 1))}));
       const latest = rows.filter(d => d.season === current).at(-1);
-      return Plot.plot({
+      const peaks = d3.rollups(rows.filter(d => d.season !== current), v => d3.max(v, d => d.wili), d => d.season).map(d => d[1]);
+      return figure(Plot.plot({
     width: Math.min(width, 900),
         height: 340, marginLeft: 44, marginBottom: 40,
         x: {type: "utc", label: null, ticks: d3.utcMonth.every(1), tickFormat: d => d3.utcFormat("%b")(d) + (d.getUTCMonth() === 0 ? ` ${d.getUTCFullYear()}` : "")},
@@ -151,7 +197,9 @@ ili.length === 0
           Plot.text([latest], {x: "x", y: "wili", text: d => `${current}: ${d.wili.toFixed(1)}% (week of ${d3.utcFormat("%b %-d")(new Date(d.date))})`, dx: 8, textAnchor: "start", fill: "#2a78d6", fontWeight: 600}),
           Plot.tip(rows, Plot.pointer({x: "x", y: "wili", title: d => `${d.season}, week of ${d3.utcFormat("%b %-d, %Y")(new Date(d.date))}\n${d.wili.toFixed(1)}% of doctor visits were for flu-like illness`}))
         ]
-      });
+      }), {takeaway: `${current}: ${latest.wili.toFixed(1)}% of doctor visits were for flu-like illness in the week of ${d3.utcFormat("%-d %b")(new Date(latest.date))}, against a typical past-season peak of about ${d3.median(peaks).toFixed(1)}%.`,
+        data: rows.filter(d => d.season === current), columns: {date: "Week of", season_week: "Week of season", wili: "Flu-like illness (% of visits)"}, filename: "flu-activity-this-season.csv",
+        note: "The table lists the current season; past seasons are drawn as grey lines for comparison."});
     })()
 ```
 
@@ -207,7 +255,9 @@ The presets come from the CDC estimates above. They count vaccinated and unvacci
 forest = q => {
   const rows = evidence.filter(d => d.question === q).map(d => ({...d, label: `${d.outcome} (${d.population})`,
     kind: d.design.startsWith("Randomized") ? "Randomized trials" : "Observational studies"}));
-  return html`<div class="forest"><h4>${q}</h4>${Plot.plot({
+  const sig = rows.filter(d => d.lo != null && d.lo > 0).length;
+  const take = `Estimates range from ${d3.min(rows, d => d.reduction)}% to ${d3.max(rows, d => d.reduction)}% lower risk with the vaccine; ${(n => n === 1 ? (sig ? "its confidence interval excludes" : "its confidence interval includes") + " no effect" : `${sig} of ${n} confidence intervals exclude no effect`)(rows.filter(d => d.lo != null).length)}.`;
+  return html`<div class="forest"><h4>${q}</h4>${figure(Plot.plot({
     width: Math.min(width, 820), height: (width < 600 ? 50 : 34) * rows.length + 64, marginLeft: width < 600 ? 12 : 400, marginRight: 40, marginTop: width < 600 ? 34 : 26,
     x: {label: "Reduction in risk with the vaccine (%; 0 = no difference)", labelAnchor: "center", labelArrow: "none", domain: [-25, 75], grid: true, tickFormat: d => d === 0 ? "0" : `${d > 0 ? "" : "−"}${Math.abs(d)}%`},
     y: {label: null, domain: rows.map(d => d.label), axis: width < 600 ? null : "left"},
@@ -223,7 +273,7 @@ forest = q => {
       Plot.tip(rows, Plot.pointerY({y: "label", x: "reduction",
         title: d => `${d.outcome}\n${d.population} · ${d.design}\n${d.reduction}% lower${d.lo != null ? ` (95% range ${d.lo} to ${d.hi})` : " (no range reported)"}${d.risk_unvax != null ? `\nRisk if unvaccinated ${d.risk_unvax}%${d.risk_vax != null ? `, vaccinated ${d.risk_vax}%` : ""}` : ""}\n${d.source}`}))
     ]
-  })}</div>`;
+  }), {takeaway: take, data: rows, columns: {outcome: "Outcome", population: "Population", design: "Design", reduction: "Reduction (%)", lo: "95% low", hi: "95% high", risk_unvax: "Risk unvaccinated (%)", risk_vax: "Risk vaccinated (%)", source: "Source"}, filename: "flu-evidence.csv"})}</div>`;
 }
 ```
 

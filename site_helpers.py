@@ -62,3 +62,123 @@ def pick_options(correct: str, others: list[str], n: int = 4) -> tuple[list[str]
     """Answer options in a stable order: the correct one plus distractors, sorted alphabetically."""
     opts = sorted({correct, *[o for o in others if o != correct][: n - 1]})
     return opts, opts.index(correct)
+
+
+# ---------------------------------------------------------------------------
+# Decision-communication components (see standards.qmd and the design standards PDF).
+# Each returns raw HTML; print it from a Python cell marked `#| output: asis`.
+# ---------------------------------------------------------------------------
+import html as _html
+
+OWNER = "Nathan Barber"
+
+# One calibrated likelihood scale for the whole site (IPCC AR6 terms). Words always appear with numbers.
+LIKELIHOOD = [
+    ("virtually certain", 99, 100), ("very likely", 90, 100), ("likely", 66, 100),
+    ("about as likely as not", 33, 66), ("unlikely", 0, 33), ("very unlikely", 0, 10),
+]
+
+
+def likely(p: float) -> str:
+    """A probability (0-100) as a calibrated word paired with its number, e.g. 'likely (about 70%)'."""
+    word = "about as likely as not"
+    for w, lo, hi in LIKELIHOOD:
+        if w in ("virtually certain", "very likely", "likely") and p >= lo:
+            word = w
+            break
+        if w in ("very unlikely", "unlikely") and p <= hi:
+            word = w
+    if p <= 10:
+        word = "very unlikely"
+    elif p <= 33:
+        word = "unlikely"
+    return f"{word} (about {round(p)}%)"
+
+
+def _e(s) -> str:
+    return _html.escape(str(s), quote=False)
+
+
+def _block(s: str) -> str:
+    return "\n```{=html}\n" + s + "\n```\n"
+
+
+CONF = {
+    "high": ("High confidence", "Several independent, good-quality sources agree."),
+    "moderate": ("Moderate confidence", "Reasonable evidence, but with real gaps or disagreement."),
+    "low": ("Low confidence", "Thin or indirect evidence; treat as a working estimate."),
+    "interpretive": ("Interpretive", "A reasoned reading of sources, not a measurement."),
+}
+
+
+def headline(finding: str, *, range_: str | None = None, confidence: str = "moderate",
+             why: str | None = None, question: str | None = None, mode: str = "Informs") -> str:
+    """Layer 1: the finding as a full sentence, its range and how sure we are, readable in five seconds.
+
+    `confidence` is one of high, moderate, low, interpretive. `mode` states whether the page informs or
+    advocates (standard 5); every page on this site informs.
+    """
+    label, gloss = CONF[confidence]
+    parts = [f'<section class="wte-headline" aria-label="Key finding">',
+             f'<div class="wte-kicker">Key finding</div>',
+             f'<p class="wte-finding">{finding}</p>', '<dl class="wte-meta">']
+    if range_:
+        parts.append(f'<div><dt>Range</dt><dd>{range_}</dd></div>')
+    parts.append(f'<div><dt>How sure</dt><dd><span class="wte-conf wte-conf-{confidence}">{label}</span> '
+                 f'<span class="wte-gloss">{gloss}</span></dd></div>')
+    if why:
+        parts.append(f'<div><dt>Why it matters</dt><dd>{why}</dd></div>')
+    parts.append(f'<div><dt>Purpose</dt><dd>{mode}: this page sets out evidence; it does not argue for a choice.</dd></div>'
+                 if mode == "Informs" else f'<div><dt>Purpose</dt><dd>{mode}</dd></div>')
+    parts.append('</dl></section>')
+    return _block("".join(parts))
+
+
+def evidence_values(known: list[str], unsure: list[str], values: list[str]) -> str:
+    """Standard 2: what is known, how sure we are, and what is a value judgment, kept apart."""
+    col = lambda cls, title, items: (f'<div class="wte-ev-col wte-ev-{cls}"><h4>{title}</h4><ul>'
+                                     + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>")
+    return _block('<section class="wte-ev" aria-label="Evidence, uncertainty and value judgments">'
+                  + col("known", "What the data show", known)
+                  + col("unsure", "What remains uncertain", unsure)
+                  + col("values", "What is a judgment call", values) + "</section>")
+
+
+def what_would_change(items: list[tuple[str, str]], intro: str | None = None) -> str:
+    """The two or three drivers that would move the conclusion most."""
+    body = "".join(f"<li><b>{d}</b> {e}</li>" for d, e in items)
+    return _block('<section class="wte-change" aria-label="What would change this view"><h4>What would change this view</h4>'
+                  + (f"<p>{intro}</p>" if intro else "") + f"<ol>{body}</ol></section>")
+
+
+def likelihood_scale() -> str:
+    rows = "".join(f"<tr><td>{w.capitalize()}</td><td>{lo}–{hi}%</td></tr>" for w, lo, hi in LIKELIHOOD)
+    return _block('<details class="wte-scale"><summary>How this site uses words of likelihood</summary>'
+                  '<p>Words such as “likely” always come with a number, using the calibrated scale of the IPCC (AR6):</p>'
+                  f'<table><thead><tr><th>Term</th><th>Probability</th></tr></thead><tbody>{rows}</tbody></table></details>')
+
+
+def provenance(sources: str, method: str, *, cadence_days: float | None = None, owner: str = OWNER,
+               changelog: str | None = None) -> str:
+    """Standard 7 and the provenance rules: source, method version, owner and last update on every page,
+    and a visible warning when the data are later than the pipeline's schedule."""
+    p = DATA / "_refresh.json"
+    when_txt, late = "not refreshed yet", False
+    extra = ""
+    if p.exists():
+        r = json.loads(p.read_text())
+        when = datetime.strptime(r["refreshed_at"], "%Y-%m-%dT%H:%M:%SZ")
+        when_txt = when.strftime("%-d %b %Y, %H:%M UTC")
+        if cadence_days:
+            age = (datetime.utcnow() - when).total_seconds() / 86400
+            late = age > cadence_days * 1.5 + 1
+        if r.get("latest_close"):
+            extra = f" · latest market close {r['latest_close']}"
+    sched = (f"refreshed automatically about every {cadence_days:g} days" if cadence_days and cadence_days < 20
+             else "refreshed monthly" if cadence_days else "curated by hand; updated when sources change")
+    warn = ('<p class="wte-status wte-status-warning" role="status"><span aria-hidden="true">⚠</span> '
+            f'<b>Data late:</b> the last refresh was {when_txt}, later than the usual schedule. Figures below may be out of date.</p>'
+            if late else "")
+    cl = f' · <a href="{changelog}">change log</a>' if changelog else ' · <a href="../../standards.html#change-log">change log</a>'
+    return _block(f'{warn}<p class="wte-prov"><b>Last updated</b> {when_txt}{extra} ({sched}) · <b>Sources</b> {sources} · '
+                  f'<b>Method</b> {method} · <b>Owner</b> {owner}{cl}</p>')

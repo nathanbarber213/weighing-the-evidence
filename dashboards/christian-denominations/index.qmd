@@ -13,11 +13,50 @@ include-after-body: branch-margin.html
 
 ```{python}
 import sys; sys.path.insert(0, "../..")
-from site_helpers import load, refreshed
-from IPython.display import Markdown
+from site_helpers import load
 ojs_define(denoms=load("denominations.csv"), yearly=load("yearly.csv"), diversity=load("diversity.csv"),
            correlations=load("correlations.csv"))
-Markdown(refreshed())
+```
+
+```{python}
+#| output: asis
+# Layer 1 (design standards), computed from the axis correlations.
+import itertools, pandas as pd
+from site_helpers import headline, provenance, evidence_values, what_would_change
+_c = pd.read_csv("data/correlations.csv").set_index("axis")
+_reform = ["openness", "moral", "godJust", "excl", "escha", "sect", "women"]
+_within = [_c.loc[a, b] for a, b in itertools.combinations(_reform, 2)]
+_spirit = [abs(_c.loc["spirit", a]) for a in _reform]
+_inst = [abs(_c.loc["context", a]) for a in _reform]
+_d = pd.read_csv("data/denominations.csv")
+_avg = lambda k: sum(abs(_c.loc[k, a]) for a in _reform) / len(_reform)
+print(headline(
+    f"Seven of the twelve differences move together as one liberal–conservative divide (average correlation {sum(_within) / len(_within):.2f}), "
+    f"but whether a church expects miraculous gifts of the Spirit is almost unrelated to it, and its style of worship and organization only loosely related.",
+    range_=f"Correlations among the seven reform/conservation axes run from {min(_within):.2f} to {max(_within):.2f}. Average strength of correlation (|r|) with them: spiritual gifts {_avg('spirit'):.2f}, "
+           f"high-context worship {_avg('context'):.2f}, corporate church form {_avg('indiv'):.2f}. Based on the author's scores for {len(_d)} traditions in 2024.",
+    confidence="interpretive",
+    why="People often sort churches as liberal or conservative; this shows where that shortcut works and where it misleads."))
+print(provenance("denominational statements and histories, Pew Religious Landscape Study (population shares), author's scoring",
+                 "twelve axes in three factors, author-scored 0–100, v1 (20 Dec 2026)"))
+print(evidence_values(
+    known=["Population shares come from Pew's Religious Landscape Study.",
+           "Official positions that can be documented, such as whether a body ordains women, set the scores on those axes.",
+           "Openness and diffusion are tracked from 1950 to 2024 using dated changes in each body's official positions."],
+    unsure=["All axis scores are the author's interpretive estimates, not survey measurements; a different scorer would place some traditions differently.",
+            "Members often differ from their church's official position; the halos on the chart show estimated internal spread.",
+            "The correlations rest on only 15 traditions, so a single misplaced tradition can change them noticeably."],
+    values=["Which twelve axes matter, and how they are grouped into three factors, are the author's choices.",
+            "The page describes positions; it does not judge which are true or faithful, a question for each reader.",
+            "Naming one end of an axis “liberal” or “conservative” is a convention, not an evaluation."]))
+print(what_would_change([
+    ("Survey-based measures", "of members' beliefs (for example Pew's belief and practice items) in place of the author's scores could reveal a different structure."),
+    ("Adding traditions", "(Black Protestant churches, Latter-day Saints, Adventists, Anabaptists) could strengthen or weaken the single-divide pattern."),
+    ("A second, independent scorer", "would show which placements are robust and which depend on interpretation.")]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
 ```
 
 ::: {.callout-warning appearance="simple"}
@@ -117,7 +156,7 @@ halo = tracked && opts.includes("Show internal diversity") ? (() => {
   return {cx, cy, ring: d3.range(0, 2 * Math.PI + 0.01, Math.PI / 40).map(t => ({x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t)}))};
 })() : null
 ends = k => (resid && FACTOR_OF[k] ? "relative to its factor: " : "") + AXES.get(k)
-Plot.plot({
+figure(Plot.plot({
   width: Math.min(width, 900), height: Math.max(380, Math.min(600, width * 0.75)), marginLeft: 40, marginBottom: 46, marginTop: 30,
   x: {domain: [0, 100], label: ends(xk), labelAnchor: "center", labelOffset: 38, grid: true, ticks: [0, 25, 50, 75, 100]},
   y: {domain: [0, 100], label: ends(yk), labelAnchor: "center", grid: true, ticks: [0, 25, 50, 75, 100]},
@@ -129,7 +168,7 @@ Plot.plot({
     halo ? Plot.link([{x1: tracked.x, y1: tracked.y, x2: halo.cx, y2: halo.cy}], {x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "#2B2620", strokeOpacity: 0.4, strokeDasharray: "1,2"}) : null,
     halo ? Plot.dot([halo], {x: "cx", y: "cy", r: 3, fill: "#2B2620", fillOpacity: 0.55}) : null,
     Plot.dot(trail, {x: "x", y: "y", r: 4, stroke: "#2B2620", strokeOpacity: 0.35}),
-    Plot.text(trail, {x: "x", y: "y", text: d => String(d.year), dy: -10, fill: "#9A8F7D", fontSize: 9}),
+    Plot.text(trail, {x: "x", y: "y", text: d => String(d.year), dy: -10, fill: "#666666", fontSize: 9}),
     tracked ? Plot.dot([tracked], {x: "x", y: "y", r: d => rad(d.z) + 5, stroke: "#2B2620", strokeWidth: 1.5}) : null,
     Plot.dot(pts, {x: "x", y: "y", r: d => rad(d.z), fill: color, fillOpacity: 0.87, stroke: "#FBF8F2", strokeWidth: 1.5,
       channels: {Tradition: "name", "U.S. Christians": d => `~${d.pop}%`}, tip: {format: {x: d => Math.round(d), y: d => Math.round(d), r: false, fill: false}}}),
@@ -138,7 +177,8 @@ Plot.plot({
     tracked ? Plot.text([tracked], {x: "x", y: "y", text: "bible", dy: -37, fontStyle: "italic", fill: "#6B6155", fontSize: 9.5}) : null
   ].filter(Boolean),
   r: {type: "identity"}
-})
+}), {takeaway: (() => { const lo = [...pts].sort((a, b) => a.x - b.x)[0], hi = [...pts].sort((a, b) => b.x - a.x)[0]; return `On ${(AXES.get(xk) ?? xk).split(" → ")[0].toLowerCase()} versus ${(AXES.get(xk) ?? xk).split(" → ")[1]?.toLowerCase() ?? ""}, ${lo.name} sits furthest toward the first and ${hi.name} toward the second (${yr}).`; })(),
+  data: pts.map(p => ({name: p.name, lean: p.lean, x: Math.round(p.x), y: Math.round(p.y), pop: p.pop})), columns: {name: "Tradition", lean: "Leaning", x: "X-axis score", y: "Y-axis score", pop: "% of U.S. Christians"}, filename: "traditions-scatter.csv"})
 ```
 
 ```{ojs}
@@ -196,10 +236,12 @@ venn = {
       g.append("text").attr("x", x).attr("y", y + 3).attr("text-anchor", "middle").attr("font-size", 8).attr("fill", "#fff").attr("font-weight", "bold").text(SHORT[o.d.denomination]);
       g.append("title").text(`${o.d.denomination} (${regionName(code)})`);
     });
-    svg.append("text").attr("x", ax).attr("y", ay - rows * 13 - 12).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", "#8a7d6b")
+    svg.append("text").attr("x", ax).attr("y", ay - rows * 13 - 12).attr("text-anchor", "middle").attr("font-size", 10).attr("fill", "#666666")
       .text(`${code === "000" ? "none of the three" : regionName(code)} (${arr.length})`);
   }
-  return svg.node();
+  const all3 = (groups.get("111") ?? []).length;
+  return figure(svg.node(), {takeaway: `At a cutoff of ${cut} in ${vyr}, ${all3} of ${denoms.length} traditions meet all three conditions; the table below shows how membership changed since 1950.`,
+    data: denoms.map(d => ({name: d.denomination, region: regionName(regionOf(d.denomination, vyr).code)})), columns: {name: "Tradition", region: "Sets it belongs to"}, filename: "set-view.csv"});
 }
 ```
 
@@ -224,13 +266,14 @@ corrLong = correlations.flatMap(r => [...AXES.keys()].filter(k => k in r).map(k 
 order = ["openness", "excl", "godJust", "moral", "escha", "sect", "women", "indiv", "context", "diffusion", "spirit", "godRel"]
 NICE = ({openness: "Scripture + reason/experience", excl: "Inclusivist", godJust: "God defends marginalized", moral: "Horizontal morality", escha: "Realized eschatology",
   sect: "Engaged", women: "Egalitarian", indiv: "Corporate", context: "High-context", diffusion: "Fast diffusion", spirit: "Continuationist", godRel: "God as companion"})
-Plot.plot({
+figure(Plot.plot({
   width: Math.min(width, 720), height: Math.min(640, width * 0.9), marginLeft: width < 500 ? 110 : 150, marginBottom: width < 500 ? 105 : 120, padding: 0.03,
   x: {domain: order, label: null, tickRotate: -40, tickFormat: k => NICE[k]}, y: {domain: order, label: null, tickFormat: k => NICE[k]},
   color: {type: "diverging", scheme: "RdBu", domain: [-1, 1], legend: true, label: "Correlation"},
   marks: [Plot.cell(corrLong, {x: "a", y: "b", fill: "v", tip: true, title: d => `${NICE[d.a]} × ${NICE[d.b]}: r = ${d.v}`}),
           width >= 600 ? Plot.text(corrLong, {x: "a", y: "b", text: d => d.v.toFixed(2), fontSize: 8, fill: d => Math.abs(d.v) > 0.6 ? "white" : "black"}) : null]
-})
+}), {takeaway: (() => { const p = corrLong.filter(d => d.a < d.b).sort((a, b) => b.v - a.v)[0]; const z = corrLong.filter(d => d.a < d.b).sort((a, b) => Math.abs(a.v) - Math.abs(b.v))[0]; return `${NICE[p.a]} and ${NICE[p.b]} move almost together (r = ${p.v.toFixed(2)}), while ${NICE[z.a].toLowerCase()} and ${NICE[z.b].toLowerCase()} are nearly unrelated (r = ${z.v.toFixed(2)}).`; })(),
+  data: corrLong.filter(d => d.a < d.b).map(d => ({a: NICE[d.a], b: NICE[d.b], v: d.v})), columns: {a: "Axis", b: "Axis", v: "Correlation (r)"}, filename: "axis-correlations.csv"})
 ```
 
 [Download the scores](data/denominations.csv) · [openness and diffusion by year](data/yearly.csv) · [internal diversity estimates](data/diversity.csv)
