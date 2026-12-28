@@ -5,28 +5,46 @@ toc: false
 
 ## Why I make these
 
-I like to learn, and I especially like to understand how the same question looks from different perspectives. When I disagree with someone, I want to know what they see that I don't, what evidence they are relying on, and which of our differences come from the facts and which from what each of us values.
+I've always been a visual learner. Once I understand a concept, I tend to spend the rest of my time finding ways to visualize it and connect it to other ideas, because that is where the learning gets richer for me. Some of the data on this site can be found in academic journals or on websites like [Our World in Data](https://ourworldindata.org), but I often find the treatment either too narrow or too broad for the question I have in mind. These pages are my attempt to aggregate, visualize, connect and contribute to a handful of specific topics that I find important.
 
-Friends and family often bring me questions, or at least raise them around me, because I can be a safe place to ask: vaccines, politics, faith, energy, money, really anything. It's not because I'm an expert in all of those; far from it. As a scientist, engineer and problem solver, I know the paths to reliable sources and have a good sense of how strong a study, or a body of studies, really is. I try to leave room for tension and disagreement, in the form of honest uncertainty in the answer, and to stay alert to my own bias. I don't always manage that, but I try.
+I've also been an engineer and data scientist for most of my career. I've used tools like GitHub and Python for years, and I've applied many kinds of methods to data to understand its patterns and model how things connect.
 
-I also enjoy taking complex or non-mainstream topics and making them appealing to learn, through visuals and interaction.
+Beyond the methods, the tools and my interest in the topics, I want to generate conversations around them. I'd like this to be a place where others can contribute, write, add context, challenge what's here and improve it. My hope is that these eventually become collective projects driven by many people, which is why the [repository](https://github.com/nathanbarber213/weighing-the-evidence) is public.
 
 ## Why these topics
 
-The topics are simply my own interests. Some began as a question from someone I know, and others are things I wanted to understand better, which is how jazz trumpet ended up beside energy policy and the ancient Near East. The list isn't a ranking of what matters most, and leaving a subject out says nothing about its importance.
+The topics are simply my own interests, which is how jazz trumpet ended up beside energy policy and the ancient Near East. Leaving a subject out says nothing about its importance, and suggestions for new ones are welcome.
 
 ## What I hope comes of it
 
-I want these pages to start good conversations, both with me and among other people. A page has done its job if two people who disagree can look at it together, find the exact point where they part ways, and talk about that point with more curiosity than they had before. Changing someone's mind isn't the goal, although I'm glad to have my own changed.
-
-I also hope the pages won't stay mine alone. One person can only read so much and will always have blind spots, so I'd like others to help make the methods, the data and the visuals stronger.
+A page has done its job if two people who disagree can look at it together, find the exact point where they part ways, and talk about that point with more curiosity than they had before. Changing someone's mind isn't the goal, although I'm glad to have my own changed.
 
 ## How you can contribute
 
-- **Make a suggestion.** Point out an error, a missing source, a perspective I've treated unfairly or a topic you'd like to see. You can [open an issue](https://github.com/nathanbarber213/weighing-the-evidence/issues/new) on GitHub or use the "Report an issue" link on any page. If you know me, just tell me.
-- **Improve a page directly.** All of the code and data are [public on GitHub](https://github.com/nathanbarber213/weighing-the-evidence), and pull requests are welcome for better data, sounder methods or clearer charts. The [README](https://github.com/nathanbarber213/weighing-the-evidence#readme) explains how each page is put together.
-- **Write a blog post.** If you have a perspective or some expertise to add, especially one that differs from mine, I'd like to publish it here under your name. Open an issue with your idea, or send me a draft.
-- **Use a page to start a discussion.** Share one with someone who sees the question differently, and let me know where the conversation went.
+You don't need to write code to take part. Disagreement is especially useful, because a perspective I've missed or treated unfairly is the hardest thing for me to see on my own.
+
+### Share an idea, a correction or a challenge
+
+Suggest a topic, point out an error or a missing source, question a method, or make the case for a view the page doesn't represent well. The easiest way is to [open an issue](https://github.com/nathanbarber213/weighing-the-evidence/issues/new), which needs a free GitHub account, or to use the "Report an issue" link found on each page. It helps to name the page and the chart or sentence you mean, and to include a link to any source. If you know me, you can simply tell me.
+
+### Write a blog post
+
+I'd like to publish posts by other people under their own names. A post might explain the background to a topic, argue for a different reading of the same data, describe your own experience with a question, or respond to something already here. Posts should say where their facts come from and be fair to people who disagree. To propose one, [open an issue](https://github.com/nathanbarber213/weighing-the-evidence/issues/new) with a few sentences about your idea. A draft in any format is fine, and I can take care of putting it on the site.
+
+### Improve the data, methods or visuals
+
+All of the code and data are public, and changes come in through pull requests, which let us discuss a change before it goes live.
+
+1. **For a small fix,** choose "View source" on the page, then the pencil icon on GitHub. GitHub makes your own copy, lets you edit it in the browser and offers to open a pull request.
+2. **For a larger change,** fork the [repository](https://github.com/nathanbarber213/weighing-the-evidence), make a branch, and preview the site on your own computer with [Quarto](https://quarto.org) and Python. The [README](https://github.com/nathanbarber213/weighing-the-evidence#readme) has the setup commands and explains how each page is built.
+3. **To change data or scores,** edit the files in `pipelines/<page>/sources/` and include a source for each change. The files under `dashboards/<page>/data/` are generated from these, so edits made there would be overwritten.
+4. **In the pull request,** say what you changed, why, and how it affects what the page concludes. For anything large, open an issue first so that we can agree on the approach before you spend time on it.
+
+Once a pull request is accepted, the site rebuilds itself and the change goes live.
+
+### Help the conversation along
+
+Share a page with someone who sees the question differently, and let me know where the discussion went. That is as much a contribution as code.
 
 ## Living papers
 
@@ -45,4 +63,3 @@ If you came here because you asked me something, this is my best attempt at an h
 - **Data before conclusions.** Every dashboard lists its sources and links to the code that produced it.
 - **Methods in the open.** Assumptions, definitions and modeling choices are written down so you can disagree with them specifically.
 - **Disagreement is mapped, not hidden.** Each page has a section on where the evidence is thin or where reasonable people read it differently.
-- **Corrections welcome.** Use the "Report an issue" link at the bottom of any page.
