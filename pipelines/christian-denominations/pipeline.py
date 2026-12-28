@@ -1,7 +1,8 @@
 """Christian denominations pipeline.
 
 Sources (pipelines/christian-denominations/sources/), all hand-kept interpretive estimates:
-- scores.csv     one row per U.S. tradition: leaning, share of U.S. Christians, ten fixed axis scores (0-100), note
+- scores.csv     one row per U.S. tradition: leaning, share of U.S. Christians, eleven fixed axis scores (0-100), note
+                 (herm, literal sense -> fourfold senses, was added in Dec 2026 and sits outside the three factors)
 - history.csv    openness and diffusion at the anchor years (1950, 1985, 2024) and the preferred Bible translation
 - diversity.csv  estimated spread of members' views around the official position, and the populace offset
 
@@ -20,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from common import record_refresh, source_dir, write_csv  # noqa: E402
 
 NAME = "christian-denominations"
-FIXED = ["indiv", "moral", "context", "godRel", "godJust", "sect", "spirit", "women", "escha", "excl"]
+FIXED = ["indiv", "moral", "context", "godRel", "godJust", "sect", "spirit", "women", "escha", "excl", "herm"]
 TIMED = ["openness", "diffusion"]
 AXES = FIXED + TIMED
 # Three broad factors (see the Hierarchy tab). Diffusion is reversed inside the institutional-form factor.
