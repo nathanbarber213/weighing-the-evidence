@@ -171,10 +171,12 @@ figure(Plot.plot({
     Plot.text(trail, {x: "x", y: "y", text: d => String(d.year), dy: -10, fill: "#666666", fontSize: 9}),
     tracked ? Plot.dot([tracked], {x: "x", y: "y", r: d => rad(d.z) + 5, stroke: "#2B2620", strokeWidth: 1.5}) : null,
     Plot.dot(pts, {x: "x", y: "y", r: d => rad(d.z), fill: color, fillOpacity: 0.87, stroke: "#FBF8F2", strokeWidth: 1.5,
-      channels: {Tradition: "name", "U.S. Christians": d => `~${d.pop}%`}, tip: {format: {x: d => Math.round(d), y: d => Math.round(d), r: false, fill: false}}}),
-    opts.includes("Show labels") ? Plot.text(pts.filter(p => p.name !== track), {x: "x", y: "y", text: "short", dy: -15, fill: "#4A4339", fontSize: 10.5}) : null,
+      title: d => `${d.name}\n${d.lean[0].toUpperCase() + d.lean.slice(1)} · about ${d.pop}% of U.S. Christians\nX ${Math.round(d.x)} · Y ${Math.round(d.y)}`}),
+    opts.includes("Show labels") ? Plot.text(pts.filter(p => p.name !== track), {x: "x", y: "y", text: "short", dy: -15, fill: "#4A4339", fontSize: 10.5, title: "name"}) : null,
     tracked ? Plot.text([tracked], {x: "x", y: "y", text: "name", dy: -24, fontWeight: "bold", fill: "#2B2620", fontSize: 11}) : null,
-    tracked ? Plot.text([tracked], {x: "x", y: "y", text: "bible", dy: -37, fontStyle: "italic", fill: "#6B6155", fontSize: 9.5}) : null
+    tracked ? Plot.text([tracked], {x: "x", y: "y", text: "bible", dy: -37, fontStyle: "italic", fill: "#6B6155", fontSize: 9.5}) : null,
+    // hover card with the full tradition name (abbreviated labels like "PCUS" are expanded here)
+    Plot.tip(pts, Plot.pointer({x: "x", y: "y", title: d => `${d.name}\n${d.lean[0].toUpperCase() + d.lean.slice(1)} · about ${d.pop}% of U.S. Christians\nX ${Math.round(d.x)} · Y ${Math.round(d.y)}`, maxRadius: 30}))
   ].filter(Boolean),
   r: {type: "identity"}
 }), {takeaway: (() => { const lo = [...pts].sort((a, b) => a.x - b.x)[0], hi = [...pts].sort((a, b) => b.x - a.x)[0]; return `On ${(AXES.get(xk) ?? xk).split(" → ")[0].toLowerCase()} versus ${(AXES.get(xk) ?? xk).split(" → ")[1]?.toLowerCase() ?? ""}, ${lo.name} sits furthest toward the first and ${hi.name} toward the second (${yr}).`; })(),
