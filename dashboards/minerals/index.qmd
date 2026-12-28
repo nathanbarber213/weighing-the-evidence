@@ -207,8 +207,19 @@ groupChart("Real price", "Real price index (2000–04 = 100) ↑")
 ### One mineral, 1900 to today
 
 ```{ojs}
-viewof pick = Inputs.select(summ.filter(d => groupsOf(d.mineral).some(g => show.includes(g))).map(d => d.mineral),
-  {label: "Mineral", value: "lithium", format: id => nameOf.get(id)})
+viewof pickGroup = Inputs.select(["All ticked groups", ...GROUPS.filter(g => show.includes(g))],
+  {label: "Technology group", format: g => g === "All ticked groups" ? g : `${g} (${summ.filter(d => groupsOf(d.mineral).includes(g)).length})`})
+```
+
+```{ojs}
+viewof pick = {
+  // minerals in the chosen group, most central to it first; otherwise every mineral in the ticked groups
+  const ids = pickGroup === "All ticked groups"
+    ? summ.filter(d => groupsOf(d.mineral).some(g => show.includes(g))).map(d => d.mineral)
+    : [...new Set(tmap.filter(t => t.group === pickGroup).sort((a, b) => b.weight - a.weight || d3.ascending(nameOf.get(a.mineral), nameOf.get(b.mineral))).map(t => t.mineral))]
+        .filter(id => summ.some(d => d.mineral === id));
+  return Inputs.select(ids, {label: "Mineral", value: ids.includes("lithium") ? "lithium" : ids[0], format: id => nameOf.get(id)});
+}
 ```
 
 ```{ojs}
