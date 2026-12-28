@@ -1,0 +1,384 @@
+---
+title: "What Can We Know About God?"
+subtitle: "How theories of knowledge and theories of reality shape the positions people take on God"
+description: "Fifteen positions on God, sixteen arguments for and against, and five standards of evidence, showing where disagreements about God turn on what counts as knowledge and what kinds of things can exist."
+categories: [Theology, Philosophy]
+body-classes: kg-page
+date: 2026-12-28
+---
+
+::: {.callout-note appearance="simple"}
+**Question this explores:** When thoughtful people disagree about God, how much of the disagreement is about God, and how much is about what exists (metaphysics) and what can be known (epistemology)?
+:::
+
+```{python}
+import sys; sys.path.insert(0, "../..")
+from site_helpers import load
+ojs_define(qs=load("questions.csv"), pos=load("positions.csv"), args=load("arguments.csv"), stds=load("standards.csv"),
+           weights=load("weights.csv"), sur=load("surveys.csv"), cor=load("correlations.csv"))
+```
+
+```{python}
+#| output: asis
+# Layer 1 (design standards), computed from the survey, correlation and weight tables.
+import pandas as pd
+from site_helpers import headline, provenance, evidence_values, what_would_change
+_s = pd.read_csv("data/surveys.csv"); _c = pd.read_csv("data/correlations.csv"); _w = pd.read_csv("data/weights.csv")
+_a = pd.read_csv("data/arguments.csv"); _p = pd.read_csv("data/positions.csv"); _t = pd.read_csv("data/standards.csv"); assert len(_t) == 5
+_v = lambda g, m: float(_s[(_s.group == g) & (_s.measure == m)].value.iloc[0])
+_r = _c.set_index("view").r
+_know = _c[_c.branch == "What can be known"]
+_same = int((_w.groupby("argument_id").weight.nunique() == 1).sum())
+_minus = lambda x: f"{x:.2f}".replace("-", "−")
+print(headline(
+    f"Among academic philosophers, belief in God goes with particular views about what exists far more than with general theories of knowledge. "
+    f"Theories of knowledge matter in another way: they decide which arguments about God are allowed to count.",
+    range_=f"Correlations with theism reach {_minus(_r['Physicalism about the mind'])} for physicalism and {_minus(_r['Naturalism'])} for naturalism, "
+           f"but none of the views about knowledge exceeds {_know.r.abs().max():.2f} in either direction. "
+           f"{'None' if _same == 0 else _same} of the {len(_a)} arguments examined here keeps the same weight under all five standards of evidence.",
+    confidence="interpretive",
+    why="Knowing whether a disagreement concerns the evidence, the standard of evidence or the nature of reality shows what kind of conversation could move it."))
+print(provenance("PhilPapers Survey 2020, Pew Religious Landscape Study 2023–24, Stanford and Internet Encyclopedias of Philosophy (see Data sources)",
+                 "rule-based argument weights and a five-question position grid, v1 (28 Dec 2026)"))
+print(evidence_values(
+    known=[f"In the 2020 PhilPapers Survey, {_v('All philosophers surveyed', 'Atheism'):.0f}% of responding philosophers accepted or leaned toward atheism and {_v('All philosophers surveyed', 'Theism'):.0f}% toward theism.",
+           f"Among specialists in the philosophy of religion the pattern reverses: {_v('Philosophy of religion specialists', 'Theism'):.0f}% of those choosing a side favoured theism, against {_v('All other philosophers', 'Theism'):.0f}% of other philosophers.",
+           f"In the United States, {_v('All U.S. adults', 'Believes in God or a universal spirit'):.0f}% of adults say they believe in God or a universal spirit."],
+    unsure=["Why specialists differ: believers may be drawn to the field, or studying it may change minds. The survey cannot separate the two.",
+            "The correlations do not show which view came first, or whether something else shapes both.",
+            "Each position is summarized in one line and one set of answers, although every tradition contains internal disagreement."],
+    values=["Which standard of evidence is the right one is itself a philosophical question that the page does not settle.",
+            "The choice of positions and arguments, and the kinds of support assigned to each argument, are the author's judgments, listed in full below.",
+            "What anyone ought to believe or practise is left to the reader. Neither the number of arguments on a side nor the number of philosophers who hold a view settles whether it is true."]))
+print(what_would_change([
+    ("A survey that follows philosophers over time,", "from before they specialize, would show whether studying the philosophy of religion changes belief or attracts believers."),
+    ("Broader samples of philosophers", "from outside the English-speaking analytic tradition could alter both the shares and the correlations."),
+    ("Different judgments about the support an argument needs", "would change its weight under each standard. The rule is applied automatically, so a correction to one tag updates the whole page.")]))
+```
+
+```{ojs}
+import {figure} from "../../assets/wte.js"
+```
+
+## How the three subjects fit together
+
+```{=html}
+<div class="kg-three">
+  <div><h4>Metaphysics</h4><p class="kg-q">What exists, and what is it like?</p><p>Whether there is anything beyond nature, whether the universe needs an explanation, and what minds and moral obligations are. “Does God exist?” is a metaphysical question.</p></div>
+  <div><h4>Epistemology</h4><p class="kg-q">What can be known, and how?</p><p>What makes a belief justified, whether personal experience or testimony is evidence, and who carries the burden of proof. “Could anyone know whether God exists?” is an epistemological question.</p></div>
+  <div><h4>Positions on God</h4><p class="kg-q">What follows for belief?</p><p>A position usually combines an answer to each. Atheism and theism answer the first question, agnosticism answers the second, and apatheism asks whether either matters in practice.</p></div>
+</div>
+```
+
+## Dashboard
+
+```{ojs}
+AMARK = ({"Yes": "✓", "No": "✕", "Varies": "±", "Open": "?", "Does not arise": "–"})
+ACLASS = ({"Yes": "yes", "No": "no", "Varies": "varies", "Open": "open", "Does not arise": "na"})
+FORCOL = "#2a78d6"
+AGCOL = "#c2571a"
+signed = v => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(2)
+// names in the grid and the argument lists open their card below
+openOnClick = (root, input, card) => root.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  input.value = b.dataset.id;
+  input.dispatchEvent(new Event("input", {bubbles: true}));
+  document.getElementById(card)?.scrollIntoView({behavior: "smooth", block: "center"});
+})
+srcLink = u => html`<a href="${u}" target="_blank" rel="noopener">${new URL(u).hostname.replace(/^www\./, "")}</a>`
+```
+
+### Find positions by their answers {#positions}
+
+Each position is described by how it answers five questions, four about what exists and one about what can be known. Choose answers to see which positions remain compatible with them. A position whose adherents differ (±) stays compatible with either answer. The tool shows what fits together and makes no recommendation.
+
+```{ojs}
+viewof pick = Inputs.form(Object.fromEntries(qs.map(q => [q.id, Inputs.radio(["Any", "Yes", "No"], {label: q.question, value: "Any"})])),
+  {template: f => html`<div class="kg-form">${Object.values(f)}</div>`})
+```
+
+```{ojs}
+fits = p => qs.every(q => pick[q.id] === "Any" || p[q.id] === pick[q.id] || p[q.id] === "Varies")
+matched = pos.filter(fits)
+{
+  const table = html`<div class="kg-scroll" tabindex="0" role="region" aria-label="Positions and their answers"><table class="kg-grid">
+    <thead><tr><th scope="col">Position</th>${qs.map(q => html`<th scope="col" title="${q.question}">${q.short}</th>`)}</tr></thead>
+    <tbody>${d3.groups(pos, d => d.family).flatMap(([fam, rows]) => [
+      html`<tr class="kg-fam"><th scope="rowgroup" colspan="${qs.length + 1}">${fam}</th></tr>`,
+      ...rows.map(p => html`<tr class="${fits(p) ? "" : "kg-out"}"><th scope="row"><button type="button" class="kg-link" data-id="${p.id}">${p.name}</button>${fits(p) ? "" : html`<span class="kg-outnote"> (does not fit)</span>`}</th>
+        ${qs.map(q => html`<td><span class="kg-ans kg-${ACLASS[p[q.id]]}"><b aria-hidden="true">${AMARK[p[q.id]]}</b> ${p[q.id]}</span></td>`)}</tr>`)])}</tbody></table></div>`;
+  openOnClick(table, viewof posPick, "position-card");
+  const chosen = qs.filter(q => pick[q.id] !== "Any").length;
+  return figure(table, {takeaway: chosen === 0 ? `All ${pos.length} positions are shown; choose an answer above to narrow them.`
+      : matched.length ? `${matched.length} of ${pos.length} positions fit ${chosen === 1 ? "this answer" : `these ${chosen} answers`}: ${matched.map(d => d.name).join(", ")}.`
+      : `No position listed here fits these ${chosen} answers together, which is itself informative: the combination is rare or hard to hold.`,
+    data: pos.map(p => ({...p, fits: fits(p) ? "Yes" : "No"})), columns: {name: "Position", family: "Family", ...Object.fromEntries(qs.map(q => [q.id, q.question])), fits: "Fits the answers chosen"}, filename: "positions.csv",
+    note: "“Open” means the position withholds an answer; “Does not arise” means the question has no application there. Select a position's name to read its card."});
+}
+```
+
+```{ojs}
+viewof posPick = Inputs.select(pos.map(d => d.id), {label: "Position", value: "agnosticism", format: id => pos.find(p => p.id === id).name, width: Math.min(420, width)})
+```
+
+::: {#position-card}
+```{ojs}
+{
+  const p = pos.find(d => d.id === posPick);
+  return html`<div class="parallel-card" aria-live="polite">
+    <div class="parallel-head"><strong class="kg-name">${p.name}</strong><span class="type-tag">${p.family}</span></div>
+    <p>${p.claim}</p>
+    <div class="case-grid">
+      <div class="case case-for"><strong>A leading reason for it</strong><p>${p.case_for}</p></div>
+      <div class="case case-against"><strong>A leading objection</strong><p>${p.case_against}</p></div>
+    </div>
+    <p class="small"><strong>Associated with:</strong> ${p.associated_with}. <strong>Source:</strong> ${srcLink(p.source)}</p>
+  </div>`;
+}
+```
+:::
+
+### Which arguments count depends on the standard of evidence {#standards}
+
+Every argument rests on some kind of support: abstract reasoning, observation, personal experience, testimony or practical stakes. Every theory of justification admits some of these and excludes others. The chart applies each theory's rule to the same sixteen arguments, eight on each side.
+
+```{ojs}
+viewof stdPick = Inputs.radio(stds.map(d => d.id), {label: "Judge arguments by", value: "evidentialism", format: id => stds.find(s => s.id === id).name})
+```
+
+```{ojs}
+stdNow = stds.find(s => s.id === stdPick)
+html`<div class="direction-box"><strong>${stdNow.name}.</strong> ${stdNow.rule}
+  <ul><li><b>In its favour:</b> ${stdNow.strength}</li><li><b>Against it:</b> ${stdNow.weakness}</li><li><b>Associated with:</b> ${stdNow.associated_with}. Source: ${srcLink(stdNow.source)}</li></ul></div>`
+```
+
+```{ojs}
+{
+  const W = ["Counts", "Counts in part", "Does not count"];
+  const now = weights.filter(d => d.standard_id === stdPick);
+  const n = (side, w) => now.filter(d => d.side === side && d.weight === w).length;
+  const col = side => html`<div class="kg-side kg-side-${side.toLowerCase()}"><h4>${side === "For" ? "Arguments for God" : "Arguments against"}</h4>
+    <ul>${now.filter(d => d.side === side).sort((a, b) => W.indexOf(a.weight) - W.indexOf(b.weight)).map(d => html`<li class="kg-w${W.indexOf(d.weight)}">
+      <span class="kg-dot" aria-hidden="true"></span><span><button type="button" class="kg-link" data-id="${d.argument_id}">${d.title}</button><small>${d.weight} · rests on ${d.support.toLowerCase()}</small></span></li>`)}</ul></div>`;
+  const sides = html`<div class="kg-sides">${col("For")}${col("Against")}</div>`;
+  openOnClick(sides, viewof argPick, "argument-card");
+  return figure(sides, {
+    takeaway: `Under ${stdNow.name.toLowerCase()}, ${n("For", "Counts")} of 8 arguments for God and ${n("Against", "Counts")} of 8 against count in full. A further ${n("For", "Counts in part")} for and ${n("Against", "Counts in part")} against count only in part.`,
+    data: weights, columns: {standard: "Standard", title: "Argument", side: "Side", support: "Kind of support", weight: "Weight"}, filename: "argument-weights.csv",
+    note: "“Counts” means the standard is willing to weigh the argument. It does not mean the argument succeeds."});
+}
+```
+
+These counts describe the list and are no tally of the evidence. Evidentialism admits fewer arguments for God here because the list includes one that rests on practical stakes and one that rests on personal experience, and no argument against God of either kind.
+
+### Read an argument {#arguments}
+
+```{ojs}
+viewof argPick = Inputs.select(args.map(d => d.id), {label: "Argument", value: "finetuning", width: Math.min(480, width), format: id => { const a = args.find(d => d.id === id); return `${a.side}: ${a.title}`; }})
+```
+
+::: {#argument-card}
+```{ojs}
+{
+  const a = args.find(d => d.id === argPick), ws = weights.filter(d => d.argument_id === argPick);
+  return html`<div class="parallel-card" aria-live="polite">
+    <div class="parallel-head"><strong class="kg-name">${a.title}</strong><span class="type-tag">${a.side === "For" ? "For God" : "Against"}</span><span class="type-tag">Turns mainly on ${a.branch.toLowerCase()}</span><span class="type-tag">Rests on ${a.support_label.toLowerCase()}</span></div>
+    <ol class="kg-prem">${a.premises.split(" | ").map(x => html`<li>${x}</li>`)}</ol>
+    <p><strong>What it would show if it succeeds:</strong> ${a.conclusion}</p>
+    <div class="case-grid">
+      <div class="case case-against"><strong>A leading objection</strong><p>${a.best_objection}</p></div>
+      <div class="case case-for"><strong>How its defenders answer</strong><p>${a.reply}</p></div>
+    </div>
+    <p><strong>Weight under each standard:</strong> ${ws.map((d, i) => `${d.standard}: ${d.weight.toLowerCase()}`).join("; ")}.</p>
+    <p class="small"><strong>Associated with:</strong> ${a.proponents} (${a.year}). <strong>Source:</strong> ${srcLink(a.source)}</p>
+  </div>`;
+}
+```
+:::
+
+### What goes with belief in God among philosophers? {#correlations}
+
+The 2020 PhilPapers Survey asked academic philosophers about a hundred questions, which makes it possible to see which other views accompany theism. A correlation of +1 would mean that two views always go together, −1 that they never do, and 0 that they are unrelated.
+
+```{ojs}
+{
+  const rows = cor.slice().sort((a, b) => b.r - a.r), narrow = width < 600;
+  const C = {"What exists": "#6a4ce2", "What can be known": "#0f8a6c"};
+  const top = b => d3.max(cor.filter(d => d.branch === b), d => Math.abs(d.r));
+  return figure(html`<div><div class="ve-legend">
+      <span class="ve-key"><svg width="14" height="12"><circle cx="7" cy="6" r="5" fill="${C["What exists"]}"/></svg>Views about what exists</span>
+      <span class="ve-key"><svg width="14" height="12"><rect x="2" y="1" width="10" height="10" fill="${C["What can be known"]}"/></svg>Views about what can be known</span></div>
+    ${Plot.plot({
+      width: Math.min(width, 900), height: rows.length * (narrow ? 40 : 28) + 60, marginLeft: narrow ? 12 : 300, marginRight: narrow ? 20 : 50, marginTop: narrow ? 26 : 20, marginBottom: 44,
+      x: {domain: [-0.8, 0.8], ticks: narrow ? 5 : 9, grid: true, label: "← goes with atheism · correlation with theism · goes with theism →", labelAnchor: "center", tickFormat: v => v === 0 ? "0" : (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1)},
+      y: {domain: rows.map(d => d.view), label: null, axis: narrow ? null : "left", tickSize: 0},
+      symbol: {domain: Object.keys(C), range: ["circle", "square"]}, color: {domain: Object.keys(C), range: Object.values(C)},
+      marks: [
+        Plot.ruleX([0], {stroke: "currentColor", strokeOpacity: 0.5}),
+        Plot.ruleY(rows, {y: "view", x1: 0, x2: "r", stroke: "branch", strokeWidth: 2, dy: narrow ? 8 : 0}),
+        Plot.dot(rows, {y: "view", x: "r", fill: "branch", symbol: "branch", r: 6, dy: narrow ? 8 : 0}),
+        narrow ? Plot.text(rows, {y: "view", x: -0.8, text: d => `${d.view} (${signed(d.r)})`, textAnchor: "start", dy: -9, fill: "currentColor", fontSize: 11})
+               : Plot.text(rows, {y: "view", x: "r", text: d => signed(d.r), textAnchor: "middle", dy: -11, fill: "currentColor", fontSize: 11})
+      ]})}</div>`, {
+    takeaway: `Views about what exists correlate with theism by as much as ${top("What exists").toFixed(2)}; views about what can be known by at most ${top("What can be known").toFixed(2)}.`,
+    data: rows, columns: {view: "View", question: "Survey question", branch: "Subject", r: "Correlation with theism", n: "Philosophers answering both"}, filename: "theism-correlations.csv",
+    note: "The strongest, that design explains fine-tuning, is close to being a consequence of theism and should be read with that in mind. Selection rule: views about nature, mind, free will and ultimate explanation with a correlation of at least 0.30 in size, and views about knowledge, justification and perception with a correlation of at least 0.12. Ethics, politics, value and technology are left out, although some of those questions also correlate strongly."});
+}
+```
+
+This does not mean that theories of knowledge are irrelevant. The survey asked about knowledge in general and not about the standards compared above, such as whether belief in God needs evidence, so it cannot test those directly.
+
+### Who believes what? {#surveys}
+
+```{ojs}
+{
+  const all = sur.filter(d => d.chart === "philosophers"), v = Object.fromEntries(all.map(d => [d.measure, d.value]));
+  const rows = [...all, {measure: "Other answers", value: 100 - d3.sum(all, d => d.value)}];
+  const narrow = width < 600;
+  return figure(Plot.plot({
+    width: Math.min(width, 820), height: 224, marginBottom: 44, marginLeft: narrow ? 130 : 170, marginRight: 50,
+    x: {domain: [0, 100], label: "Percent of 1,770 philosophers →", grid: true, ticks: 5}, y: {domain: rows.map(d => d.measure), label: null},
+    marks: [Plot.barX(rows, {y: "measure", x: "value", fill: "#6a4ce2", insetTop: 4, insetBottom: 4}),
+      Plot.text(rows, {y: "measure", x: "value", text: d => `${d.value.toFixed(0)}%`, dx: 6, textAnchor: "start", fill: "currentColor"}), Plot.ruleX([0])]
+  }), {takeaway: `About two in three philosophers surveyed accept or lean toward atheism (${v["Atheism"].toFixed(0)}%), and about one in five theism (${v["Theism"].toFixed(0)}%).`,
+    data: rows, columns: {measure: "Answer", value: "Percent"}, filename: "philosophers-on-god.csv",
+    note: "“Other answers” is the remainder: alternative views, combinations, and replies that the question is unclear or has no answer. A few respondents chose more than one answer, so it is approximate."});
+}
+```
+
+```{ojs}
+{
+  const rows = sur.filter(d => d.chart === "specialists"), narrow = width < 600, short = d => narrow ? (d.group.startsWith("Phil") ? "Specialists" : "Others") : d.group;
+  return figure(Plot.plot({
+    width: Math.min(width, 820), height: 144, marginBottom: 44, marginLeft: narrow ? 90 : 240, marginRight: 50,
+    x: {domain: [0, 100], label: "Percent favouring theism, among those choosing a side →", grid: true, ticks: 5}, y: {domain: rows.map(short), label: null},
+    marks: [Plot.barX(rows, {y: short, x: "value", fill: "#6a4ce2", insetTop: 5, insetBottom: 5}),
+      Plot.text(rows, {y: short, x: "value", text: d => `${d.value.toFixed(0)}%`, dx: 6, textAnchor: "start", fill: "currentColor"}), Plot.ruleX([0])]
+  }), {takeaway: `Specialists in the philosophy of religion are the exception: ${rows[0].value.toFixed(0)}% favour theism, against ${rows[1].value.toFixed(0)}% of other philosophers.`,
+    data: rows, columns: {group: "Group", value: "Percent theist", basis: "Basis"}, filename: "specialists-on-god.csv",
+    note: "This may reflect expertise, or it may reflect who chooses the field; the survey cannot tell. These percentages leave out “other” answers, so they are not directly comparable with the chart above."});
+}
+```
+
+```{ojs}
+{
+  const rows = sur.filter(d => d.chart === "public"), g = Object.fromEntries(rows.map(d => [d.group, d.value]));
+  return figure(Plot.plot({
+    width: Math.min(width, 820), height: rows.length * 30 + 64, marginBottom: 44, marginLeft: width < 600 ? 135 : 170, marginRight: 50,
+    x: {domain: [0, 100], label: "Percent of U.S. adults in each group →", grid: true, ticks: 5}, y: {domain: rows.map(d => d.group), label: null},
+    marks: [Plot.barX(rows, {y: "group", x: "value", fill: d => d.group === "All U.S. adults" ? "#6a4ce2" : "#a99be8", insetTop: 4, insetBottom: 4}),
+      Plot.text(rows, {y: "group", x: "value", text: d => `${d.value}%`, dx: 6, textAnchor: "start", fill: "currentColor"}), Plot.ruleX([0])]
+  }), {takeaway: `Labels and beliefs do not line up neatly: ${g["Agnostics"]}% of agnostics and ${g["Atheists"]}% of atheists in the U.S. say they believe in God or a universal spirit.`,
+    data: rows, columns: {group: "Group", value: "Percent who believe", basis: "Basis"}, filename: "us-belief-in-god.csv",
+    note: "Pew asked about “God or a universal spirit”, which is broader than the theism philosophers were asked about."});
+}
+```
+
+### Same evidence, different starting points {#updating}
+
+One reason people who share the same evidence still disagree is that they start from different judgments of how plausible God is. Bayes' rule describes how a starting judgment (a *prior*) should change with evidence. Set how strongly you think each body of evidence points one way or the other, and the chart shows where three readers with different starting points, and you, would end up. Every slider begins at neutral, because the page takes no view on what the values should be.
+
+```{ojs}
+EV = [["order", "The existence and order of the universe"], ["mind", "Consciousness and morality"], ["exper", "Religious experience and testimony"],
+      ["evil", "Suffering and divine hiddenness"], ["nature", "Success of natural explanations"]]
+viewof prior = Inputs.range([1, 99], {label: "Your starting probability that God exists (%)", step: 1, value: 50})
+viewof ev = Inputs.form(Object.fromEntries(EV.map(([k, l]) => [k, Inputs.range([-3, 3], {label: l, step: 1, value: 0})])), {template: f => html`<div class="kg-form">${Object.values(f)}</div>`})
+html`<p class="small">On each slider, 0 means the evidence is equally expected either way. Each step to the right makes it three times more expected if God exists, and each step to the left three times more expected if God does not: +1 is 3 to 1, +2 is 9 to 1 and +3 is 27 to 1.</p>`
+```
+
+```{ojs}
+{
+  const net = d3.sum(EV, ([k]) => ev[k]), factor = 3 ** net;
+  const post = (p, f) => 100 * (p * f) / (p * f + (100 - p));
+  const readers = [["Doubtful reader", 10, "#0f8a6c", "2 3"], ["Undecided reader", 50, "#6a4ce2", null], ["Confident reader", 90, "#c2571a", "8 4"]];
+  const pct = v => v > 99.5 ? "over 99%" : v < 0.5 ? "under 1%" : `${v.toFixed(0)}%`;
+  const X = d3.range(-8, 8.01, 0.1), lim = Math.max(8, Math.abs(net) + 1), xs = lim > 8 ? d3.range(-lim, lim + 0.01, 0.1) : X;
+  const lines = readers.flatMap(([name, p]) => xs.map(x => ({name, x, y: post(p, 3 ** x)})));
+  const ends = readers.map(([name, p]) => ({name, start: p, end: post(p, factor)}));
+  const you = {name: "You", start: prior, end: post(prior, factor)};
+  const odds = net === 0 ? "The evidence as set is neutral" : `The evidence as set favours ${net > 0 ? "God" : "no God"} by about ${d3.format(",")(Math.round(3 ** Math.abs(net)))} to 1`;
+  return figure(html`<div><div class="ve-legend">${readers.map(([n, p, c, dash]) => html`<span class="ve-key"><svg width="28" height="10"><line x1="0" x2="28" y1="5" y2="5" stroke="${c}" stroke-width="3" stroke-dasharray="${dash ?? "none"}"/></svg>${n} (starts at ${p}%)</span>`)}
+      <span class="ve-key"><svg width="14" height="12"><path d="M7,0 L13,6 L7,12 L1,6 z" fill="currentColor"/></svg>You</span></div>
+    ${Plot.plot({width: Math.min(width, 820), height: 344, marginBottom: 44, marginLeft: 48, marginRight: 20,
+      x: {domain: [-lim, lim], label: "Combined evidence (steps) · ← favours no God · favours God →", labelAnchor: "center", ticks: width < 600 ? 5 : 9, tickFormat: v => v > 0 ? `+${v}` : `${v}`.replace("-", "−")},
+      y: {domain: [0, 100], label: "↑ Probability that God exists (%)", grid: true, ticks: 5},
+      marks: [...readers.map(([n, p, c, dash]) => Plot.line(lines.filter(d => d.name === n), {x: "x", y: "y", stroke: c, strokeWidth: 2.5, strokeDasharray: dash})),
+        Plot.ruleX([net], {stroke: "currentColor", strokeDasharray: "3 3"}),
+        ...readers.map(([n, p, c]) => Plot.dot([{x: net, y: post(p, factor)}], {x: "x", y: "y", fill: c, r: 5})),
+        Plot.dot([{x: net, y: you.end}], {x: "x", y: "y", symbol: "diamond", fill: "currentColor", r: 7})]})}</div>`, {
+    takeaway: `${odds}. A reader starting at 10% ends at ${pct(ends[0].end)}, one starting at 50% at ${pct(ends[1].end)} and one starting at 90% at ${pct(ends[2].end)}. You would move from ${prior}% to ${pct(you.end)}.`,
+    data: [...ends, you], columns: {name: "Reader", start: "Starting probability (%)", end: "Probability after the evidence (%)"}, filename: "updating.csv",
+    note: "This illustrates how beliefs should respond to evidence and is not an estimate that God exists. It treats the five bodies of evidence as independent and compares only two hypotheses, so it leaves out most of the positions in the grid above."});
+}
+```
+
+Downloads: [positions.csv](data/positions.csv) · [arguments.csv](data/arguments.csv) · [standards.csv](data/standards.csv) · [weights.csv](data/weights.csv) · [surveys.csv](data/surveys.csv) · [correlations.csv](data/correlations.csv)
+
+## Data sources
+
+- **Philosophers' views:** the 2020 PhilPapers Survey by David Bourget and David Chalmers, using its [results for the God question](https://survey2020.philpeople.org/survey/results/4842) and the authors' paper, [“Philosophers on Philosophy”](https://philarchive.org/archive/BOUPOP-3), for the specialist comparison. Of 7,685 philosophers in the target population, 1,785 (23%) responded.
+- **U.S. public:** Pew Research Center, [Religious Landscape Study 2023–24](https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/), a survey of 36,908 adults.
+- **Positions, arguments and standards:** chiefly the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/), including its entries on the [epistemology of religion](https://plato.stanford.edu/entries/religion-epistemology/) and [atheism and agnosticism](https://plato.stanford.edu/entries/atheism-agnosticism/), with the [Internet Encyclopedia of Philosophy](https://iep.utm.edu/) and individual papers for the rest. Each row of the downloadable tables carries the link for further reading on that item.
+
+## Methods and assumptions
+
+- **Position grid.** Each position is given one of five answers to each question: yes, no, varies (adherents differ), open (the position withholds an answer) or does not arise. The answers describe the most common form of the position.
+- **Argument weights are computed.** Each argument is tagged with the kinds of support it needs, and each standard with the kinds it admits (fully, with caution, or not at all). An argument counts if the standard fully admits everything it needs, does not count if the standard admits none of it, and otherwise counts in part. The tags and rules are the author's reading of the literature, and changing one updates every chart that uses it.
+
+```{python}
+#| output: asis
+_K = {"a_priori": "Reasoning", "empirical": "Observation", "experience": "Personal experience", "testimony": "Testimony", "practical": "Practical stakes"}
+_W = {2: "Yes", 1: "With caution", 0: "No"}
+print("::: {.kg-scroll}\n| Standard | " + " | ".join(_K.values()) + " |\n|" + "---|" * (len(_K) + 1))
+for r in _t.to_dict("records"):
+    print(f"| {r['name']} | " + " | ".join(_W[r[k]] for k in _K) + " |")
+print("\n:::\n")
+```
+
+- **Reformed epistemology** admits the arguments against God as possible defeaters, meaning objections that a believer must be able to meet, even though it does not require arguments in favour.
+- **Selection of arguments.** The list holds eight prominent arguments on each side so that neither has the advantage of number. Notable omissions include arguments from consciousness, beauty and reason on one side, and arguments from the scale of the universe, poor design and low prior probability on the other.
+- **Belief updating** uses Bayes' rule in odds form: the odds after the evidence equal the odds before it, multiplied by the likelihood ratio of each body of evidence.
+
+## The strongest case on each side
+
+- **“The question can be reasoned about, and reason favours God”:** the existence of a universe that need not have existed, its order and life-permitting constants, moral obligation, consciousness and widespread religious experience are each more to be expected if God exists than if nature is all there is. No single argument need be conclusive, because they accumulate, and those who study them professionally are mostly theists.
+- **“The question can be reasoned about, and reason favours atheism”:** a universe without a designer predicts what we find, including suffering without evident purpose, sincere non-belief, conflicting revelations and steady success in explaining the world naturally. Theism adds a being that itself goes unexplained, and most philosophers surveyed are not persuaded.
+- **“The question cannot be settled this way”:** the arguments have been refined for centuries without agreement, starting points differ, and the standards for judging them are themselves disputed. Agnostics conclude that judgment should be suspended, while fideists conclude that faith was never meant to rest on argument in the first place.
+
+## Limitations and open questions
+
+- **The framing is Western and philosophical.** The arguments and standards come mostly from European, Islamic and North American debates. Buddhist, Jain, Hindu and Indigenous traditions appear among the positions, but they often ask different questions, and a grid built around God fits them imperfectly.
+- **The survey of philosophers is not a survey of all philosophers.** Fewer than one in four of those invited responded, and the sample leans toward the English-speaking analytic tradition.
+- **Correlation is not explanation.** A philosopher might reject physicalism because of belief in God, believe in God because of rejecting physicalism, or hold both for another reason.
+- **Being a specialist is not a neutral credential.** The high share of theists among philosophers of religion is cited both as evidence of expertise and as evidence of self-selection, and the data do not decide between them.
+- **People rarely believe for reasons of this kind alone.** Upbringing, community, practice and experience shape belief, and the page covers only the part that is argued.
+
+```{python}
+#| output: asis
+# "Guess first" quiz: every answer is computed from this page's data.
+from site_helpers import quiz, pick_options
+_std = _w[_w.standard_id == "science"]
+_sci = int((_std.weight == "Counts").sum())
+_big = _c[(_c.branch == "What exists") & (_c.view != "Design explains fine-tuning")]
+_top = _big.loc[_big.r.abs().idxmax()]
+_o1, _a1 = pick_options("It claims that God's existence is not known or cannot be known",
+    ["It claims that God does not exist", "It claims that God's existence does not matter", "It claims that the word “God” has no clear meaning"])
+_o2, _a2 = pick_options(_top["view"], ["Empiricism", "A priori knowledge exists", "Idealism about the external world"])
+print(quiz([
+  dict(type="choice", q="Which statement describes agnosticism in its philosophical sense?", options=_o1, answer=_a1, target="Find positions by their answers",
+       explain="Agnosticism is a claim about knowledge. The other three describe strong atheism, apatheism and ignosticism."),
+  dict(type="number", q="In a 2020 survey of academic philosophers, what percentage accepted or leaned toward theism, the view that God exists?", min=0, max=100, step=1, unit="%",
+       answer=round(_v("All philosophers surveyed", "Theism")), tolerance=6, target="Who believes what?",
+       explain=f"About {_v('All philosophers surveyed', 'Theism'):.0f}%, with {_v('All philosophers surveyed', 'Atheism'):.0f}% accepting or leaning toward atheism."),
+  dict(type="number", q="Among specialists in the philosophy of religion who chose a side in that survey, what percentage favoured theism?", min=0, max=100, step=1, unit="%",
+       answer=round(_v("Philosophy of religion specialists", "Theism")), tolerance=8, target="Who believes what?",
+       explain=f"About {_v('Philosophy of religion specialists', 'Theism'):.0f}%, against {_v('All other philosophers', 'Theism'):.0f}% of other philosophers. Expertise and self-selection are both possible reasons."),
+  dict(type="choice", q="Which of these views is most strongly related, positively or negatively, to whether a philosopher believes in God?", options=_o2, answer=_a2, target="What goes with belief in God",
+       explain=f"{_top['view']}, with a correlation of {_minus(_top['r'])}: philosophers who hold it are less likely to be theists. The other three are views about knowledge or perception, and are only weakly related."),
+  dict(type="number", q=f"This page lists {len(_a)} arguments about God, eight on each side. If only claims open to scientific test could be known, how many of the {len(_a)} would count in full?", min=0, max=len(_a), step=1,
+       answer=_sci, tolerance=1, target="Which arguments count",
+       explain=f"{_sci}. Most arguments on both sides rely at least partly on philosophical reasoning, which that standard does not admit."),
+], title="Test your instincts first?",
+   intro="Five quick guesses about knowledge, reality and belief in God. Each answer comes from this page's data."))
+```

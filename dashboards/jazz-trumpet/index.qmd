@@ -80,7 +80,7 @@ viewof pickStyles = Inputs.checkbox(styles.map(s => s.id), {label: "Styles", val
     marks: [
       Plot.barX(bands, {x1: "start", x2: "end", y: d => d.lane, fill: d => ERA[d.id], fillOpacity: d => pickStyles.includes(d.id) ? 0.85 : 0.15, inset: 2, rx: 4}),
       Plot.text(bands, {x: d => (d.start + d.end) / 2, y: d => d.lane, text: d => narrow ? "" : SHORT[d.id], fill: "white", fontSize: 10, fontWeight: 600}),
-      Plot.tip(bands, Plot.pointer({x: d => (d.start + d.end) / 2, y: "lane", title: d => `${d.name}, about ${d.start}\u2013${d.end >= NOW ? "today" : d.end}\n${d.where}`}))
+      Plot.tip(bands, Plot.pointer({lineWidth: 999, x: d => (d.start + d.end) / 2, y: "lane", title: d => `${d.name}, about ${d.start}\u2013${d.end >= NOW ? "today" : d.end}\n${d.where}`}))
     ]
   });
   const main = Plot.plot({
@@ -91,7 +91,7 @@ viewof pickStyles = Inputs.checkbox(styles.map(s => s.id), {label: "Styles", val
       Plot.ruleY(rows, {x1: "born", x2: d => d.died ?? NOW, y: "name", stroke: "currentColor", strokeOpacity: 0.35}),
       Plot.ruleY(rows, {x1: "active_from", x2: d => Math.min(+d.active_to, d.died ?? NOW), y: "name", stroke: d => ERA[d.era], strokeWidth: 8, strokeLinecap: "round"}),
       Plot.dot(rows, {x: d => +d.clip.year, y: "name", r: 4.5, fill: "white", stroke: d => ERA[d.era], strokeWidth: 2}),
-      Plot.tip(rows, Plot.pointer({x: d => +d.clip.year, y: "name", maxRadius: 40,
+      Plot.tip(rows, Plot.pointer({lineWidth: 999, x: d => +d.clip.year, y: "name", maxRadius: 40,
         title: d => `${d.name} (${life(d)})\n${styleById.get(d.era).name}\n${d.horn}\n\nFeatured: \u201c${d.clip.tune}\u201d (${d.clip.year})`}))
     ]
   });

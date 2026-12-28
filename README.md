@@ -30,6 +30,7 @@ dashboards/<name>/
 | Flu vaccine | `pipelines/flu/pipeline.py`: VE estimates from `sources/seasons.csv`, weekly flu activity from CDC FluView, season-by-season burden from CDC's past-seasons CSV (falls back to `sources/burden.csv`) | Mondays, October–May, and when `pipelines/flu/` changes | — |
 | Socialism | `pipelines/socialism/pipeline.py`: recomputes scores and summaries from `sources/actions.csv` | When `pipelines/socialism/` changes | — |
 | Christian denominations | `pipelines/christian-denominations/pipeline.py`: checks the hand-kept scores, fills in every year 1950–2024, computes the three broad factors and the axis correlations | When `pipelines/christian-denominations/` changes | — |
+| What Can We Know About God? | `pipelines/knowledge-and-god/pipeline.py`: checks the hand-kept positions, arguments, standards and survey figures, and computes the weight each argument has under each standard of evidence | When `pipelines/knowledge-and-god/` changes | — |
 
 Each schedule lives in `.github/workflows/etl-<name>.yml` and calls the shared `etl.yml`, which runs the pipeline, commits new data to `main` if anything changed, and then runs `publish.yml` to rebuild the site. Any pipeline can also be run by hand from the **Actions** tab (**Run workflow**).
 
@@ -57,6 +58,7 @@ git add . && git commit -m "Re-score two actions" && git push
 - **Flu:** when CDC publishes new VE estimates (interim in Feb–Mar, final after the season), update `pipelines/flu/sources/seasons.csv` and push. Set `verified` to `yes` once a figure is checked against CDC's table.
   - **This season's burden so far** is only published as an interactive chart on [CDC's in-season page](https://www.cdc.gov/flu-burden/php/data-vis/inseason.html), so it is entered by hand: copy the illness, visit, hospitalization and death ranges and the "data through" date into `pipelines/flu/sources/burden_current.csv` and push. When CDC publishes a finished season, add it to `sources/burden.csv` (the pipeline also tries CDC's CSV automatically) and add its population to `sources/population.csv`.
 - **Christian denominations:** edit `pipelines/christian-denominations/sources/` (`scores.csv` for the fixed axes, `history.csv` for openness, diffusion and Bible translation by anchor year, `diversity.csv` for the halo) and push. The pipeline stops with a clear message if a score is out of range or a name doesn't match.
+- **What Can We Know About God?:** edit the CSVs in `pipelines/knowledge-and-god/sources/` and push. To change how an argument is weighed, edit its `support` tags in `arguments.csv` or a rule in `standards.csv` (2 = admitted, 1 = with caution, 0 = not); the weights are always recomputed. Keep the two sides equal in number.
 - **Raw Materials of New Energy:** runs by itself each month. To add a mineral, add its USGS slug to `DS140` in `fetch.py`, an entry to `MINERALS` in `pipeline.py`, and rows to `sources/tech_map.csv` (one per technology, with a source). USGS updates the historical workbooks every few years and the Mineral Commodity Summaries each February; add the new year's ScienceBase item to `SCIENCEBASE` in `fetch.py`.
 - **ETF:** runs by itself. To change funds or models, edit the scripts in `pipelines/etf/`.
 
@@ -64,7 +66,7 @@ git add . && git commit -m "Re-score two actions" && git push
 
 1. Copy the `pipelines/` and `dashboards/` folders of the dashboard closest to the new one (socialism is the simplest) to new folders with the new name.
 2. Write the pipeline so it writes CSVs with `write_csv(df, NAME, "file.csv")` and ends with `record_refresh(...)`.
-3. In the page, load the CSVs with `load(...)`, pass them to `ojs_define`, and draw with Plot and Inputs.
+3. In the page, load the CSVs with `load(...)`, pass them to `ojs_define`, and draw with Plot and Inputs. Hover boxes come from the shared script in `assets/wte.js`; give `Plot.tip` the option `lineWidth: 999` so it keeps your line breaks.
 4. Copy `.github/workflows/etl-socialism.yml`, rename it, and set a schedule if the data changes on its own.
 5. Add the page to the navbar in `_quarto.yml`. The Dashboards page lists it automatically.
 

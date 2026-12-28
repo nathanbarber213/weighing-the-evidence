@@ -115,7 +115,7 @@ figure(Plot.plot({
     Plot.dot(past.filter(d => d.ve != null && !d.partial), {x: "season", y: "ve", r: 6, fill: d => d.verified === "yes" ? C.measured : "white", stroke: C.measured, strokeWidth: 2}),
     Plot.dot(past.filter(d => d.ve != null && d.partial), {x: "season", y: "ve", r: 7, symbol: "triangle", fill: C.child}),
     Plot.dot([fc], {x: "season", y: "ve", r: 7, symbol: "diamond", fill: C.estimate}),
-    Plot.tip(seasons, Plot.pointerX({x: "season", y: d => d.actual ?? d.ve ?? 0,
+    Plot.tip(seasons, Plot.pointerX({lineWidth: 999, x: "season", y: d => d.actual ?? d.ve ?? 0,
       title: d => [d.season, d.forecast ? `Estimate ${d.ve}% (${d.ve_lo}–${d.ve_hi}%)` : d.actual == null ? "Not estimated" : `Effectiveness ${pct(d.actual)}${d.partial ? " (children only)" : d.ve == null ? " (midpoint of range)" : ""}`,
         d.baseline_forecast != null ? `Pre-season forecast ${d.baseline_forecast}%${d.miss != null ? ` (miss ${d.miss > 0 ? "+" : ""}${d.miss})` : ""}` : "",
         d.note].filter(Boolean).join("\n")}))
@@ -164,7 +164,7 @@ viewof outcome = Inputs.radio(new Map([["Got sick", "illnesses"], ["Saw a doctor
       Plot.ruleX(past, {x: "season", y1: "lo", y2: "hi", stroke: "#52514e", strokeWidth: 1.2}),
       Plot.barY(rows.filter(d => d.status.startsWith("so far")), {x: "season", y1: "lo", y2: "hi", fill: "#eb6834", insetLeft: 4, insetRight: 4}),
       Plot.text(sea.filter(s => s === "2020–21" || s === "2025–26").map(s => ({s})), {x: "s", y: 0, text: d => d.s === "2020–21" ? "almost no flu" : "not yet published", rotate: -90, textAnchor: "start", dx: -4, fill: "#666666", fontSize: 10}),
-      Plot.tip(rows, Plot.pointerX({x: "season", y: "value", title: d => `${d.season} (${d.status})\n${fmt(d.value)}${pctUnit ? " of Americans" : " per 100,000"}${d.count ? ` (~${d3.format(".2s")(d.count).replace("M", " million").replace("k", ",000")})` : ""}\n95% range ${fmt(d.lo)} to ${fmt(d.hi)}`}))
+      Plot.tip(rows, Plot.pointerX({lineWidth: 999, x: "season", y: "value", title: d => `${d.season} (${d.status})\n${fmt(d.value)}${pctUnit ? " of Americans" : " per 100,000"}${d.count ? ` (~${d3.format(".2s")(d.count).replace("M", " million").replace("k", ",000")})` : ""}\n95% range ${fmt(d.lo)} to ${fmt(d.hi)}`}))
     ]
   })}`, {takeaway: take, data: rows, columns: {season: "Season", status: "Status", value: pctUnit ? "Share of population (%)" : "Per 100,000", lo: "95% low", hi: "95% high", count: "Estimated count"}, filename: `flu-burden-${outcome}.csv`});
 }
@@ -195,7 +195,7 @@ ili.length === 0
           Plot.line(rows.filter(d => d.season === current), {x: "x", y: "wili", stroke: "#2a78d6", strokeWidth: 3}),
           Plot.dot([latest], {x: "x", y: "wili", fill: "#2a78d6", r: 4}),
           Plot.text([latest], {x: "x", y: "wili", text: d => `${current}: ${d.wili.toFixed(1)}% (week of ${d3.utcFormat("%b %-d")(new Date(d.date))})`, dx: 8, textAnchor: "start", fill: "#2a78d6", fontWeight: 600}),
-          Plot.tip(rows, Plot.pointer({x: "x", y: "wili", title: d => `${d.season}, week of ${d3.utcFormat("%b %-d, %Y")(new Date(d.date))}\n${d.wili.toFixed(1)}% of doctor visits were for flu-like illness`}))
+          Plot.tip(rows, Plot.pointer({lineWidth: 999, x: "x", y: "wili", title: d => `${d.season}, week of ${d3.utcFormat("%b %-d, %Y")(new Date(d.date))}\n${d.wili.toFixed(1)}% of doctor visits were for flu-like illness`}))
         ]
       }), {takeaway: `${current}: ${latest.wili.toFixed(1)}% of doctor visits were for flu-like illness in the week of ${d3.utcFormat("%-d %b")(new Date(latest.date))}, against a typical past-season peak of about ${d3.median(peaks).toFixed(1)}%.`,
         data: rows.filter(d => d.season === current), columns: {date: "Week of", season_week: "Week of season", wili: "Flu-like illness (% of visits)"}, filename: "flu-activity-this-season.csv",
@@ -270,7 +270,7 @@ forest = q => {
       Plot.ruleY(rows.filter(d => d.lo != null), {y: "label", x1: "lo", x2: "hi", stroke: "kind", strokeWidth: 2.5}),
       Plot.dot(rows, {y: "label", x: "reduction", fill: "kind", r: 5.5, symbol: d => d.kind === "Observational studies" ? "square" : "circle"}),
       Plot.text(rows, {y: "label", x: d => d.hi ?? d.reduction, text: d => `${d.reduction}%`, dx: 9, textAnchor: "start", fill: "#52514e"}),
-      Plot.tip(rows, Plot.pointerY({y: "label", x: "reduction",
+      Plot.tip(rows, Plot.pointerY({lineWidth: 999, y: "label", x: "reduction",
         title: d => `${d.outcome}\n${d.population} · ${d.design}\n${d.reduction}% lower${d.lo != null ? ` (95% range ${d.lo} to ${d.hi})` : " (no range reported)"}${d.risk_unvax != null ? `\nRisk if unvaccinated ${d.risk_unvax}%${d.risk_vax != null ? `, vaccinated ${d.risk_vax}%` : ""}` : ""}\n${d.source}`}))
     ]
   }), {takeaway: take, data: rows, columns: {outcome: "Outcome", population: "Population", design: "Design", reduction: "Reduction (%)", lo: "95% low", hi: "95% high", risk_unvax: "Risk unvaccinated (%)", risk_vax: "Risk vaccinated (%)", source: "Source"}, filename: "flu-evidence.csv"})}</div>`;

@@ -154,7 +154,7 @@ Each dot links a mineral to a technology group; bigger dots mean the mineral is 
       Plot.gridY({stroke: "#e6e6e2", strokeOpacity: 1}),
       Plot.dot(rows, {x: "group", y: "mineral", r: "weight", fill: d => GCOL[d.group], stroke: "white", strokeWidth: 2,
         channels: {Technology: "technology", Role: "role", Process: "process"},
-        tip: {format: {x: false, y: false, r: false, fill: false}}})
+        tip: {lineWidth: 999, format: {x: false, y: false, r: false, fill: false}}})
     ]
   }), {takeaway: `${mins.length} minerals feed the ${GROUPS.filter(g => show.includes(g)).length} groups shown; ${most.join(" and ")} appear${most.length > 1 ? "" : "s"} in the most groups (${nG[0][1]}).` +
       (hl.length ? ` Numbered rows match the tiles above: ${hl.map(h => `${h.n} ${nameOf.get(h.mineral)}`).join(", ")}.` : ""),
@@ -188,7 +188,7 @@ groupChart = (measure, ylabel) => {
       Plot.line(rows, {x: "year", y: "value", stroke: "group", strokeWidth: d => d.group === "Industry baseline" ? 2.5 : 2,
         strokeDasharray: d => d.group === "Industry baseline" ? "5 3" : null}),
       Plot.dot(last, {x: "year", y: "value", fill: "group", r: 3.5}),
-      Plot.tip(rows, Plot.pointerX({x: "year", y: "value", stroke: "group",
+      Plot.tip(rows, Plot.pointerX({lineWidth: 999, x: "year", y: "value", stroke: "group",
         title: d => `${d.group}, ${d.year}\nIndex ${d3.format(".0f")(d.value)} (2000–04 = 100)\n${d.n} of ${d.of} minerals with data`}))
     ]
   }), {takeaway: take, data: rows, columns: {group: "Group", year: "Year", value: "Index (2000–04 = 100)", n: "Minerals with data", of: "Minerals in group"}, filename: `mineral-group-${measure === "World production" ? "production" : "prices"}.csv`});
@@ -234,7 +234,7 @@ viewof pick = {
     marks: [
       Plot.line(data, {x: "year", y, stroke: "#257de0", strokeWidth: 2}),
       Plot.dot(data.filter(d => !String(d[srcKey]).includes("DS140")), {x: "year", y, fill: "#f47230", r: 3}),
-      Plot.tip(data, Plot.pointerX({x: "year", y, title: d => `${d.year}: ${fmt(d[y])}\nSource: ${d[srcKey]}`}))
+      Plot.tip(data, Plot.pointerX({lineWidth: 999, x: "year", y, title: d => `${d.year}: ${fmt(d[y])}\nSource: ${d[srcKey]}`}))
     ]
   });
   const take = `${m.name}: ${s.world_cagr_10 != null ? `world output up ${sp1(s.world_cagr_10)} a year over the last decade` : "no world production series"}${s.price_vs_2015 != null ? `, and its real price ${sp0(s.price_vs_2015)} since 2015` : ""}.`;
@@ -295,7 +295,7 @@ viewof mets = Inputs.checkbox(METALS, {label: "Metals", value: ["Copper", "Alumi
     marks: [Plot.ruleY([100], {stroke: "#bbb"}),
       Plot.line(data, {x: "date", y: "idx", stroke: "metal", strokeWidth: 1.8}),
       Plot.text(last, {x: "date", y: "idx", text: "metal", dx: 5, textAnchor: "start", fontSize: 11, fill: "currentColor"}),
-      Plot.tip(data, Plot.pointerX({x: "date", y: "idx", stroke: "metal",
+      Plot.tip(data, Plot.pointerX({lineWidth: 999, x: "date", y: "idx", stroke: "metal",
         title: d => `${d.metal}, ${d3.utcFormat("%b %Y")(d.date)}\n${d3.format(",.0f")(d.real)} (2025 $, ${d.unit})\nIndex ${d3.format(".0f")(d.idx)}`}))]
   }), {takeaway: take, data: data.map(d => ({...d, date: d3.utcFormat("%Y-%m")(d.date)})), columns: {metal: "Metal", date: "Month", real: "Real price (2025 $)", unit: "Unit", idx: "Index (Jan 2015 = 100)"}, filename: "metals-monthly.csv"});
 }

@@ -150,7 +150,7 @@ vol_hist.length === 0 ? pending("The forecast-vs-actual chart") : (() => {
     height: 300, y: {label: "Annualized volatility", tickFormat: pct0, grid: true}, x: {label: null},
     color: {legend: true, domain: ["Realized", "HAR", "GARCH"], range: ["#c3c2b7", "#2a78d6", "#eb6834"]},
     marks: [Plot.line(rows, {x: "date", y: "v", stroke: "series", strokeWidth: d => d.series === "Realized" ? 1.5 : 2}),
-            Plot.tip(rows, Plot.pointerX({x: "date", y: "v", stroke: "series", title: d => `${d.series} ${pct0(d.v)}`}))]
+            Plot.tip(rows, Plot.pointerX({lineWidth: 999, x: "date", y: "v", stroke: "series", title: d => `${d.series} ${pct0(d.v)}`}))]
   }), {takeaway: sc ? `For ${vt}, the ${sc.model} model forecast next-week volatility ${sc.qlike_skill > 0 ? "better" : "worse"} than the simple baseline (skill ${sp1(sc.qlike_skill)}).` : "",
     data: vol_hist.filter(d => d.ticker === vt), columns: {date: "Date", actual: "Realized", har: "HAR forecast", garch: "GARCH forecast"}, filename: `${vt}-volatility.csv`});
 })()
@@ -202,7 +202,7 @@ drivers_hist.length === 0 ? pending("The sensitivity history chart") : (() => {
     height: 280, y: {label: "Rolling one-year beta", grid: true}, x: {label: null},
     color: {legend: true, domain: Object.values(NAMES), range: COLORS},
     marks: [Plot.ruleY([0]), Plot.line(rows, {x: "date", y: "beta", stroke: "driver"}),
-            Plot.tip(rows, Plot.pointerX({x: "date", y: "beta", stroke: "driver", title: d => `${d.driver} ${f2(d.beta)}`}))]
+            Plot.tip(rows, Plot.pointerX({lineWidth: 999, x: "date", y: "beta", stroke: "driver", title: d => `${d.driver} ${f2(d.beta)}`}))]
   }), {takeaway: lastB.length ? `${dt} currently moves most with ${lastB[0].driver.toLowerCase()} (beta ${f2(lastB[0].beta)}).` : "",
     data: rows.map(d => ({date: d3.utcFormat("%Y-%m-%d")(d.date), driver: d.driver, beta: d.beta})), columns: {date: "Date", driver: "Driver", beta: "Beta"}, filename: `${dt}-drivers.csv`});
 })()
@@ -223,7 +223,7 @@ demand_baskets.length === 0 ? pending("The theme-return chart") : (() => {
     height: 280, y: {label: "Return beyond the S&P 500", tickFormat: "+.0%", grid: true}, x: {label: null},
     color: {legend: true, range: COLORS},
     marks: [Plot.ruleY([0]), Plot.line(rows, {x: "date", y: "v", stroke: "basket"}),
-            Plot.tip(rows, Plot.pointerX({x: "date", y: "v", stroke: "basket", title: d => `${d.basket} ${d3.format("+.0%")(d.v)}`}))]
+            Plot.tip(rows, Plot.pointerX({lineWidth: 999, x: "date", y: "v", stroke: "basket", title: d => `${d.basket} ${d3.format("+.0%")(d.v)}`}))]
   }), {takeaway: endv.map(d => `${d.basket}: ${d3.format("+.0%")(d.v)} beyond the S&P 500`).join("; ") + ` (to ${d3.utcFormat("%-d %b %Y")(endv[0].date)}).`,
     data: rows.map(d => ({date: d3.utcFormat("%Y-%m-%d")(d.date), basket: d.basket, v: d.v})), columns: {date: "Date", basket: "Basket", v: "Return beyond S&P 500"}, filename: "theme-baskets.csv"});
 })()

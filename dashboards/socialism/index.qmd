@@ -128,7 +128,7 @@ figure(Plot.plot({
     Plot.text(by_admS.filter(d => d.size_weighted_avg < 0), {x: "administration", y: "size_weighted_avg", text: d => signed(d.size_weighted_avg), dy: 10}),
     Plot.ruleY([0]),
     Plot.ruleX(by_admS, {x: "administration", y1: d => ciBy.get(d.administration)?.lo, y2: d => ciBy.get(d.administration)?.hi, stroke: "currentColor", strokeOpacity: 0.55, strokeWidth: 1.5}),
-    Plot.tip(by_admS, Plot.pointerX({x: "administration", y: "size_weighted_avg",
+    Plot.tip(by_admS, Plot.pointerX({lineWidth: 999, x: "administration", y: "size_weighted_avg",
       title: d => `${d.administration} (${d.years})\nSize-weighted ${signed(d.size_weighted_avg)} (90% resampling range ${signed(ciBy.get(d.administration)?.lo)} to ${signed(ciBy.get(d.administration)?.hi)})\nSimple average ${signed(d.avg_score)} · ${d.actions_scored} actions scored`}))
   ]
 }), {takeaway: (() => { const m = by_admS.filter(d => kind(d.administration) === "modern"); return `Modern presidents score between ${signed(d3.min(m, d => d.size_weighted_avg))} and ${signed(d3.max(m, d => d.size_weighted_avg))} on a −100 to +100 scale${bench.length ? "; the benchmarks you added are shown alongside" : "; tick the boxes above to compare FDR, Attlee and New York"}.`; })(),
@@ -152,7 +152,7 @@ figure(Plot.plot({
   y: {label: "Share of sampled actions (%)", grid: true, percent: true},
   color: {legend: true, domain: ["Toward markets", "No change", "Toward government"], range: ["#eb6834", "#e1e0d9", "#2a78d6"]},
   marks: [Plot.barY(direction, {x: "administration", y: "n", fill: "direction", order: ["Toward markets", "No change", "Toward government"], offset: "normalize",
-    title: d => `${d.administration}\n${d.direction}: ${d.n} actions`, tip: true})]
+    title: d => `${d.administration}\n${d.direction}: ${d.n} actions`, tip: {lineWidth: 999}})]
 }), {takeaway: (() => { const sh = by_admS.map(d => d.no_change / (d.toward_markets + d.no_change + d.toward_government)); return `Between ${d3.format(".0%")(d3.min(sh))} and ${d3.format(".0%")(d3.max(sh))} of each sample moved the economy neither way.`; })(),
   data: by_admS, columns: {administration: "Administration", toward_markets: "Toward markets", no_change: "No change", toward_government: "Toward government"}, filename: "direction-of-actions.csv"})
 ```
@@ -172,7 +172,7 @@ figure(Plot.plot({
   color: {legend: true, domain: TYPES.map(t => t[1]), range: ["#2a78d6", "#eb6834", "#52514e"]},
   marks: [
     Plot.barY(byType, {fx: "administration", x: "type", y: "score", fill: "type",
-      title: d => `${d.administration} · ${d.type}\n${signed(d.score)} (${d.moved} of ${d.n} moved)`, tip: true}),
+      title: d => `${d.administration} · ${d.type}\n${signed(d.score)} (${d.moved} of ${d.n} moved)`, tip: {lineWidth: 999}}),
     Plot.ruleY([0])
   ]
 }), {takeaway: (() => { const t = d3.rollups(byType.filter(d => kind(d.administration) === "modern"), v => d3.max(v, d => Math.abs(d.score)), d => d.type).sort((a, b) => b[1] - a[1]); return t.length ? `Among modern presidents, ${t[0][0].split(" (")[0].toLowerCase()} produced the largest swings in either direction (up to ${t[0][1].toFixed(1)} points).` : ""; })(),

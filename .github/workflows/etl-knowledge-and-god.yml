@@ -1,0 +1,25 @@
+name: "Pipeline: Knowledge and God"
+
+# On demand: runs when files in pipelines/knowledge-and-god/ change (new sources or re-scored rows)
+# or when started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["pipelines/knowledge-and-god/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    uses: ./.github/workflows/etl.yml
+    with:
+      dashboard: knowledge-and-god
+      command: python pipelines/knowledge-and-god/pipeline.py
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/publish.yml

@@ -1,0 +1,15 @@
+chart,group,measure,value,n,basis,source
+philosophers,All philosophers surveyed,Atheism,66.95,1770,Accept or lean toward,https://survey2020.philpeople.org/survey/results/4842
+philosophers,All philosophers surveyed,Theism,18.93,1770,Accept or lean toward,https://survey2020.philpeople.org/survey/results/4842
+philosophers,All philosophers surveyed,Agnostic or undecided,7.18,1770,Chosen as their answer,https://survey2020.philpeople.org/survey/results/4842
+specialists,Philosophy of religion specialists,Theism,77.8,,Share of non-'other' answers,https://philarchive.org/archive/BOUPOP-3
+specialists,All other philosophers,Theism,17.0,,Share of non-'other' answers,https://philarchive.org/archive/BOUPOP-3
+public,All U.S. adults,Believes in God or a universal spirit,83,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Christians,Believes in God or a universal spirit,97,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Muslims,Believes in God or a universal spirit,93,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Hindus,Believes in God or a universal spirit,85,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Buddhists,Believes in God or a universal spirit,74,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Jews,Believes in God or a universal spirit,72,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Nothing in particular,Believes in God or a universal spirit,69,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Agnostics,Believes in God or a universal spirit,43,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/
+public,Atheists,Believes in God or a universal spirit,7,,"U.S. adults, July 2023 to March 2024",https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/

@@ -28,13 +28,13 @@ print(likelihood_scale())
 
 ## Review against the checklists {#review}
 
-Each page was reviewed on 26 December 2026 against the bias-review and accessibility checklists. **Pass** means the page met the item before this review, **Fixed** means it was changed in this review to meet it, **Not applicable** means the item does not arise on that page, and **Open** means the item is not yet met; the reason is given in the notes. Two items are open on every page because they require people rather than code: a reviewer with a different stake who argues for an alternative framing, and a test with a screen reader. Grayscale and projector checks are also still to be done.
+Each page was reviewed on 26 December 2026 against the bias-review and accessibility checklists. The Knowledge and God page was added and reviewed on 28 December 2026. **Pass** means the page met the item before this review, **Fixed** means it was changed in this review to meet it, **Not applicable** means the item does not arise on that page, and **Open** means the item is not yet met; the reason is given in the notes. Two items are open on every page because they require people rather than code: a reviewer with a different stake who argues for an alternative framing, and a test with a screen reader. Grayscale and projector checks are also still to be done.
 
 ```{python}
 #| output: asis
 log = pd.read_csv("standards/review_log.csv", keep_default_na=False)
 PAGES = {"flu": "Flu", "minerals": "Minerals", "energy": "Energy policy", "etf": "ETF tools", "socialism": "Socialism",
-         "christian": "Christian", "ane": "Ancient Near East", "jazz": "Jazz"}
+         "christian": "Christian", "ane": "Ancient Near East", "jazz": "Jazz", "knowledge": "Knowledge and God"}
 SYM = {"Pass": "✓ Pass", "Fixed": "✓ Fixed", "N/A": "– Not applicable", "Open": "○ Open"}
 out = []
 for g, rows in log.groupby("group", sort=False):

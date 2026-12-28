@@ -36,6 +36,8 @@ website:
             href: dashboards/christian-denominations/index.qmd
           - text: Echoes of the Ancient Near East
             href: dashboards/ane-literature/index.qmd
+          - text: What Can We Know About God?
+            href: dashboards/knowledge-and-god/index.qmd
       - text: Blog
         href: blog.qmd
       - text: About

@@ -59,3 +59,101 @@ export function figure(chart, {takeaway = "", data = null, columns = null, filen
   }
   return fig;
 }
+
+// Hover boxes for every chart on the site (runs once when a page imports this file).
+//
+// Observable Plot draws its tips inside the chart: it cuts each line at a fixed width, and anything past the
+// chart's edge is clipped by the page. This script reads the full text of whichever tip Plot is showing
+// and displays it in a box of our own, which wraps long lines and always stays inside the window.
+// It does the same for hand-drawn charts that label their shapes with an SVG <title>.
+// Charts need no changes: keep using Plot.tip(...), tip: true or <title>.
+(() => {
+  if (window.wteTips) return;
+  window.wteTips = true;
+  const TIP = 'svg g[aria-label="tip"] > g';
+  const box = document.createElement("div");
+  box.className = "wte-tip";
+  box.setAttribute("aria-hidden", "true"); // the same facts are in each chart's data table
+  box.hidden = true;
+  document.body.append(box);
+  let queued = false, held = null; // held: the SVG <title> currently shown in the box
+
+  // One line of a Plot tip. A line that was cut carries its full value in a <title>.
+  function readLine(line) {
+    const full = [...line.children].find(c => c.tagName === "title")?.textContent;
+    let label = "", swatch = null, value = "";
+    for (const n of line.childNodes) {
+      if (n.nodeType === 3) value += n.data;
+      else if (n.tagName === "tspan") {
+        if (n.getAttribute("font-weight") === "bold") label = n.textContent;
+        else if (n.hasAttribute("fill")) swatch = n.getAttribute("fill");
+      }
+    }
+    return {label, swatch, value: (full ?? value).replace(/\u200b/g, "").trim()};
+  }
+
+  function fill(lines) {
+    box.replaceChildren(...lines.map(({label, value, swatch}) => {
+      const row = document.createElement("div");
+      if (label) { const b = document.createElement("b"); b.textContent = label + " "; row.append(b); }
+      row.append(value || (label ? "" : "\u00a0"));
+      if (swatch) { const i = document.createElement("i"); i.style.background = swatch; row.append(i); }
+      return row;
+    }));
+  }
+
+  // Above the point if there is room, otherwise below, and never outside the window.
+  function place(x, y) {
+    box.hidden = false;
+    const w = box.offsetWidth, h = box.offsetHeight, W = document.documentElement.clientWidth, H = window.innerHeight, gap = 14, pad = 8;
+    const left = Math.max(pad, Math.min(x - w / 2, W - w - pad));
+    let top = y - h - gap;
+    if (top < pad) top = y + gap;
+    if (top + h > H - pad) { // too tall for either side: sit beside the point if possible
+      top = Math.max(pad, H - h - pad);
+      const side = x + gap + w < W - pad ? x + gap : x - gap - w > pad ? x - gap - w : left;
+      box.style.left = `${side}px`; box.style.top = `${top}px`;
+      return;
+    }
+    box.style.left = `${left}px`; box.style.top = `${top}px`;
+  }
+
+  function sync() {
+    queued = false;
+    if (held) return;
+    const g = document.querySelector(TIP), m = g?.getScreenCTM();
+    if (!m) { box.hidden = true; return; }
+    fill([...g.querySelectorAll(":scope > text > tspan")].map(readLine));
+    place(m.e, m.f);
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(sync); } };
+
+  // Hand-drawn charts: lift the <title> out while the pointer is on the shape, so the browser's own box stays away.
+  function release() {
+    if (!held) return;
+    held.el.prepend(held.title);
+    held = null;
+    box.hidden = true;
+  }
+  document.addEventListener("pointerover", e => {
+    if (held && held.el.contains(e.target)) return;
+    release();
+    if (!(e.target instanceof SVGElement)) return;
+    for (let el = e.target; el instanceof SVGElement && el.tagName !== "svg"; el = el.parentNode) {
+      const title = [...el.children].find(c => c.tagName === "title" && c.textContent.trim());
+      if (!title || el.closest('g[aria-label="tip"]')) continue;
+      if (document.querySelector(TIP)) return; // Plot is already showing a tip here
+      title.remove();
+      held = {el, title};
+      fill(title.textContent.trim().split("\n").map(value => ({value})));
+      place(e.clientX, e.clientY);
+      return;
+    }
+  });
+  document.addEventListener("pointermove", e => { if (held) place(e.clientX, e.clientY); });
+  document.documentElement.addEventListener("pointerleave", release);
+
+  new MutationObserver(queue).observe(document.querySelector("main") ?? document.body, {childList: true, subtree: true});
+  addEventListener("scroll", () => { release(); queue(); }, {passive: true, capture: true});
+  addEventListener("resize", queue);
+})();

@@ -176,7 +176,7 @@ figure(Plot.plot({
     tracked ? Plot.text([tracked], {x: "x", y: "y", text: "name", dy: -24, fontWeight: "bold", fill: "#2B2620", fontSize: 11}) : null,
     tracked ? Plot.text([tracked], {x: "x", y: "y", text: "bible", dy: -37, fontStyle: "italic", fill: "#6B6155", fontSize: 9.5}) : null,
     // hover card with the full tradition name (abbreviated labels like "PCUS" are expanded here)
-    Plot.tip(pts, Plot.pointer({x: "x", y: "y", title: d => `${d.name}\n${d.lean[0].toUpperCase() + d.lean.slice(1)} · about ${d.pop}% of U.S. Christians\nX ${Math.round(d.x)} · Y ${Math.round(d.y)}`, maxRadius: 30}))
+    Plot.tip(pts, Plot.pointer({lineWidth: 999, x: "x", y: "y", title: d => `${d.name}\n${d.lean[0].toUpperCase() + d.lean.slice(1)} · about ${d.pop}% of U.S. Christians\nX ${Math.round(d.x)} · Y ${Math.round(d.y)}`, maxRadius: 30}))
   ].filter(Boolean),
   r: {type: "identity"}
 }), {takeaway: (() => { const lo = [...pts].sort((a, b) => a.x - b.x)[0], hi = [...pts].sort((a, b) => b.x - a.x)[0]; return `On ${(AXES.get(xk) ?? xk).split(" → ")[0].toLowerCase()} versus ${(AXES.get(xk) ?? xk).split(" → ")[1]?.toLowerCase() ?? ""}, ${lo.name} sits furthest toward the first and ${hi.name} toward the second (${yr}).`; })(),
@@ -272,7 +272,7 @@ figure(Plot.plot({
   width: Math.min(width, 720), height: Math.min(640, width * 0.9), marginLeft: width < 500 ? 110 : 150, marginBottom: width < 500 ? 105 : 120, padding: 0.03,
   x: {domain: order, label: null, tickRotate: -40, tickFormat: k => NICE[k]}, y: {domain: order, label: null, tickFormat: k => NICE[k]},
   color: {type: "diverging", scheme: "RdBu", domain: [-1, 1], legend: true, label: "Correlation"},
-  marks: [Plot.cell(corrLong, {x: "a", y: "b", fill: "v", tip: true, title: d => `${NICE[d.a]} × ${NICE[d.b]}: r = ${d.v}`}),
+  marks: [Plot.cell(corrLong, {x: "a", y: "b", fill: "v", tip: {lineWidth: 999}, title: d => `${NICE[d.a]} × ${NICE[d.b]}: r = ${d.v}`}),
           width >= 600 ? Plot.text(corrLong, {x: "a", y: "b", text: d => d.v.toFixed(2), fontSize: 8, fill: d => Math.abs(d.v) > 0.6 ? "white" : "black"}) : null]
 }), {takeaway: (() => { const p = corrLong.filter(d => d.a < d.b).sort((a, b) => b.v - a.v)[0]; const z = corrLong.filter(d => d.a < d.b).sort((a, b) => Math.abs(a.v) - Math.abs(b.v))[0]; return `${NICE[p.a]} and ${NICE[p.b]} move almost together (r = ${p.v.toFixed(2)}), while ${NICE[z.a].toLowerCase()} and ${NICE[z.b].toLowerCase()} are nearly unrelated (r = ${z.v.toFixed(2)}).`; })(),
   data: corrLong.filter(d => d.a < d.b).map(d => ({a: NICE[d.a], b: NICE[d.b], v: d.v})), columns: {a: "Axis", b: "Axis", v: "Correlation (r)"}, filename: "axis-correlations.csv"})

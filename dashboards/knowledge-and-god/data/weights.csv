@@ -1,0 +1,81 @@
+argument_id,title,side,standard_id,standard,support,weight
+contingency,Argument from contingency,For,evidentialism,Evidentialism,Reasoning,Counts
+contingency,Argument from contingency,For,science,Science as the only guide,Reasoning,Does not count
+contingency,Argument from contingency,For,reformed,Reformed epistemology,Reasoning,Counts
+contingency,Argument from contingency,For,pragmatism,Pragmatism,Reasoning,Counts
+contingency,Argument from contingency,For,fideism,Fideism,Reasoning,Does not count
+kalam,Kalam cosmological argument,For,evidentialism,Evidentialism,Reasoning and observation,Counts
+kalam,Kalam cosmological argument,For,science,Science as the only guide,Reasoning and observation,Counts in part
+kalam,Kalam cosmological argument,For,reformed,Reformed epistemology,Reasoning and observation,Counts
+kalam,Kalam cosmological argument,For,pragmatism,Pragmatism,Reasoning and observation,Counts
+kalam,Kalam cosmological argument,For,fideism,Fideism,Reasoning and observation,Does not count
+finetuning,Fine-tuning argument,For,evidentialism,Evidentialism,Reasoning and observation,Counts
+finetuning,Fine-tuning argument,For,science,Science as the only guide,Reasoning and observation,Counts in part
+finetuning,Fine-tuning argument,For,reformed,Reformed epistemology,Reasoning and observation,Counts
+finetuning,Fine-tuning argument,For,pragmatism,Pragmatism,Reasoning and observation,Counts
+finetuning,Fine-tuning argument,For,fideism,Fideism,Reasoning and observation,Does not count
+moral,Moral argument,For,evidentialism,Evidentialism,Reasoning,Counts
+moral,Moral argument,For,science,Science as the only guide,Reasoning,Does not count
+moral,Moral argument,For,reformed,Reformed epistemology,Reasoning,Counts
+moral,Moral argument,For,pragmatism,Pragmatism,Reasoning,Counts
+moral,Moral argument,For,fideism,Fideism,Reasoning,Does not count
+ontological,Ontological argument,For,evidentialism,Evidentialism,Reasoning,Counts
+ontological,Ontological argument,For,science,Science as the only guide,Reasoning,Does not count
+ontological,Ontological argument,For,reformed,Reformed epistemology,Reasoning,Counts
+ontological,Ontological argument,For,pragmatism,Pragmatism,Reasoning,Counts
+ontological,Ontological argument,For,fideism,Fideism,Reasoning,Does not count
+experience,Argument from religious experience,For,evidentialism,Evidentialism,Personal experience,Counts in part
+experience,Argument from religious experience,For,science,Science as the only guide,Personal experience,Counts in part
+experience,Argument from religious experience,For,reformed,Reformed epistemology,Personal experience,Counts
+experience,Argument from religious experience,For,pragmatism,Pragmatism,Personal experience,Counts
+experience,Argument from religious experience,For,fideism,Fideism,Personal experience,Counts in part
+miracles,Argument from miracles,For,evidentialism,Evidentialism,Testimony,Counts
+miracles,Argument from miracles,For,science,Science as the only guide,Testimony,Counts in part
+miracles,Argument from miracles,For,reformed,Reformed epistemology,Testimony,Counts
+miracles,Argument from miracles,For,pragmatism,Pragmatism,Testimony,Counts
+miracles,Argument from miracles,For,fideism,Fideism,Testimony,Does not count
+pascal,Pascal's wager,For,evidentialism,Evidentialism,Practical stakes,Does not count
+pascal,Pascal's wager,For,science,Science as the only guide,Practical stakes,Does not count
+pascal,Pascal's wager,For,reformed,Reformed epistemology,Practical stakes,Does not count
+pascal,Pascal's wager,For,pragmatism,Pragmatism,Practical stakes,Counts
+pascal,Pascal's wager,For,fideism,Fideism,Practical stakes,Does not count
+evil_evidential,Evidential problem of evil,Against,evidentialism,Evidentialism,Reasoning and observation,Counts
+evil_evidential,Evidential problem of evil,Against,science,Science as the only guide,Reasoning and observation,Counts in part
+evil_evidential,Evidential problem of evil,Against,reformed,Reformed epistemology,Reasoning and observation,Counts
+evil_evidential,Evidential problem of evil,Against,pragmatism,Pragmatism,Reasoning and observation,Counts
+evil_evidential,Evidential problem of evil,Against,fideism,Fideism,Reasoning and observation,Does not count
+evil_logical,Logical problem of evil,Against,evidentialism,Evidentialism,Reasoning,Counts
+evil_logical,Logical problem of evil,Against,science,Science as the only guide,Reasoning,Does not count
+evil_logical,Logical problem of evil,Against,reformed,Reformed epistemology,Reasoning,Counts
+evil_logical,Logical problem of evil,Against,pragmatism,Pragmatism,Reasoning,Counts
+evil_logical,Logical problem of evil,Against,fideism,Fideism,Reasoning,Does not count
+hiddenness,Argument from divine hiddenness,Against,evidentialism,Evidentialism,Reasoning and observation,Counts
+hiddenness,Argument from divine hiddenness,Against,science,Science as the only guide,Reasoning and observation,Counts in part
+hiddenness,Argument from divine hiddenness,Against,reformed,Reformed epistemology,Reasoning and observation,Counts
+hiddenness,Argument from divine hiddenness,Against,pragmatism,Pragmatism,Reasoning and observation,Counts
+hiddenness,Argument from divine hiddenness,Against,fideism,Fideism,Reasoning and observation,Does not count
+burden,Argument from lack of evidence,Against,evidentialism,Evidentialism,Reasoning,Counts
+burden,Argument from lack of evidence,Against,science,Science as the only guide,Reasoning,Does not count
+burden,Argument from lack of evidence,Against,reformed,Reformed epistemology,Reasoning,Counts
+burden,Argument from lack of evidence,Against,pragmatism,Pragmatism,Reasoning,Counts
+burden,Argument from lack of evidence,Against,fideism,Fideism,Reasoning,Does not count
+natural,Success of natural explanations,Against,evidentialism,Evidentialism,Observation,Counts
+natural,Success of natural explanations,Against,science,Science as the only guide,Observation,Counts
+natural,Success of natural explanations,Against,reformed,Reformed epistemology,Observation,Counts
+natural,Success of natural explanations,Against,pragmatism,Pragmatism,Observation,Counts
+natural,Success of natural explanations,Against,fideism,Fideism,Observation,Does not count
+disagreement,Argument from religious disagreement,Against,evidentialism,Evidentialism,Reasoning and observation,Counts
+disagreement,Argument from religious disagreement,Against,science,Science as the only guide,Reasoning and observation,Counts in part
+disagreement,Argument from religious disagreement,Against,reformed,Reformed epistemology,Reasoning and observation,Counts
+disagreement,Argument from religious disagreement,Against,pragmatism,Pragmatism,Reasoning and observation,Counts
+disagreement,Argument from religious disagreement,Against,fideism,Fideism,Reasoning and observation,Does not count
+debunking,Debunking explanations of religious belief,Against,evidentialism,Evidentialism,Observation,Counts
+debunking,Debunking explanations of religious belief,Against,science,Science as the only guide,Observation,Counts
+debunking,Debunking explanations of religious belief,Against,reformed,Reformed epistemology,Observation,Counts
+debunking,Debunking explanations of religious belief,Against,pragmatism,Pragmatism,Observation,Counts
+debunking,Debunking explanations of religious belief,Against,fideism,Fideism,Observation,Does not count
+omnipotence,Paradoxes of the divine attributes,Against,evidentialism,Evidentialism,Reasoning,Counts
+omnipotence,Paradoxes of the divine attributes,Against,science,Science as the only guide,Reasoning,Does not count
+omnipotence,Paradoxes of the divine attributes,Against,reformed,Reformed epistemology,Reasoning,Counts
+omnipotence,Paradoxes of the divine attributes,Against,pragmatism,Pragmatism,Reasoning,Counts
+omnipotence,Paradoxes of the divine attributes,Against,fideism,Fideism,Reasoning,Does not count

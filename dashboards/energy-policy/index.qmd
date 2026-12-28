@@ -161,7 +161,7 @@ Each panel is one measure for the chosen technology, drawn against a shared time
       Plot.ruleX(EL, {x: "d", y1: -0.5, y2: "lane", stroke: d => KCOL[d.kind], strokeOpacity: 0.5}),
       Plot.dot(EL, {x: "d", y: "lane", r: 9, fill: d => KCOL[d.kind], stroke: "var(--bs-body-bg, white)", strokeWidth: 1.5}),
       Plot.text(EL, {x: "d", y: "lane", text: "n", fill: "white", fontSize: 9, fontWeight: 700}),
-      Plot.tip(EL, Plot.pointer({x: "d", y: "lane", maxRadius: 12,
+      Plot.tip(EL, Plot.pointer({lineWidth: 999, x: "d", y: "lane", maxRadius: 12,
         title: d => `${d.n}. ${d.name}\n${fmtDay(d.d)} · ${d.kind} · ${DIR[d.direction]}\n\n${d.summary}`}))
     ]
   });
@@ -179,7 +179,7 @@ Each panel is one measure for the chosen technology, drawn against a shared time
         annual ? Plot.line(pts, {x: "d", y: "v", stroke: col, strokeWidth: 2, strokeDasharray: "4,3"}) : Plot.line(pts, {x: "d", y: "v", stroke: col, strokeWidth: 2}),
         annual ? Plot.dot(pts, {x: "d", y: "v", fill: col, r: 4, stroke: "var(--bs-body-bg, white)", strokeWidth: 2}) : null,
         Plot.ruleX(pts, Plot.pointerX({x: "d", stroke: "currentColor", strokeOpacity: 0.3})),
-        Plot.tip(pts, Plot.pointerX({x: "d", y: "v", title: p => `${annual ? p.d.getUTCFullYear() : fmtMonth(p.d)}: ${d3.format(",.3~r")(p.v)}`}))
+        Plot.tip(pts, Plot.pointerX({lineWidth: 999, x: "d", y: "v", title: p => `${annual ? p.d.getUTCFullYear() : fmtMonth(p.d)}: ${d3.format(",.3~r")(p.v)}`}))
       ]
     })}</div>`;
   });
@@ -261,7 +261,7 @@ ba = {
         Plot.ruleX([pick.d], {stroke: KCOL[pick.kind], strokeWidth: 2}),
         Plot.line(pts, {x: "d", y: "v", strokeWidth: 2, stroke: "currentColor"}),
         r.m.frequency !== "monthly" ? Plot.dot(pts, {x: "d", y: "v", r: 4, fill: "currentColor"}) : null,
-        Plot.tip(pts, Plot.pointerX({x: "d", y: "v", title: p => `${fmtMonth(p.d)}: ${d3.format(",.3~r")(p.v)}`}))
+        Plot.tip(pts, Plot.pointerX({lineWidth: 999, x: "d", y: "v", title: p => `${fmtMonth(p.d)}: ${d3.format(",.3~r")(p.v)}`}))
       ]})}</div>`;
   });
   return figure(html`<p class="ep-meta"><span class="ep-swatch" style="background:rgba(138,138,133,.3)"></span>Before window <span class="ep-swatch" style="background:${KCOL[pick.kind]};opacity:.4"></span>After window</p><div class="ep-grid" style="grid-template-columns:repeat(${cols},1fr)">${charts}</div>`,
@@ -305,7 +305,7 @@ viewof prod = Inputs.radio(new Map([["Solar modules", "pv_modules"], ["Solar cel
       Plot.areaY(sm, {x: "d", y: "v", fill: "group", order: GRP, stroke: "var(--bs-body-bg, white)", strokeWidth: 0.5}),
       Plot.ruleX(T.filter(e => e.d >= sm[0].d), {x: "d", stroke: "currentColor", strokeOpacity: 0.5, strokeDasharray: "3,3"}),
       Plot.text(T.filter(e => e.d >= sm[0].d), {x: "d", frameAnchor: "top", dy: -14, text: "n", fontWeight: 700}),
-      Plot.tip(sm, Plot.pointer({x: "d", y: "v", fill: "group", order: GRP, channels: {Group: "group"},
+      Plot.tip(sm, Plot.pointer({lineWidth: 999, x: "d", y: "v", fill: "group", order: GRP, channels: {Group: "group"},
         title: p => `${p.group}\n${fmtMonth(p.d)}: $${d3.format(",.0f")(p.v)} million`}))
     ]
   }), {takeaway: take, data: rows, columns: {date: "Month", group: "Supplier group", value_musd: "Imports ($ million)"}, filename: `imports-${prod}.csv`});

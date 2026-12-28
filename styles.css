@@ -264,3 +264,48 @@ table.review td.st-na { color: var(--wte-text-2); }
 .hl-badge { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
   background: var(--wte-text, #191919); color: var(--bs-body-bg, #fff); font-size: .72rem; font-weight: 700; margin-right: .4rem; vertical-align: 1px; }
 .stat-tile.hl-tile .label { opacity: 1; }
+
+/* ===== What Can We Know About God? ===== */
+.kg-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .8rem; margin: .6rem 0 1.2rem; }
+.kg-three > div { border: 1px solid rgba(128,128,128,.28); border-radius: 8px; padding: .7rem .9rem; font-size: .92rem; }
+.kg-three h4 { font-size: 1rem; margin: 0; } .kg-three p { margin: .3rem 0 0; } .kg-three .kg-q { font-weight: 600; color: var(--wte-text-2); }
+.kg-form form { --label-width: min(430px, 100%); flex-wrap: wrap; margin-bottom: .45rem; max-width: 100%; }
+@media (max-width: 640px) { .kg-form form > label { width: 100%; padding: 0; } }
+.kg-scroll { overflow-x: auto; }
+.kg-grid { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.kg-grid th, .kg-grid td { padding: .3rem .45rem; border-bottom: 1px solid rgba(128,128,128,.2); text-align: left; vertical-align: middle; }
+.kg-grid thead th { font-size: .8rem; color: var(--wte-text-2); }
+.kg-fam th { padding-top: .7rem; font-size: .8rem; color: var(--wte-text-2); }
+.kg-out td, .kg-out .kg-link { opacity: .4; } .kg-outnote { font-weight: 400; font-size: .78rem; color: var(--wte-text-2); }
+.kg-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #1a62b8; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.kg-ans { white-space: nowrap; border-radius: 999px; padding: .08rem .5rem; font-size: .82rem; }
+.kg-yes { background: #dbe8fa; color: #143f75; } .kg-no { background: #fae3d5; color: #74300a; }
+.kg-varies { background: #e8e3fb; color: #3d2b8f; } .kg-open { background: #eceef1; color: #3c4148; } .kg-na { color: var(--wte-text-2); }
+.kg-name { font-size: 1.1rem; margin-right: .3rem; } .kg-prem { margin: .2rem 0 .7rem; }
+.kg-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.kg-side { border: 1px solid rgba(128,128,128,.28); border-radius: 8px; padding: .7rem .9rem; }
+.kg-side h4 { font-size: .98rem; margin: 0 0 .4rem; } .kg-side ul { list-style: none; margin: 0; padding: 0; }
+.kg-side li { display: flex; gap: .5rem; padding: .28rem 0; font-size: .92rem; } .kg-side small { display: block; color: var(--wte-text-2); }
+.kg-dot { flex: none; width: .8rem; height: .8rem; margin-top: .3rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.kg-w0 .kg-dot { background: currentColor; } .kg-w1 .kg-dot { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.kg-page main p a, .kg-page main li a { color: #1a62b8; } body.quarto-dark.kg-page main p a, body.quarto-dark.kg-page main li a { color: #8abdf7; }
+.kg-w2 .kg-link { font-weight: 400; }
+body.quarto-dark .kg-link { color: #8abdf7; }
+body.quarto-dark .kg-yes { background: #1d3a5f; color: #d5e6fb; } body.quarto-dark .kg-no { background: #56290f; color: #fbdcc8; }
+body.quarto-dark .kg-varies { background: #372a75; color: #e4defc; } body.quarto-dark .kg-open { background: #3a3e45; color: #e2e4e8; }
+@media (max-width: 640px) { .kg-sides { grid-template-columns: 1fr; } }
+
+/* ===== Hover boxes, all charts (script in assets/wte.js) ===== */
+svg g[aria-label="tip"] { visibility: hidden !important; }
+.wte-tip { position: fixed; z-index: 1900; pointer-events: none; box-sizing: border-box; width: max-content; max-width: min(380px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px); overflow: hidden; padding: .5rem .7rem; border-radius: 8px; border: 1px solid rgba(128,128,128,.5); background: var(--wte-surface); color: var(--wte-text);
+  box-shadow: 0 4px 16px rgba(0,0,0,.2); font-size: .82rem; line-height: 1.4; overflow-wrap: break-word; }
+.wte-tip[hidden] { display: none; }
+.wte-tip div:first-child:not(:has(b)) { font-weight: 600; }
+.wte-tip i { display: inline-block; width: .7em; height: .7em; margin-left: .35em; border-radius: 2px; }
+@media print { .wte-tip { display: none; } }
+
+/* Dark mode: comparison cards (Ancient Near East and Knowledge and God pages) */
+body.quarto-dark .parallel-card { border-color: #3d4148; }
+body.quarto-dark .case-for { background: #1c2c40; } body.quarto-dark .case-against { background: #3b2620; }
+body.quarto-dark .type-tag { color: #c9ccd1; border-color: #5a5f68; }

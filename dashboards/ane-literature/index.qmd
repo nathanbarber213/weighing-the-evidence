@@ -197,7 +197,7 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
       ...marks,
       sel ? Plot.ruleX([sel.ane_by], {stroke: "#eb6834", strokeDasharray: "4 3"}) : null,
       sel ? Plot.text([sel], {x: "ane_by", y: () => order[0], text: d => `${textById.get(d.ane_text).title.split(" (")[0]} exists by ${yr(d.ane_by)}`, dy: -8, dx: 4, textAnchor: "start", fill: "#eb6834", fontSize: 11}) : null,
-      Plot.tip(rows, Plot.pointer({y: "title", x: d => (d.from_year + d.to_year) / 2, title: d => `${d.title}\n${d.camp}: ${yr(d.from_year)}${d.from_year !== d.to_year ? " – " + yr(d.to_year) : ""}\n${d.basis}`}))
+      Plot.tip(rows, Plot.pointer({lineWidth: 999, y: "title", x: d => (d.from_year + d.to_year) / 2, title: d => `${d.title}\n${d.camp}: ${yr(d.from_year)}${d.from_year !== d.to_year ? " – " + yr(d.to_year) : ""}\n${d.basis}`}))
     ]
   }), {takeaway: sel ? `${textById.get(sel.ane_text).title.split(" (")[0]} existed in writing by ${yr(sel.ane_by)}; the biblical dating camps place ${textById.get(sel.bible_text).title.split(" (")[0]} anywhere from ${yr(d3.min(rows.filter(d => d.text_id === sel.bible_text), d => d.from_year))} to ${yr(d3.max(rows.filter(d => d.text_id === sel.bible_text), d => d.to_year))}.` : "",
     data: rows, columns: {title: "Text", camp: "Date type or camp", from_year: "From (negative = BCE)", to_year: "To", basis: "Basis"}, filename: "ane-dates.csv"});
@@ -231,7 +231,7 @@ Each bar runs from the earliest to the latest date proposed for when the text wa
       Plot.barX(rows, {y: "title", x: "strength", fill: d => strColor(d.strength), insetTop: width < 600 ? 16 : 4, insetBottom: 4}),
       width < 600 ? Plot.text(rows, {y: "title", x: 0, text: d => `${d.title}${orderOf(d.id) === "Ancient Near East text first" ? "" : " *"}`, dy: -11, textAnchor: "start", fill: "currentColor", fontSize: 10.5}) :
       Plot.text(rows, {y: "title", x: "strength", text: d => `${d.strength_label}${orderOf(d.id) === "Ancient Near East text first" ? "" : " *"}`, dx: 6, textAnchor: "start", fill: "#52514e", fontSize: 11}),
-      Plot.tip(rows, Plot.pointerY({y: "title", x: "strength", title: d => `${d.title}\n${d.types.replaceAll("|", ", ")}\n${d.summary}`}))
+      Plot.tip(rows, Plot.pointerY({lineWidth: 999, y: "title", x: "strength", title: d => `${d.title}\n${d.types.replaceAll("|", ", ")}\n${d.summary}`}))
     ]
   }), {takeaway: rows.length ? `The strongest is ${rows[0].title} (${rows[0].strength}, ${rows[0].strength_label.toLowerCase()}); ${rows.filter(d => d.strength >= 4).length} of ${rows.length} shown are rated 4 or 5.` : "",
     data: rows, columns: {title: "Parallel", strength: "Strength (1–5)", strength_label: "Meaning", types: "Types of resemblance", summary: "Summary"}, filename: "ane-strength.csv"});
