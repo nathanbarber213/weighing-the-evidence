@@ -1,7 +1,7 @@
 ---
 title: "Weighing the Evidence"
 subtitle: "Data first, then the argument."
-description: "Interactive dashboards on energy, health, politics, faith, music and history, with the data, methods and disagreements laid out so readers can check the work."
+description: "Passion projects, data and visualization: interactive dashboards on energy, health, politics, faith, music and history, with the data, methods and disagreements laid out so readers can check the work."
 image: images/social-preview.png
 toc: false
 listing:
