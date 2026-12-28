@@ -60,6 +60,10 @@ print(what_would_change([
 import {figure} from "../../assets/wte.js"
 ```
 
+::: {.callout-tip appearance="simple"}
+**Where do you stand?** [Answer twelve questions](#where-do-you-stand) to receive a one-page report on what you believe, why you believe it and what might change your mind. Your answers never leave your browser.
+:::
+
 ## How the three subjects fit together
 
 ```{=html}
@@ -313,7 +317,27 @@ html`<p class="small">On each slider, 0 means the evidence is equally expected e
 }
 ```
 
-Downloads: [positions.csv](data/positions.csv) · [arguments.csv](data/arguments.csv) · [standards.csv](data/standards.csv) · [weights.csv](data/weights.csv) · [surveys.csv](data/surveys.csv) · [correlations.csv](data/correlations.csv)
+Downloads: [positions.csv](data/positions.csv) · [arguments.csv](data/arguments.csv) · [standards.csv](data/standards.csv) · [weights.csv](data/weights.csv) · [surveys.csv](data/surveys.csv) · [correlations.csv](data/correlations.csv) · [reader_survey.csv](data/reader_survey.csv)
+
+## Where do you stand?
+
+This survey asks what you believe about God, what your reasons are, when the question matters to you and what could change your mind. It then writes a one-page report that divides 100% across the positions described above, shows how each answer moved the total, and sets out a serious challenge to your view. Three questions are required, and you may skip the rest.
+
+Your answers stay in this browser tab. They are not sent to anyone or saved, and they disappear when you close or reload the page.
+
+::: {#belief-survey}
+The survey needs JavaScript, which is turned off in this browser.
+:::
+
+```{python}
+#| output: asis
+import json
+_by = lambda f, cols: {r["id"]: {c: r[c] for c in cols} for r in pd.read_csv(f"data/{f}", keep_default_na=False).to_dict("records")}
+_bd = dict(survey=pd.read_csv("data/reader_survey.csv", keep_default_na=False).to_dict("records"), rules=json.load(open("data/survey_rules.json")),
+           positions=_by("positions.csv", ["name", "claim", "case_against"]), arguments=_by("arguments.csv", ["title", "side", "support", "premises"]),
+           standards=_by("standards.csv", ["name"]))
+print('\n```{=html}\n<script type="application/json" id="belief-data">' + json.dumps(_bd).replace("</", "<\\/") + '</script>\n<script src="../../assets/belief-survey.js" defer></script>\n```\n')
+```
 
 ## Data sources
 
@@ -338,6 +362,7 @@ print("\n:::\n")
 
 - **Reformed epistemology** admits the arguments against God as possible defeaters, meaning objections that a believer must be able to meet, even though it does not require arguments in favour.
 - **Selection of arguments.** The list holds eight prominent arguments on each side so that neither has the advantage of number. Notable omissions include arguments from consciousness, beauty and reason on one side, and arguments from the scale of the universe, poor design and low prior probability on the other.
+- **The reader survey** places 100 points according to fixed rules, published in [survey_rules.json](data/survey_rules.json). The belief and the sureness reported divide the points between affirming, denying and withholding judgment. The description chosen for ultimate reality then divides the affirming points, with most going to the position described and a smaller part to its nearest neighbours. Holding that nobody could know moves 15% of the other points to agnosticism, and saying that the answer hardly affects one's life moves 25% to apatheism. The shares are the author's judgments and have not been validated against how people describe themselves. The second total divides the considerations chosen equally, and each one across the kinds of support it needs.
 - **Belief updating** uses Bayes' rule in odds form: the odds after the evidence equal the odds before it, multiplied by the likelihood ratio of each body of evidence.
 
 ## The strongest case on each side
@@ -352,6 +377,7 @@ print("\n:::\n")
 - **The survey of philosophers is not a survey of all philosophers.** Fewer than one in four of those invited responded, and the sample leans toward the English-speaking analytic tradition.
 - **Correlation is not explanation.** A philosopher might reject physicalism because of belief in God, believe in God because of rejecting physicalism, or hold both for another reason.
 - **Being a specialist is not a neutral credential.** The high share of theists among philosophers of religion is cited both as evidence of expertise and as evidence of self-selection, and the data do not decide between them.
+- **The reader survey is a prompt for reflection and not a psychological test.** It can place someone near a position that person would not choose as a label, and a person's own description should be preferred where the two differ.
 - **People rarely believe for reasons of this kind alone.** Upbringing, community, practice and experience shape belief, and the page covers only the part that is argued.
 
 ```{python}

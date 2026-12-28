@@ -1,0 +1,27 @@
+{
+ "note": "How the reader survey places 100 points across positions. Step 1 uses belief and sureness; step 2 divides points by the picture chosen; steps 3 and 4 move a share of the points. 'affirmed' is a holding group that step 2 always divides up. All values are the author's judgments.",
+ "belief": {
+  "yes":      {"very": {"affirmed": 100}, "fairly": {"affirmed": 92, "agnosticism": 8}, "little": {"affirmed": 80, "agnosticism": 20}},
+  "lean_yes": {"very": {"affirmed": 80, "agnosticism": 20}, "fairly": {"affirmed": 72, "agnosticism": 28}, "little": {"affirmed": 60, "agnosticism": 40}},
+  "unsure":   {"very": {"agnosticism": 90, "affirmed": 5, "weak": 5}, "fairly": {"agnosticism": 80, "affirmed": 10, "weak": 10}, "little": {"agnosticism": 70, "affirmed": 15, "weak": 15}},
+  "lean_no":  {"very": {"weak": 50, "strong": 40, "agnosticism": 10}, "fairly": {"weak": 55, "strong": 25, "agnosticism": 20}, "little": {"weak": 50, "strong": 15, "agnosticism": 35}},
+  "no":       {"very": {"strong": 90, "weak": 10}, "fairly": {"strong": 72, "weak": 23, "agnosticism": 5}, "little": {"strong": 50, "weak": 35, "agnosticism": 15}},
+  "unclear":  {"very": {"ignosticism": 90, "agnosticism": 10}, "fairly": {"ignosticism": 80, "agnosticism": 20}, "little": {"ignosticism": 65, "agnosticism": 35}}
+ },
+ "picture": {
+  "monotheism":  {"monotheism": 80, "panentheism": 10, "process": 10},
+  "process":     {"process": 75, "monotheism": 15, "panentheism": 10},
+  "deism":       {"deism": 80, "monotheism": 10, "pantheism": 10},
+  "panentheism": {"panentheism": 75, "monotheism": 10, "nondualism": 10, "process": 5},
+  "pantheism":   {"pantheism": 80, "nondualism": 10, "panentheism": 10},
+  "nondualism":  {"nondualism": 80, "panentheism": 10, "pantheism": 10},
+  "polytheism":  {"polytheism": 85, "animism": 15},
+  "animism":     {"animism": 85, "polytheism": 15},
+  "path":        {"buddhist": 50, "jain": 50},
+  "nature":      {"pantheism": 100},
+  "something":   {"panentheism": 25, "nondualism": 20, "deism": 20, "pantheism": 20, "monotheism": 15}
+ },
+ "path_share_of_nonbelief": 60,
+ "knowable_to_agnosticism": {"reason": 0, "revealed": 0, "unsure": 5, "no": 15},
+ "matters_to_apatheism": {"much": 0, "some": 0, "none": 25}
+}

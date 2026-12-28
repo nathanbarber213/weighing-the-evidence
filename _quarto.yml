@@ -4,6 +4,7 @@ project:
   resources:
     - "assets/*"
     - "dashboards/*/data/*.csv"   # publish each dashboard's data so readers can download it
+    - "dashboards/*/data/survey_rules.json"
     - "standards/*.csv"
 
 website:

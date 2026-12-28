@@ -10,3 +10,4 @@ date,page,change
 2026-12-26,All,"Applied the decision-communication design standards: key-finding headline, provenance and freshness, evidence-versus-values boxes, change panels, accessible chart wrapper, tokens and typography; socialism scores gained resampling ranges."
 2026-12-28,What Can We Know About God?,"New dashboard on epistemology, metaphysics and positions on God."
 2026-12-28,All,Hover boxes on every chart now show their full text and stay inside the window; fixed a hover box that failed to appear on Where Christians Really Differ; comparison cards made readable in dark mode.
+2026-12-28,What Can We Know About God?,"Added a reader survey that writes a private one-page report in the browser, with published scoring rules."

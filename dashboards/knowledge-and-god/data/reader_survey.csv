@@ -1,0 +1,72 @@
+question,part,prompt,type,max,option,label,phrase
+belief,What you believe,"Do you believe that God, gods or a divine reality exists?",one,1,yes,Yes,"believe that God, gods or a divine reality exists"
+belief,What you believe,"Do you believe that God, gods or a divine reality exists?",one,1,lean_yes,I lean toward yes,"lean toward believing that God, gods or a divine reality exists"
+belief,What you believe,"Do you believe that God, gods or a divine reality exists?",one,1,unsure,I don't know,do not know whether a divine reality exists
+belief,What you believe,"Do you believe that God, gods or a divine reality exists?",one,1,lean_no,I lean toward no,lean toward thinking that no divine reality exists
+belief,What you believe,"Do you believe that God, gods or a divine reality exists?",one,1,no,No,believe that no divine reality exists
+belief,What you believe,"Do you believe that God, gods or a divine reality exists?",one,1,unclear,The question is too unclear to answer,hold that the question is too unclear to answer until its terms are defined
+sure,What you believe,How sure are you of that answer?,one,1,very,Very sure,very sure
+sure,What you believe,How sure are you of that answer?,one,1,fairly,Fairly sure,fairly sure
+sure,What you believe,How sure are you of that answer?,one,1,little,Not very sure,not very sure
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,monotheism,One personal God who created the world and acts in it,one personal God who created the world and acts in it
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,process,"A personal God who persuades but cannot compel, and who changes with the world","a personal God who persuades but cannot compel, and who changes with the world"
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,deism,A creator who set the world going and does not intervene,a creator who set the world going and does not intervene
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,panentheism,A God who contains the world and is also more than it,a God who contains the world and is also more than it
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,pantheism,God and the universe are the same thing,a God identical with the universe
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,nondualism,"A single reality beyond personality, of which the self is part","a single reality beyond personality, of which the self is part"
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,polytheism,Many gods,many gods
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,animism,"Spirits or persons present in places, animals, plants or ancestors","spirits or persons present in places, animals, plants or ancestors"
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,path,"No creator, but a spiritual path, moral law or liberation","a reality with no creator that still holds a spiritual path, moral law or liberation"
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,nature,"Nature, and nothing beyond it",nature and nothing beyond it
+picture,What you believe,Which description comes closest to ultimate reality as you see it?,one,1,something,"Something more than nature, though I couldn't describe it",something more than nature that you would not try to describe
+matters,What you believe,How much does your answer affect how you live?,one,1,much,A great deal,affects how you live a great deal
+matters,What you believe,How much does your answer affect how you live?,one,1,some,Somewhat,affects how you live to some extent
+matters,What you believe,How much does your answer affect how you live?,one,1,none,Hardly at all,hardly affects how you live
+standard,Why you believe it,Which statement about belief in God do you agree with most?,one,1,evidentialism,It should be held only as firmly as the evidence and arguments support,should be held only as firmly as the evidence and arguments support
+standard,Why you believe it,Which statement about belief in God do you agree with most?,one,1,science,Only what science could test should be believed,should be judged by what science could test
+standard,Why you believe it,Which statement about belief in God do you agree with most?,one,1,reformed,"It can be reasonable without argument, as long as objections can be answered","can be reasonable without argument, as long as objections can be answered"
+standard,Why you believe it,Which statement about belief in God do you agree with most?,one,1,pragmatism,"When evidence can't settle it, it is fair to consider what the belief does for a life",may fairly rest on what it does for a life when evidence cannot settle the matter
+standard,Why you believe it,Which statement about belief in God do you agree with most?,one,1,fideism,It is a matter of faith and should not be judged by evidence,is a matter of faith and should not be judged by evidence
+support,Why you believe it,Which of these can count as a good reason for a belief about God?,many,5,a_priori,Reasoning and argument,reasoning
+support,Why you believe it,Which of these can count as a good reason for a belief about God?,many,5,empirical,Observation and science,observation
+support,Why you believe it,Which of these can count as a good reason for a belief about God?,many,5,experience,Personal experience,personal experience
+support,Why you believe it,Which of these can count as a good reason for a belief about God?,many,5,testimony,"Scripture, tradition or the testimony of others",testimony and tradition
+support,Why you believe it,Which of these can count as a good reason for a belief about God?,many,5,practical,What the belief does for a person's life,practical consequences
+knowable,Why you believe it,Could anyone know whether God exists?,one,1,reason,"Yes, through reason or evidence",think the question could be settled by reason or evidence
+knowable,Why you believe it,Could anyone know whether God exists?,one,1,revealed,"Yes, but only through experience or revelation",think it could be known only through experience or revelation
+knowable,Why you believe it,Could anyone know whether God exists?,one,1,no,No,think that nobody could know the answer
+knowable,Why you believe it,Could anyone know whether God exists?,one,1,unsure,I'm not sure,are not sure that anyone could know the answer
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,contingency,That anything exists at all,the existence of anything at all
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,evil_evidential,The amount of suffering in the world,the amount of suffering in the world
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,finetuning,How finely suited the universe is to life,how finely suited the universe is to life
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,natural,How much science explains without God,how much science explains without God
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,moral,The reality of right and wrong,the reality of right and wrong
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,hiddenness,That God is not more evident to sincere seekers,that God is not more evident to sincere seekers
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,experience,"Experiences of God, my own or other people's","experiences of God, your own or other people's"
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,burden,Not having seen enough evidence,not having seen enough evidence
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,miracles,Reports of miracles,reports of miracles
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,disagreement,That sincere people disagree about religion,that sincere people disagree about religion
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,pascal,What is at stake if I am wrong,what is at stake if you are wrong
+weigh,Why you believe it,"Which considerations weigh most with you, whichever way they point?",many,4,debunking,That minds seem prone to believe in gods,that minds seem prone to believe in gods
+shaped,Why you believe it,What has shaped your view the most?,many,3,upbringing,Family or upbringing,your upbringing
+shaped,Why you believe it,What has shaped your view the most?,many,3,community,A community or tradition,a community or tradition
+shaped,Why you believe it,What has shaped your view the most?,many,3,study,Reading or study,reading or study
+shaped,Why you believe it,What has shaped your view the most?,many,3,practice,"Prayer, meditation or worship","prayer, meditation or worship"
+shaped,Why you believe it,What has shaped your view the most?,many,3,events,Events in my life,events in your life
+shaped,Why you believe it,What has shaped your view the most?,many,3,reflection,Thinking it through on my own,thinking it through on your own
+when,When it holds and what could change it,When does your view matter most to you?,many,3,moral,When deciding what is right,when deciding what is right
+when,When it holds and what could change it,When does your view matter most to you?,many,3,hard,In difficult times,in difficult times
+when,When it holds and what could change it,When does your view matter most to you?,many,3,joy,In moments of gratitude or wonder,in moments of gratitude or wonder
+when,When it holds and what could change it,When does your view matter most to you?,many,3,family,In family life or raising children,in family life
+when,When it holds and what could change it,When does your view matter most to you?,many,3,community,In worship or community,in worship or community
+when,When it holds and what could change it,When does your view matter most to you?,many,3,talk,When talking with people who disagree,when talking with people who disagree
+when,When it holds and what could change it,When does your view matter most to you?,many,3,rarely,It rarely comes up,
+change,When it holds and what could change it,What could lead you to change your mind?,many,3,argument,A better argument than those I know,a better argument than those you know
+change,When it holds and what could change it,What could lead you to change your mind?,many,3,evidence,New evidence or a scientific discovery,new evidence or a scientific discovery
+change,When it holds and what could change it,What could lead you to change your mind?,many,3,experience,A personal experience,a personal experience
+change,When it holds and what could change it,What could lead you to change your mind?,many,3,suffering,A better or worse answer to why there is suffering,a different understanding of why there is suffering
+change,When it holds and what could change it,What could lead you to change your mind?,many,3,people,The example of people I respect,the example of people you respect
+change,When it holds and what could change it,What could lead you to change your mind?,many,3,nothing,I can't think of anything that would,
+peers,When it holds and what could change it,"When thoughtful, informed people disagree with you about God, what should that do to your confidence?",one,1,lower,Lower it noticeably,should lower your confidence noticeably
+peers,When it holds and what could change it,"When thoughtful, informed people disagree with you about God, what should that do to your confidence?",one,1,slight,Lower it a little,should lower your confidence a little
+peers,When it holds and what could change it,"When thoughtful, informed people disagree with you about God, what should that do to your confidence?",one,1,none,Leave it unchanged,should leave your confidence unchanged

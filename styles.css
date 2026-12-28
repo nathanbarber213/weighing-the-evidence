@@ -309,3 +309,40 @@ svg g[aria-label="tip"] { visibility: hidden !important; }
 body.quarto-dark .parallel-card { border-color: #3d4148; }
 body.quarto-dark .case-for { background: #1c2c40; } body.quarto-dark .case-against { background: #3b2620; }
 body.quarto-dark .type-tag { color: #c9ccd1; border-color: #5a5f68; }
+
+/* ===== Reader survey and one-page report (assets/belief-survey.js) ===== */
+#belief-survey { scroll-margin-top: 80px; margin: .8rem 0 1.6rem; }
+.bs-form, .bs-report { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; padding: 1.1rem 1.3rem; background: var(--wte-surface); }
+.bs-report:focus, .bs-form h3:focus { outline: none; }
+.bs-form h3 { margin: 0 0 .6rem; } .bs-step { margin: 0; font-size: .82rem; color: var(--wte-text-2); }
+.bs-form fieldset { border: 0; padding: 0; margin: 0 0 1.2rem; min-width: 0; }
+.bs-form legend { font-size: 1rem; font-weight: 600; margin: 0 0 .2rem; float: none; } .bs-form small { font-weight: 400; color: var(--wte-text-2); }
+.bs-form fieldset label { display: flex; gap: .55rem; align-items: baseline; padding: .28rem 0; cursor: pointer; } .bs-form fieldset input { flex: none; }
+.bs-err { margin: 0; font-size: .88rem; font-weight: 600; color: #b3261e; } body.quarto-dark .bs-err { color: #ffb4ab; }
+.bs-words label { font-weight: 600; display: block; margin-bottom: .3rem; }
+.bs-words textarea { width: 100%; font: inherit; padding: .5rem .6rem; border: 1px solid rgba(128,128,128,.6); border-radius: 6px; background: transparent; color: inherit; }
+.bs-btns { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
+.bs-btn { border-radius: 8px; padding: .5rem 1rem; font: inherit; cursor: pointer; border: 1.5px solid #1a62b8; background: #1a62b8; color: #fff; }
+.bs-btn.ghost { background: transparent; color: #1a62b8; } body.quarto-dark .bs-btn.ghost { color: #8abdf7; border-color: #8abdf7; }
+.bs-report h3 { margin: 0; font-size: 1.3rem; } .bs-date { margin: 0 0 .5rem; font-size: .85rem; color: var(--wte-text-2); }
+.bs-report p, .bs-report li { max-width: none; } .bs-report .bs-lead { font-size: 1.08rem; }
+.bs-report h4 { font-size: .98rem; font-weight: 600; margin: .9rem 0 .2rem; } .bs-report p { margin: 0 0 .3rem; } .bs-report ol, .bs-report ul { margin: 0; padding-left: 1.2rem; }
+.bs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: .6rem; } .bs-cols h4 { margin-top: 0; } .bs-cols li { margin-bottom: .3rem; font-size: .93rem; }
+.bs-bars { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 0 0 .9rem; caption-side: top; }
+.bs-bars caption { caption-side: top; font-size: .98rem; font-weight: 600; color: inherit; padding: 0 0 .2rem; text-align: left; }
+.bs-bars th { font-weight: 400; text-align: left; padding: .12rem .5rem .12rem 0; width: 46%; } .bs-bars td { padding: .12rem 0; }
+.bs-bar { display: block; height: .7rem; border-radius: 3px; background: rgba(128,128,128,.18); } .bs-bar i { display: block; height: 100%; border-radius: 3px; background: #6a4ce2; }
+body.quarto-dark .bs-bar i { background: #a99be8; }
+.bs-n { width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; } .bs-bars tfoot th, .bs-bars tfoot td { border-top: 1px solid rgba(128,128,128,.5); font-weight: 600; }
+.bs-report footer { margin-top: .9rem; padding-top: .5rem; border-top: 1px solid rgba(128,128,128,.35); font-size: .82rem; color: var(--wte-text-2); }
+@media (max-width: 640px) { .bs-cols { grid-template-columns: 1fr; gap: .4rem; } .bs-form, .bs-report { padding: .9rem 1rem; } }
+#bs-print { display: none; }
+@media print {
+  body.bs-printing > *:not(#bs-print) { display: none !important; }
+  body.bs-printing { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+  body.bs-printing #bs-print { display: block; }
+  #bs-print .bs-report { border: 0; padding: 0; font-size: 10pt; line-height: 1.32; background: #fff; color: #191919; }
+  #bs-print .bs-report :is(p, li, td, th, caption, h4) { font-size: 10pt; line-height: 1.32; color: #191919; } #bs-print .bs-report h3 { font-size: 15pt; color: #191919; } #bs-print .bs-report .bs-lead { font-size: 11pt; }
+  #bs-print .bs-report h4 { margin: 7pt 0 1pt; } #bs-print .bs-cols h4 { margin-top: 0; } #bs-print .bs-cols { grid-template-columns: 1fr 1fr; gap: 16pt; margin-top: 4pt; } #bs-print .bs-bars { margin-bottom: 6pt; } #bs-print .bs-bars :is(th, td) { padding-top: 0; padding-bottom: 0; }
+  #bs-print .bs-report footer { font-size: 9pt; margin-top: 7pt; padding-top: 4pt; } #bs-print .bs-bar, #bs-print .bs-bar i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } #bs-print .bs-bar i { background: #6a4ce2; }
+}
