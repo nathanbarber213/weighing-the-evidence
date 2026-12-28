@@ -65,6 +65,8 @@ def main():
     for shares in [x for b in rules["belief"].values() for x in b.values()] + list(rules["picture"].values()):
         assert sum(shares.values()) == 100, f"points do not total 100: {shares}"
         assert set(shares) <= set(pos.id) | {"affirmed"}, f"unknown position in {shares}"
+    for pic, rule in rules["nonbelief_to_nontheism"].items():
+        assert pic in opts["picture"] and rule["to"] in set(pos.id) and 0 <= rule["share"] <= 100
     picked = arg.set_index("id").side[list(opts["weigh"])]
     assert (picked == "For").sum() == (picked == "Against").sum(), "offer as many considerations for as against"
 

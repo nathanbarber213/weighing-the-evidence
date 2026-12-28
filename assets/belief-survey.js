@@ -47,14 +47,18 @@
     delete pts.affirmed;
     const add = {};
     if (aff) for (const [k, v] of Object.entries(R.picture[A.picture])) add[k] = aff * v / 100;
-    if (A.picture === "path") {
-      let n = 0;
-      for (const k of ["strong", "weak", "agnosticism"]) if (pts[k]) { const m = pts[k] * R.path_share_of_nonbelief / 100; pts[k] -= m; n += m; }
-      for (const k of ["buddhist", "jain"]) add[k] = (add[k] ?? 0) + n / 2;
+    const divided = {...add}, nt = R.nonbelief_to_nontheism[A.picture];
+    let moved = 0;
+    if (nt) { // a nontheistic picture also draws from the positions that deny or withhold belief in God
+      for (const k of ["strong", "weak", "agnosticism"]) if (pts[k]) { const m = pts[k] * nt.share / 100; pts[k] -= m; moved += m; }
+      if (moved) add[nt.to] = (add[nt.to] ?? 0) + moved;
     }
     for (const [k, v] of Object.entries(add)) pts[k] = (pts[k] ?? 0) + v;
-    if (Object.keys(add).length) led.push(`You described ultimate reality as ${phrase("picture")}. That divided ${aff && A.picture !== "path" ? `the ${Math.round(aff)} affirming points` : "the relevant points"}: ${say(add)}.`);
-    else led.push(`You described ultimate reality as ${phrase("picture")}. No points depended on this, because your first answer affirmed no divine reality.`);
+    const did = [];
+    if (aff) did.push(`That divided the ${Math.round(aff)} affirming points: ${say(divided)}.`);
+    if (moved >= .5) did.push(`${aff ? "It also" : "That"} moved ${Math.round(moved)} points from atheism and agnosticism to ${name(nt.to)}, since a nontheistic outlook can include either.`);
+    if (!did.length) did.push("No points depended on this, because your first answer affirmed no divine reality.");
+    led.push(`You described ultimate reality as ${phrase("picture")}. ${did.join(" ")}`);
     if (A.knowable && R.knowable_to_agnosticism[A.knowable]) {
       const n = move("agnosticism", R.knowable_to_agnosticism[A.knowable]);
       if (n >= .5) led.push(`You ${phrase("knowable")}. That moved ${Math.round(n)} to agnosticism, which is a claim about knowledge.`);
@@ -82,7 +86,7 @@
     const t = [], believes = ["yes", "lean_yes"].includes(A.belief), denies = ["no", "lean_no"].includes(A.belief);
     const orphan = (A.weigh ?? []).filter(id => A.support?.length && weightFor(id) === 0);
     if (believes && A.picture === "nature") t.push("You affirm a divine reality and also describe reality as nature and nothing beyond it. Pantheism holds both together; is that your view?");
-    if (denies && !["nature", "path", "something", "animism"].includes(A.picture)) t.push(`You doubt or deny a divine reality, yet the description you chose was ${phrase("picture")}. Is that the God you reject, or one you are still drawn to?`);
+    if (denies && !["nature", "sacred", "buddhist", "jain", "ethical", "something", "animism"].includes(A.picture)) t.push(`You doubt or deny a divine reality, yet the description you chose was ${phrase("picture")}. Is that the God you reject, or one you are still drawn to?`);
     if (orphan.length) t.push(`You are moved by ${phrase("weigh", orphan[0])}, which rests on ${ARG[orphan[0]].support.split("|").map(k => KIND[k].toLowerCase()).join(" and ")}, but you did not list that as a good reason for belief.`);
     if (A.sure === "very" && A.knowable === "no" && A.belief !== "unsure" && A.belief !== "unclear") t.push("You are very sure of your answer and also think that nobody could know it. What is the sureness based on?");
     if (A.standard === "science" && believes) t.push("You hold belief to what science could test, a standard that most descriptions of the divine cannot meet.");

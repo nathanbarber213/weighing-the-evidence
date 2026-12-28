@@ -1,7 +1,7 @@
 ---
 title: "What Can We Know About God?"
 subtitle: "How theories of knowledge and theories of reality shape the positions people take on God"
-description: "Fifteen positions on God, sixteen arguments for and against, and five standards of evidence, showing where disagreements about God turn on what counts as knowledge and what kinds of things can exist."
+description: "Seventeen positions on God, sixteen arguments for and against, and five standards of evidence, showing where disagreements about God turn on what counts as knowledge and what kinds of things can exist."
 categories: [Theology, Philosophy]
 body-classes: kg-page
 date: 2026-12-28
@@ -121,6 +121,12 @@ matched = pos.filter(fits)
     note: "“Open” means the position withholds an answer; “Does not arise” means the question has no application there. Select a position's name to read its card."});
 }
 ```
+
+::: {.callout-note appearance="simple" title="What nontheism means here"}
+**Nontheism** is a broad term for outlooks that do not include belief in a god. Writers use it in two ways. In the wide sense it takes in atheism and agnosticism as well. In the narrower sense used for the group called “Nontheistic traditions” above, it describes a religious, spiritual or ethical life in which a god is simply not central.
+
+The difference from atheism is one of subject. Atheism, as philosophers usually define it, answers the question of whether any god exists. Nontheism in the narrower sense describes how a person or a tradition lives, and leaves room for members who deny that gods exist, who are unsure, or who regard the question as beside the point. The two can therefore overlap: a Buddhist or a nontheist Quaker may also be an atheist, but need not be. Further reading: [What is a nontheist?](https://nontheistquakers.org/?p=1934), which notes that even those who use the word disagree about its meaning.
+:::
 
 ```{ojs}
 viewof posPick = Inputs.select(pos.map(d => d.id), {label: "Position", value: "agnosticism", format: id => pos.find(p => p.id === id).name, width: Math.min(420, width)})
@@ -362,7 +368,7 @@ print("\n:::\n")
 
 - **Reformed epistemology** admits the arguments against God as possible defeaters, meaning objections that a believer must be able to meet, even though it does not require arguments in favour.
 - **Selection of arguments.** The list holds eight prominent arguments on each side so that neither has the advantage of number. Notable omissions include arguments from consciousness, beauty and reason on one side, and arguments from the scale of the universe, poor design and low prior probability on the other.
-- **The reader survey** places 100 points according to fixed rules, published in [survey_rules.json](data/survey_rules.json). The belief and the sureness reported divide the points between affirming, denying and withholding judgment. The description chosen for ultimate reality then divides the affirming points, with most going to the position described and a smaller part to its nearest neighbours. Holding that nobody could know moves 15% of the other points to agnosticism, and saying that the answer hardly affects one's life moves 25% to apatheism. The shares are the author's judgments and have not been validated against how people describe themselves. The second total divides the considerations chosen equally, and each one across the kinds of support it needs.
+- **The reader survey** places 100 points according to fixed rules, published in [survey_rules.json](data/survey_rules.json). The belief and the sureness reported divide the points between affirming, denying and withholding judgment. The description chosen for ultimate reality then divides the affirming points, with most going to the position described and a smaller part to its nearest neighbours. A nontheistic description also moves 60% of any points held by strong atheism, weak atheism and agnosticism, because a nontheistic outlook can include any of the three. Holding that nobody could know moves 15% of the other points to agnosticism, and saying that the answer hardly affects one's life moves 25% to apatheism. The shares are the author's judgments and have not been validated against how people describe themselves. The second total divides the considerations chosen equally, and each one across the kinds of support it needs.
 - **Belief updating** uses Bayes' rule in odds form: the odds after the evidence equal the odds before it, multiplied by the likelihood ratio of each body of evidence.
 
 ## The strongest case on each side

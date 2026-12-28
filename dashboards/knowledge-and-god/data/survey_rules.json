@@ -1,5 +1,5 @@
 {
- "note": "How the reader survey places 100 points across positions. Step 1 uses belief and sureness; step 2 divides points by the picture chosen; steps 3 and 4 move a share of the points. 'affirmed' is a holding group that step 2 always divides up. All values are the author's judgments.",
+ "note": "How the reader survey places 100 points across positions. Step 1 uses belief and sureness; step 2 divides the affirmed points by the picture chosen, and if that picture is a nontheistic one also moves a share of the strong atheism, weak atheism and agnosticism points to it; steps 3 and 4 move a share of the points. 'affirmed' is a holding group that step 2 always divides up. All values are the author's judgments.",
  "belief": {
   "yes": {
    "very": {
@@ -133,12 +133,26 @@
    "animism": 85,
    "polytheism": 15
   },
-  "path": {
-   "buddhist": 50,
-   "jain": 50
+  "buddhist": {
+   "buddhist": 85,
+   "ethical": 15
+  },
+  "jain": {
+   "jain": 85,
+   "ethical": 15
+  },
+  "ethical": {
+   "ethical": 80,
+   "buddhist": 10,
+   "naturalist": 10
+  },
+  "sacred": {
+   "naturalist": 75,
+   "pantheism": 25
   },
   "nature": {
-   "pantheism": 100
+   "pantheism": 70,
+   "naturalist": 30
   },
   "something": {
    "panentheism": 25,
@@ -148,7 +162,24 @@
    "monotheism": 15
   }
  },
- "path_share_of_nonbelief": 60,
+ "nonbelief_to_nontheism": {
+  "buddhist": {
+   "to": "buddhist",
+   "share": 60
+  },
+  "jain": {
+   "to": "jain",
+   "share": 60
+  },
+  "ethical": {
+   "to": "ethical",
+   "share": 60
+  },
+  "sacred": {
+   "to": "naturalist",
+   "share": 60
+  }
+ },
  "knowable_to_agnosticism": {
   "reason": 0,
   "revealed": 0,

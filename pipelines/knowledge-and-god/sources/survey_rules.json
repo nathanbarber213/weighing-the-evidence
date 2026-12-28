@@ -1,5 +1,5 @@
 {
- "note": "How the reader survey places 100 points across positions. Step 1 uses belief and sureness; step 2 divides points by the picture chosen; steps 3 and 4 move a share of the points. 'affirmed' is a holding group that step 2 always divides up. All values are the author's judgments.",
+ "note": "How the reader survey places 100 points across positions. Step 1 uses belief and sureness; step 2 divides the affirmed points by the picture chosen, and if that picture is a nontheistic one also moves a share of the strong atheism, weak atheism and agnosticism points to it; steps 3 and 4 move a share of the points. 'affirmed' is a holding group that step 2 always divides up. All values are the author's judgments.",
  "belief": {
   "yes":      {"very": {"affirmed": 100}, "fairly": {"affirmed": 92, "agnosticism": 8}, "little": {"affirmed": 80, "agnosticism": 20}},
   "lean_yes": {"very": {"affirmed": 80, "agnosticism": 20}, "fairly": {"affirmed": 72, "agnosticism": 28}, "little": {"affirmed": 60, "agnosticism": 40}},
@@ -17,11 +17,14 @@
   "nondualism":  {"nondualism": 80, "panentheism": 10, "pantheism": 10},
   "polytheism":  {"polytheism": 85, "animism": 15},
   "animism":     {"animism": 85, "polytheism": 15},
-  "path":        {"buddhist": 50, "jain": 50},
-  "nature":      {"pantheism": 100},
+  "buddhist":    {"buddhist": 85, "ethical": 15},
+  "jain":        {"jain": 85, "ethical": 15},
+  "ethical":     {"ethical": 80, "buddhist": 10, "naturalist": 10},
+  "sacred":      {"naturalist": 75, "pantheism": 25},
+  "nature":      {"pantheism": 70, "naturalist": 30},
   "something":   {"panentheism": 25, "nondualism": 20, "deism": 20, "pantheism": 20, "monotheism": 15}
  },
- "path_share_of_nonbelief": 60,
+ "nonbelief_to_nontheism": {"buddhist": {"to": "buddhist", "share": 60}, "jain": {"to": "jain", "share": 60}, "ethical": {"to": "ethical", "share": 60}, "sacred": {"to": "naturalist", "share": 60}},
  "knowable_to_agnosticism": {"reason": 0, "revealed": 0, "unsure": 5, "no": 15},
  "matters_to_apatheism": {"much": 0, "some": 0, "none": 25}
 }
