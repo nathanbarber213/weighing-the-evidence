@@ -6,14 +6,22 @@ project:
     - "dashboards/*/data/*.csv"   # publish each dashboard's data so readers can download it
     - "dashboards/*/data/survey_rules.json"
     - "standards/*.csv"
+    - "images/*"
 
 website:
   title: "Weighing the Evidence"          # TODO: rename your site
-  description: "Data dashboards and short essays for more honest debate about faith, politics, health and money."
+  description: "Interactive dashboards on energy, health, politics, faith, music and history, with the data, methods and disagreements laid out so readers can check the work."
+  image: images/social-preview.png
   site-url: "https://nathanbarber213.github.io/weighing-the-evidence"
   repo-url: "https://github.com/nathanbarber213/weighing-the-evidence"  # TODO
   repo-actions: [source, issue]   # "View source" / "Report an issue" links on every page
-  open-graph: true
+  open-graph:
+    image: images/social-preview.png
+    image-width: 1200
+    image-height: 630
+  twitter-card:
+    image: images/social-preview.png
+    card-style: summary_large_image
   navbar:
     left:
       - text: Dashboards
