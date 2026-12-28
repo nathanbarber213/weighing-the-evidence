@@ -48,7 +48,7 @@ Share a page with someone who sees the question differently, and let me know whe
 
 ## Living papers
 
-Around the time I started this site I read about the idea of a "living paper" in the age of AI (the project that got me thinking was [Paper2Agent](https://arxiv.org/abs/2509.06917), which turns research papers into interactive AI agents): a piece of research that isn't frozen on the day it's published, but keeps updating as new data and new arguments come in. That matched how these questions, and their answers, actually work. The answer to "does the flu shot work?" depends on this year's season, and on a lot of follow-up questions.
+Around the time I started this site I read about the idea of a "living paper" in the age of AI (the project that got me thinking was [Paper2Agent](https://arxiv.org/abs/2509.06917), which turns research papers into interactive AI agents): a piece of research that isn't frozen on the day it's published, but keeps updating as new data and new arguments come in. Given the topics, changing data, and hopefully more frequent suggestions and pull requests, I want these topics to follow that lead.
 
 So when someone asks me something, or a question catches my interest enough to research it, I try to turn the answer into a living paper here, in the form of a dashboard. Each one is built to stay current and to be explored rather than just read:
 
