@@ -18,27 +18,32 @@ website:
     left:
       - text: Dashboards
         menu:
-          - text: All dashboards
+          - text: All dashboards by topic
             href: dashboards/index.qmd
           - text: "---"
-          - text: Raw Materials of New Energy
-            href: dashboards/minerals/index.qmd
-          - text: A Century of Jazz Trumpet
-            href: dashboards/jazz-trumpet/index.qmd
-          - text: Policy and the Energy Market
-            href: dashboards/energy-policy/index.qmd
-          - text: Copper, Uranium and Lithium ETF Tools
-            href: dashboards/etf/index.qmd
-          - text: Flu Vaccine Efficacy
-            href: dashboards/flu-vaccine/index.qmd
-          - text: Toward Government or Markets?
-            href: dashboards/socialism/index.qmd
+          - text: Faith and Philosophy
+          - text: What Can We Know About God?
+            href: dashboards/knowledge-and-god/index.qmd
           - text: Where Christians Really Differ
             href: dashboards/christian-denominations/index.qmd
           - text: Echoes of the Ancient Near East
             href: dashboards/ane-literature/index.qmd
-          - text: What Can We Know About God?
-            href: dashboards/knowledge-and-god/index.qmd
+          - text: Energy and Materials
+          - text: Raw Materials of New Energy
+            href: dashboards/minerals/index.qmd
+          - text: Policy and the Energy Market
+            href: dashboards/energy-policy/index.qmd
+          - text: Copper, Uranium and Lithium ETF Tools
+            href: dashboards/etf/index.qmd
+          - text: Politics and Government
+          - text: Toward Government or Markets?
+            href: dashboards/socialism/index.qmd
+          - text: Health
+          - text: Flu Vaccine Efficacy
+            href: dashboards/flu-vaccine/index.qmd
+          - text: Music
+          - text: A Century of Jazz Trumpet
+            href: dashboards/jazz-trumpet/index.qmd
       - text: Blog
         href: blog.qmd
       - text: About

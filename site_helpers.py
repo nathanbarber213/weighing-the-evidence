@@ -183,3 +183,39 @@ def provenance(sources: str, method: str, *, cadence_days: float | None = None, 
     cl = f' · <a href="{changelog}">change log</a>' if changelog else ' · <a href="../../standards.html#change-log">change log</a>'
     return _block(f'{warn}<p class="wte-prov"><b>Last updated</b> {when_txt}{extra} ({sched}) · <b>Sources</b> {sources} · '
                   f'<b>Method</b> {method} · <b>Owner</b> {owner}{cl}</p>')
+
+
+# ---------------------------------------------------------------------------
+# Topics: the grouping of dashboards shown on the home page and the Dashboards page (topics.yml).
+# ---------------------------------------------------------------------------
+def topic_index(root: str = ".", *, full: bool = False) -> str:
+    """Dashboards grouped by main topic. By default each topic is a card that opens to show its pages;
+    with full=True every topic is a section (for the Dashboards page) with each page's full description."""
+    import yaml
+    base = Path(root) / "dashboards"
+    pages = {}
+    for f in sorted(base.glob("*/index.qmd")):
+        meta = yaml.safe_load(f.read_text().split("---", 2)[1])
+        if not meta.get("draft"):
+            pages[f.parent.name] = meta
+    topics = yaml.safe_load((Path(root) / "topics.yml").read_text())
+    listed = {p for t in topics for p in t["pages"]}
+    left = [p for p in pages if p not in listed]
+    if left:
+        topics.append({"topic": "More topics", "id": "more", "about": "Newer pages that have not been placed under a topic yet.",
+                       "pages": {p: pages[p].get("subtitle") or pages[p].get("description", "") for p in left}})
+    href = (lambda p: f"{p}/index.html") if full else (lambda p: f"dashboards/{p}/index.html")
+    out = []
+    for t in topics:
+        items = [(p, teaser) for p, teaser in t["pages"].items() if p in pages]
+        if not items:
+            continue
+        n = f"{len(items)} dashboard" + ("" if len(items) == 1 else "s")
+        if full:
+            cards = "".join(f'<li><a href="{href(p)}">{_e(pages[p]["title"])}</a><p>{_e(pages[p].get("description", teaser))}</p></li>' for p, teaser in items)
+            out.append(f'\n## {t["topic"]} {{#{t["id"]}}}\n\n{t["about"]}\n' + _block(f'<ul class="tp-pages tp-full">{cards}</ul>'))
+        else:
+            cards = "".join(f'<li><a href="{href(p)}">{_e(pages[p]["title"])}</a><p>{_e(teaser)}</p></li>' for p, teaser in items)
+            out.append(f'<details class="tp-topic" id="{t["id"]}"><summary><span class="tp-name">{_e(t["topic"])}</span>'
+                       f'<span class="tp-n">{n}</span><span class="tp-about">{_e(t["about"])}</span></summary><ul class="tp-pages">{cards}</ul></details>')
+    return "".join(out) if full else _block('<div class="tp-grid">' + "".join(out) + "</div>")

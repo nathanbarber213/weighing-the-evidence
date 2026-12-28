@@ -347,3 +347,21 @@ body.quarto-dark .bs-bar i { background: #a99be8; }
   #bs-print .bs-report h4 { margin: 7pt 0 1pt; } #bs-print .bs-cols h4 { margin-top: 0; } #bs-print .bs-cols { grid-template-columns: 1fr 1fr; gap: 16pt; margin-top: 4pt; } #bs-print .bs-bars { margin-bottom: 6pt; } #bs-print .bs-bars :is(th, td) { padding-top: 0; padding-bottom: 0; }
   #bs-print .bs-report footer { font-size: 9pt; margin-top: 7pt; padding-top: 4pt; } #bs-print .bs-bar, #bs-print .bs-bar i { -webkit-print-color-adjust: exact; print-color-adjust: exact; } #bs-print .bs-bar i { background: #6a4ce2; }
 }
+
+/* ===== Topics (home page, Dashboards page and menu) ===== */
+.tp-grid { display: grid; gap: .7rem; margin: .8rem 0 1rem; }
+.tp-topic { border: 1px solid rgba(128,128,128,.35); border-radius: 10px; background: var(--wte-surface); }
+.tp-topic[open] { border-color: var(--wte-accent); }
+.tp-topic summary { cursor: pointer; list-style: none; padding: .85rem 2.6rem .85rem 1.1rem; display: grid; grid-template-columns: 1fr auto; gap: .1rem .8rem; align-items: baseline; position: relative; }
+.tp-topic summary::-webkit-details-marker { display: none; }
+.tp-topic summary::after { content: ""; position: absolute; right: 1.15rem; top: 1.2rem; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.tp-topic[open] summary::after { transform: translateY(.25rem) rotate(-135deg); }
+.tp-topic summary:hover .tp-name { text-decoration: underline; text-underline-offset: 3px; }
+.tp-name { font-size: 1.2rem; font-weight: 600; color: var(--wte-text); } .tp-n { font-size: .85rem; color: var(--wte-text-2); white-space: nowrap; }
+.tp-about { grid-column: 1 / -1; font-size: .95rem; color: var(--wte-text-2); }
+.tp-pages { list-style: none; margin: 0; padding: 0; } .tp-pages p { margin: .1rem 0 0; font-size: .92rem; max-width: 75ch; }
+.tp-topic .tp-pages { border-top: 1px solid rgba(128,128,128,.25); margin: 0 1.1rem; padding: .3rem 0 .7rem; }
+.tp-pages li { padding: .5rem 0; } .tp-full li { padding: .6rem 0; }
+.tp-pages a { font-weight: 600; color: #1a62b8; } body.quarto-dark .tp-pages a { color: #8abdf7; }
+.navbar .dropdown-menu .dropdown-header { font-weight: 600; font-size: .82rem; color: inherit; opacity: .75; padding-top: .7rem; }
+.navbar .dropdown-menu .dropdown-item { padding-left: 1.7rem; }

@@ -1,14 +1,15 @@
 ---
 title: "Dashboards"
-description: "Interactive tools for exploring the data behind contested questions."
-toc: false
-listing:
-  contents: "*/index.qmd"
-  type: grid
-  grid-columns: 2
-  sort: "title"
-  categories: true
-  fields: [title, description, categories]
+description: "Interactive tools for exploring the data behind contested questions, grouped by topic."
+toc: true
+toc-title: "Topics"
 ---
 
 Each dashboard comes with its data sources, its methods, and a note on where the evidence is weakest or open to interpretation.
+
+```{python}
+#| output: asis
+import sys; sys.path.insert(0, "..")
+from site_helpers import topic_index
+print(topic_index("..", full=True))
+```

@@ -68,7 +68,7 @@ git add . && git commit -m "Re-score two actions" && git push
 2. Write the pipeline so it writes CSVs with `write_csv(df, NAME, "file.csv")` and ends with `record_refresh(...)`.
 3. In the page, load the CSVs with `load(...)`, pass them to `ojs_define`, and draw with Plot and Inputs. Hover boxes come from the shared script in `assets/wte.js`; give `Plot.tip` the option `lineWidth: 999` so it keeps your line breaks.
 4. Copy `.github/workflows/etl-socialism.yml`, rename it, and set a schedule if the data changes on its own.
-5. Add the page to the navbar in `_quarto.yml`. The Dashboards page lists it automatically.
+5. Place the page under a topic in `topics.yml` (used by the home page and the Dashboards page) and in the matching group of the menu in `_quarto.yml`. A page left out of `topics.yml` still appears, under "More topics".
 
 ## Adding a post
 

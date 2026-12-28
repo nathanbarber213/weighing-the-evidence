@@ -1,0 +1,32 @@
+# How dashboards are grouped on the home page and the Dashboards page.
+# Topics and pages appear in this order. A dashboard missing from this file still appears, under "More topics".
+# When you add a page here, add it to the matching group in the menu in _quarto.yml too.
+- topic: Faith and Philosophy
+  id: faith
+  about: What people believe about God and scripture, where traditions differ, and how such questions can be weighed.
+  pages:
+    knowledge-and-god: Which positions people hold on God, and which standards of evidence lie behind them. Includes a survey with a personal report.
+    christian-denominations: Whether “liberal versus conservative” explains how U.S. churches differ.
+    ane-literature: How older Near Eastern texts compare with passages in the Hebrew Bible.
+- topic: Energy and Materials
+  id: energy
+  about: How new energy technologies are growing, what they are made from, and how policy and markets respond.
+  pages:
+    minerals: What mineral prices and output since 1900 say about batteries, reactors, solar, wind and chips.
+    energy-policy: How laws, orders and trade actions line up with solar, storage and gas markets.
+    etf: Volatility, price drivers and trade planning for copper, uranium and lithium funds.
+- topic: Politics and Government
+  id: politics
+  about: What governments do, measured against stated definitions instead of party labels.
+  pages:
+    socialism: How far each administration's actions moved the economy toward government or toward markets.
+- topic: Health
+  id: health
+  about: What the evidence says about common medical decisions, and how sure it allows anyone to be.
+  pages:
+    flu-vaccine: How well the flu shot has worked each season, and what to expect from this one.
+- topic: Music
+  id: music
+  about: How styles develop, who shaped them, and what to listen for.
+  pages:
+    jazz-trumpet: Twenty trumpeters, ten styles, and a recording for each player.
