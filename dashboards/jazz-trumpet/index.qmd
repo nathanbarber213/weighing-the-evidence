@@ -36,7 +36,7 @@ print(evidence_values(
     unsure=["“Influence” links simplify what musicians absorb from many sources.",
             "Style dates are approximate, and the styles overlapped for decades."],
     values=["Which twenty players to include is a judgment; important trumpeters left out are named under Reading the history.",
-            "Assigning each player one main style, and choosing one recording to represent them, inevitably simplifies careers that spanned several idioms."]))
+            "Each player is listed under the style they're best known for, with one recording as an example. Many of them played in several styles over their careers, so treat the label and the clip as a starting point."]))
 ```
 
 ```{ojs}
