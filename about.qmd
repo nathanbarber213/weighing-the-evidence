@@ -29,7 +29,7 @@ Suggest a topic, point out an error or a missing source, question a method, or m
 
 ### Write a blog post
 
-I'd like to publish posts by other people under their own names. A post might explain the background to a topic, argue for a different reading of the same data, describe your own experience with a question, or respond to something already here. Posts should say where their facts come from and be fair to people who disagree. To propose one, [open an issue](https://github.com/nathanbarber213/weighing-the-evidence/issues/new) with a few sentences about your idea. A draft in any format is fine, and I can take care of putting it on the site.
+If you have a perspective or some expertise to add, I'd like to publish it here under your name. [Open an issue](https://github.com/nathanbarber213/weighing-the-evidence/issues/new) with your idea, or send me a draft.
 
 ### Improve the data, methods or visuals
 
