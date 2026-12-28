@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: _site
+  post-render: scripts/og_tags.py
   resources:
     - "assets/*"
     - "dashboards/*/data/*.csv"   # publish each dashboard's data so readers can download it
