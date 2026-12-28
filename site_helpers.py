@@ -113,7 +113,7 @@ CONF = {
 
 def headline(finding: str, *, range_: str | None = None, confidence: str = "moderate",
              why: str | None = None, question: str | None = None, mode: str = "Informs",
-             why_label: str = "Why it matters") -> str:
+             why_label: str = "Impacts and Consequences") -> str:
     """Layer 1: the finding as a full sentence, its range and how sure we are, readable in five seconds.
 
     `confidence` is one of high, moderate, low, interpretive. `mode` states whether the page informs or

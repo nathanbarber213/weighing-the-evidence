@@ -260,3 +260,7 @@ table.review td { white-space: nowrap; }
 table.review td.st-open { font-weight: 600; }
 table.review td.st-na { color: var(--wte-text-2); }
 .review-notes { font-size: .85rem; }
+/* numbered highlight badges shared by the minerals tiles and the technology map */
+.hl-badge { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  background: var(--wte-text, #191919); color: var(--bs-body-bg, #fff); font-size: .72rem; font-weight: 700; margin-right: .4rem; vertical-align: 1px; }
+.stat-tile.hl-tile .label { opacity: 1; }
