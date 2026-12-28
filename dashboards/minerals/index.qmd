@@ -57,7 +57,7 @@ print(evidence_values(
             "Using 2000–04 as the base period, and geometric rather than weighted averages, shapes how fast each group appears to grow.",
             "Whether concentrated supply is a problem depends on judgments about trade and security that the data cannot settle."]))
 print(what_would_change([
-    ("Export controls or supply policy", "such as China's on gallium, germanium and graphite, can move prices sharply regardless of demand from new technologies."),
+    ("Export controls or supply policy", "such as China's on gallium, germanium and graphite, can move prices sharply regardless of demand from new technologies. How US laws, tariffs and agency rules have shaped the solar, battery and gas markets is traced on <a href=\"../energy-policy/index.html\">Policy and the Energy Market</a>."),
     ("A slowdown in construction and in China's economy", "would pull the bulk-metal indexes (grid, industry baseline) down more than the battery and solar indexes."),
     ("The annual USGS revisions each January", "often restate the latest year's production and price, and occasionally change a price definition.")]))
 ```
@@ -324,7 +324,7 @@ Downloads: [annual.csv](data/annual.csv) · [summary.csv](data/summary.csv) · [
 
 **Minerals are a good long-run proxy for these technologies.** Output is hard to fake: world lithium production has grown by roughly a quarter a year over the last decade, in step with battery manufacturing, and rare-earth output has grown with magnet demand for EV motors and wind turbines. Over decades, rising output with flat or falling real prices is a clean signal that an industry is scaling and its supply chain is keeping up; spikes like lithium in 2022 mark where demand outran mines. Minerals also come before the product, so they can show a buildout early.
 
-**They are a noisy and sometimes misleading proxy.** For most of these minerals the new technology is a small share of demand: copper and aluminum mostly follow construction and China's economy, nickel follows stainless steel, and silicon metal mostly goes into aluminum alloys and chemicals rather than solar cells. Many are by-products (gallium from alumina, tellurium from copper, germanium and indium from zinc), so their supply doesn't respond to their own price. Prices also reflect policy: Chinese export controls on gallium, germanium and graphite, Indonesian nickel policy, and stockpiling. Fusion in particular uses tiny amounts today; tungsten, beryllium and niobium prices say almost nothing about it yet.
+**They are a noisy and sometimes misleading proxy.** For most of these minerals the new technology is a small share of demand: copper and aluminum mostly follow construction and China's economy, nickel follows stainless steel, and silicon metal mostly goes into aluminum alloys and chemicals rather than solar cells. Many are by-products (gallium from alumina, tellurium from copper, germanium and indium from zinc), so their supply doesn't respond to their own price. Prices also reflect policy: Chinese export controls on gallium, germanium and graphite, Indonesian nickel policy, and stockpiling. The companion dashboard [Policy and the Energy Market](../energy-policy/index.qmd) follows the same question downstream, setting US laws, trade actions and agency rules against solar, battery and gas deployment. Fusion in particular uses tiny amounts today; tungsten, beryllium and niobium prices say almost nothing about it yet.
 
 ## Limitations and open questions
 
