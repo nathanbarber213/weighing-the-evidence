@@ -12,7 +12,7 @@ listing:
     fields: [date, title, description]
 ---
 
-Contested questions in theology, politics, health and money get argued from conclusions backward. This site tries to go the other way: lay out the data, show the methods, flag where reasonable people disagree, and let readers check the work.
+This site gathers a range of passion projects, from the minerals behind new energy technologies and the history of jazz trumpet to contested questions in theology, politics and health. Some of these topics are fiercely debated, while others simply reward a closer look, but every page follows the same approach: it lays out the data and its sources, explains the methods, notes where reasonable people disagree or where the evidence runs thin, and leaves readers free to check the work for themselves.
 
 ## Explore by topic
 
