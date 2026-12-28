@@ -336,7 +336,8 @@ body.quarto-dark .bs-bar i { background: #a99be8; }
 .bs-n { width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; } .bs-bars tfoot th, .bs-bars tfoot td { border-top: 1px solid rgba(128,128,128,.5); font-weight: 600; }
 .bs-report footer { margin-top: .9rem; padding-top: .5rem; border-top: 1px solid rgba(128,128,128,.35); font-size: .82rem; color: var(--wte-text-2); }
 @media (max-width: 640px) { .bs-cols { grid-template-columns: 1fr; gap: .4rem; } .bs-form, .bs-report { padding: .9rem 1rem; } }
-#bs-print { display: none; }
+#bs-print { display: none; page: bs-report; }
+@page bs-report { margin: .4in .6in; }
 @media print {
   body.bs-printing > *:not(#bs-print) { display: none !important; }
   body.bs-printing { background: #fff !important; padding: 0 !important; margin: 0 !important; }

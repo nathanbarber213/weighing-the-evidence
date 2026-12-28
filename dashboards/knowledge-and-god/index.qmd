@@ -15,7 +15,7 @@ date: 2026-12-28
 import sys; sys.path.insert(0, "../..")
 from site_helpers import load
 ojs_define(qs=load("questions.csv"), pos=load("positions.csv"), args=load("arguments.csv"), stds=load("standards.csv"),
-           weights=load("weights.csv"), sur=load("surveys.csv"), cor=load("correlations.csv"))
+           weights=load("weights.csv"), sur=load("surveys.csv"), cor=load("correlations.csv"), approaches=load("approaches.csv"))
 ```
 
 ```{python}
@@ -61,7 +61,7 @@ import {figure} from "../../assets/wte.js"
 ```
 
 ::: {.callout-tip appearance="simple"}
-**Where do you stand?** [Answer twelve questions](#where-do-you-stand) to receive a one-page report on what you believe, why you believe it and what might change your mind. Your answers never leave your browser.
+**Where do you stand?** [Answer fifteen questions](#where-do-you-stand) to receive a one-page report on what you believe, why you believe it and what might change your mind. Your answers never leave your browser.
 :::
 
 ## How the three subjects fit together
@@ -207,6 +207,52 @@ viewof argPick = Inputs.select(args.map(d => d.id), {label: "Argument", value: "
 ```
 :::
 
+### How God is known and spoken of {#knowing}
+
+The positions above differ over what exists. People who share a position can still differ over how God may be described and how God comes to be known, so the views in this section cut across the grid. A monotheist, for example, may take either side of each question.
+
+**Speaking of God.** Theologians distinguish a *kataphatic* way, which affirms things of God, from an *apophatic* way, which denies that any description is adequate. The question belongs to epistemology and to the study of language: it concerns what words can truly say and not whether God exists.
+
+```{ojs}
+approachCards = topic => html`<div class="theory-grid">${approaches.filter(d => d.topic === topic).map(d => html`<div class="theory-card">
+  <h4>${d.name}</h4>
+  <p class="theory-claim">${d.claim}</p>
+  <div class="theory-two"><div><b>In its favour</b><p>${d.case_for}</p></div><div><b>Against it</b><p>${d.case_against}</p></div></div>
+  <p class="theory-by"><b>Associated with:</b> ${d.associated_with}</p>
+  <p class="theory-src">Source: ${srcLink(d.source)}</p>
+</div>`)}</div>`
+approachCards("speech")
+```
+
+**Mysticism.** Mystics claim a direct awareness of God or of ultimate reality. The first two cards describe that claim within Christianity and in other traditions. The other three are rival accounts of what the experiences are. How much weight such reports deserve is the subject of the [argument from religious experience](#arguments), and depends on whether one's standard of evidence admits personal experience at all.
+
+```{ojs}
+approachCards("mysticism")
+```
+
+### What makes an action right? {#ethics}
+
+Theories of right action are separate from belief in God. Believers and unbelievers hold each of the first three, and only divine command theory refers to God directly. They appear here because the moral argument asks whether obligation needs God, and an answer often depends on what one takes obligation to be.
+
+```{ojs}
+{
+  const rows = approaches.filter(d => d.topic === "ethics" && d.share != null).sort((a, b) => b.share - a.share), narrow = width < 600;
+  const by = Object.fromEntries(rows.map(d => [d.id, d]));
+  return figure(Plot.plot({
+    width: Math.min(width, 820), height: 170, marginBottom: 44, marginLeft: narrow ? 115 : 170, marginRight: 50,
+    x: {domain: [0, 100], label: "Percent of 1,741 philosophers →", grid: true, ticks: 5}, y: {domain: rows.map(d => d.name), label: null},
+    marks: [Plot.barX(rows, {y: "name", x: "share", fill: "#6a4ce2", insetTop: 5, insetBottom: 5}),
+      Plot.text(rows, {y: "name", x: "share", text: d => `${d.share.toFixed(0)}%`, dx: 6, textAnchor: "start", fill: "currentColor"}), Plot.ruleX([0])]
+  }), {takeaway: `Philosophers divide almost evenly among the three theories. Theists among them lean toward virtue ethics (correlation ${signed(by.virtue.r)}) and away from consequentialism (${signed(by.consequentialism.r)}).`,
+    data: rows, columns: {name: "Theory", share: "Percent who accept or lean toward it", r: "Correlation with theism"}, filename: "ethics-among-philosophers.csv",
+    note: "Respondents could endorse more than one theory. Both correlations are modest, so many theists are consequentialists and many atheists favour virtue ethics. No correlation is shown for deontology because the results consulted did not list one, and divine command theory was not among the options."});
+}
+```
+
+```{ojs}
+approachCards("ethics")
+```
+
 ### What goes with belief in God among philosophers? {#correlations}
 
 The 2020 PhilPapers Survey asked academic philosophers about a hundred questions, which makes it possible to see which other views accompany theism. A correlation of +1 would mean that two views always go together, −1 that they never do, and 0 that they are unrelated.
@@ -323,11 +369,11 @@ html`<p class="small">On each slider, 0 means the evidence is equally expected e
 }
 ```
 
-Downloads: [positions.csv](data/positions.csv) · [arguments.csv](data/arguments.csv) · [standards.csv](data/standards.csv) · [weights.csv](data/weights.csv) · [surveys.csv](data/surveys.csv) · [correlations.csv](data/correlations.csv) · [reader_survey.csv](data/reader_survey.csv)
+Downloads: [positions.csv](data/positions.csv) · [arguments.csv](data/arguments.csv) · [standards.csv](data/standards.csv) · [weights.csv](data/weights.csv) · [surveys.csv](data/surveys.csv) · [correlations.csv](data/correlations.csv) · [reader_survey.csv](data/reader_survey.csv) · [approaches.csv](data/approaches.csv)
 
 ## Where do you stand?
 
-This survey asks what you believe about God, what your reasons are, when the question matters to you and what could change your mind. It then writes a one-page report that divides 100% across the positions described above, shows how each answer moved the total, and sets out a serious challenge to your view. Three questions are required, and you may skip the rest.
+This survey asks what you believe about God, what your reasons are, how you approach mystery and morality, when the question matters to you and what could change your mind. It then writes a one-page report that divides 100% across the positions described above, shows how each answer moved the total, and sets out a serious challenge to your view. Three questions are required, and you may skip the rest.
 
 Your answers stay in this browser tab. They are not sent to anyone or saved, and they disappear when you close or reload the page.
 
@@ -347,7 +393,7 @@ print('\n```{=html}\n<script type="application/json" id="belief-data">' + json.d
 
 ## Data sources
 
-- **Philosophers' views:** the 2020 PhilPapers Survey by David Bourget and David Chalmers, using its [results for the God question](https://survey2020.philpeople.org/survey/results/4842) and the authors' paper, [“Philosophers on Philosophy”](https://philarchive.org/archive/BOUPOP-3), for the specialist comparison. Of 7,685 philosophers in the target population, 1,785 (23%) responded.
+- **Philosophers' views:** the 2020 PhilPapers Survey by David Bourget and David Chalmers, using its results for the [God](https://survey2020.philpeople.org/survey/results/4842) and [normative ethics](https://survey2020.philpeople.org/survey/results/4890) questions and the authors' paper, [“Philosophers on Philosophy”](https://philarchive.org/archive/BOUPOP-3), for the specialist comparison. Of 7,685 philosophers in the target population, 1,785 (23%) responded.
 - **U.S. public:** Pew Research Center, [Religious Landscape Study 2023–24](https://www.pewresearch.org/religion/2025/02/26/religious-and-spiritual-beliefs/), a survey of 36,908 adults.
 - **Positions, arguments and standards:** chiefly the [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/), including its entries on the [epistemology of religion](https://plato.stanford.edu/entries/religion-epistemology/) and [atheism and agnosticism](https://plato.stanford.edu/entries/atheism-agnosticism/), with the [Internet Encyclopedia of Philosophy](https://iep.utm.edu/) and individual papers for the rest. Each row of the downloadable tables carries the link for further reading on that item.
 
@@ -369,6 +415,7 @@ print("\n:::\n")
 - **Reformed epistemology** admits the arguments against God as possible defeaters, meaning objections that a believer must be able to meet, even though it does not require arguments in favour.
 - **Selection of arguments.** The list holds eight prominent arguments on each side so that neither has the advantage of number. Notable omissions include arguments from consciousness, beauty and reason on one side, and arguments from the scale of the universe, poor design and low prior probability on the other.
 - **The reader survey** places 100 points according to fixed rules, published in [survey_rules.json](data/survey_rules.json). The belief and the sureness reported divide the points between affirming, denying and withholding judgment. The description chosen for ultimate reality then divides the affirming points, with most going to the position described and a smaller part to its nearest neighbours. A nontheistic description also moves 60% of any points held by strong atheism, weak atheism and agnosticism, because a nontheistic outlook can include any of the three. Holding that nobody could know moves 15% of the other points to agnosticism, and saying that the answer hardly affects one's life moves 25% to apatheism. The shares are the author's judgments and have not been validated against how people describe themselves. The second total divides the considerations chosen equally, and each one across the kinds of support it needs.
+- **Questions that do not affect the percentages.** Answers about describing God, mystical experience and right action appear in the report in words only, because people of any position may hold any of these views.
 - **Belief updating** uses Bayes' rule in odds form: the odds after the evidence equal the odds before it, multiplied by the likelihood ratio of each body of evidence.
 
 ## The strongest case on each side

@@ -9,7 +9,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   // "a, b and c", or "a; b; and c" when an item has a comma or an "and" of its own
   const list = a => a.length < 2 ? a.join("") : a.some(x => /,| and /.test(x)) ? `${a.slice(0, -1).join("; ")}; and ${a.at(-1)}` : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
-  const KIND = {a_priori: "Reasoning", empirical: "Observation", experience: "Personal experience", testimony: "Testimony and tradition", practical: "Practical consequences"};
+  const KIND = {a_priori: "Reasoning", empirical: "Observation", experience: "Personal experience", testimony: "Testimony and tradition", practical: "Practical effects"};
 
   const Q = [];
   for (const r of D.survey) {
@@ -56,12 +56,12 @@
     for (const [k, v] of Object.entries(add)) pts[k] = (pts[k] ?? 0) + v;
     const did = [];
     if (aff) did.push(`That divided the ${Math.round(aff)} affirming points: ${say(divided)}.`);
-    if (moved >= .5) did.push(`${aff ? "It also" : "That"} moved ${Math.round(moved)} points from atheism and agnosticism to ${name(nt.to)}, since a nontheistic outlook can include either.`);
+    if (moved >= .5) did.push(`${aff ? "It also" : "That"} moved ${Math.round(moved)} points from atheism and agnosticism to ${name(nt.to)}.`);
     if (!did.length) did.push("No points depended on this, because your first answer affirmed no divine reality.");
     led.push(`You described ultimate reality as ${phrase("picture")}. ${did.join(" ")}`);
     if (A.knowable && R.knowable_to_agnosticism[A.knowable]) {
       const n = move("agnosticism", R.knowable_to_agnosticism[A.knowable]);
-      if (n >= .5) led.push(`You ${phrase("knowable")}. That moved ${Math.round(n)} to agnosticism, which is a claim about knowledge.`);
+      if (n >= .5) led.push(`You ${phrase("knowable")}. That moved ${Math.round(n)} to agnosticism, a claim about knowledge.`);
     }
     if (A.matters && R.matters_to_apatheism[A.matters]) {
       const n = move("apatheism", R.matters_to_apatheism[A.matters]);
@@ -87,7 +87,9 @@
     const orphan = (A.weigh ?? []).filter(id => A.support?.length && weightFor(id) === 0);
     if (believes && A.picture === "nature") t.push("You affirm a divine reality and also describe reality as nature and nothing beyond it. Pantheism holds both together; is that your view?");
     if (denies && !["nature", "sacred", "buddhist", "jain", "ethical", "something", "animism"].includes(A.picture)) t.push(`You doubt or deny a divine reality, yet the description you chose was ${phrase("picture")}. Is that the God you reject, or one you are still drawn to?`);
-    if (orphan.length) t.push(`You are moved by ${phrase("weigh", orphan[0])}, which rests on ${ARG[orphan[0]].support.split("|").map(k => KIND[k].toLowerCase()).join(" and ")}, but you did not list that as a good reason for belief.`);
+    if (denies && A.ethics === "divine_command") t.push("You hold that acts are right because God wills them, yet doubt or deny that God exists. Does anything then make an act right?");
+    if (A.mystical === "own" && A.support?.length && !has("support", "experience")) t.push("You have had what you would call a mystical experience, but did not list personal experience as a good reason for belief.");
+    else if (orphan.length) t.push(`You are moved by ${phrase("weigh", orphan[0])}, which rests on ${ARG[orphan[0]].support.split("|").map(k => KIND[k].toLowerCase()).join(" and ")}, but you did not list that as a good reason.`);
     if (A.sure === "very" && A.knowable === "no" && A.belief !== "unsure" && A.belief !== "unclear") t.push("You are very sure of your answer and also think that nobody could know it. What is the sureness based on?");
     if (A.standard === "science" && believes) t.push("You hold belief to what science could test, a standard that most descriptions of the divine cannot meet.");
     if (A.standard === "fideism" && has("change", "evidence")) t.push("You hold that belief should not be judged by evidence, but say that new evidence could change your mind.");
@@ -110,13 +112,16 @@
     const {rows, led} = score(), top = rows[0], g = grounds(), t = tensions(), c = challenge(top.k), P = s => `<p>${s}</p>`;
     const tie = rows.filter(d => top.n - d.n <= 1).map(d => d.k);
     const bars = (rs, label, cap) => `<table class="bs-bars"><caption>${cap}</caption><tbody>${rs.map(d => `<tr><th scope="row">${esc(label(d.k))}</th><td><span class="bs-bar"><i style="width:${d.n}%"></i></span></td><td class="bs-n">${d.n}%</td></tr>`).join("")}</tbody><tfoot><tr><th scope="row">Total</th><td></td><td class="bs-n">${rs.reduce((s, d) => s + d.n, 0)}%</td></tr></tfoot></table>`;
+    // a long tail of tiny shares is added up into one line; the ledger beside it still names each one
+    const small = rows.filter(d => d.n < 3), shown = small.length > 1 ? [...rows.filter(d => d.n >= 3), {k: "other", n: small.reduce((s, d) => s + d.n, 0)}] : rows;
     const w = A.weigh ?? [], nf = w.filter(id => ARG[id].side === "For").length, ids = Object.keys(ARG);
     const full = side => ids.filter(id => ARG[id].side === side && weightFor(id) === 2).length, n = side => ids.filter(id => ARG[id].side === side).length;
     const why = [];
-    if (A.standard) why.push(`You think that belief in God ${esc(phrase("standard"))}, the view known as ${STD[A.standard].name.toLowerCase().replace("reformed", "Reformed")}.`);
-    if (A.support?.length) why.push(`You accept ${esc(list(phrases("support")))} as ${A.support.length > 1 ? "good reasons" : "a good reason"}. By that measure, ${full("For")} of the ${n("For")} arguments for God on this page and ${full("Against")} of the ${n("Against")} against would count in full.`);
-    if (w.length) why.push(`What weighs most with you is ${esc(list(phrases("weigh")))}. Of ${w.length === 1 ? "this one consideration" : `these ${w.length}`}, ${nf} usually ${nf === 1 ? "supports" : "support"} belief and ${w.length - nf} ${w.length - nf === 1 ? "counts" : "count"} against it.`);
+    if (A.standard) why.push(`You think that belief in God ${esc(phrase("standard"))} (${STD[A.standard].name.toLowerCase().replace("reformed", "Reformed")}).`);
+    if (A.support?.length) why.push(`You accept ${esc(list(phrases("support")))} as ${A.support.length > 1 ? "good reasons" : "a good reason"}. So ${full("For")} of the ${n("For")} arguments for God here and ${full("Against")} of the ${n("Against")} against count in full.`);
+    if (w.length) why.push(`What weighs most with you is ${esc(list(phrases("weigh")))} (${nf} for belief, ${w.length - nf} against).`);
     if (A.shaped?.length) why.push(`Your view was shaped most by ${esc(list(phrases("shaped")))}.`);
+    const how = ["speech", "mystical", "ethics"].map(q => phrase(q)).filter(Boolean);
     const when = [];
     const wh = phrases("when");
     if (wh.length) when.push(`Your view matters most ${esc(list(wh))}.`); else if (has("when", "rarely")) when.push("The question rarely comes up for you.");
@@ -128,16 +133,17 @@
       <header><h3>Where you stand on God, knowledge and reality</h3><p class="bs-date">${new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"})} · Weighing the Evidence</p></header>
       <p class="bs-lead">Your answers fit <b>${esc(list(topNames))}</b> most closely${tie.length > 1 ? ` (about ${top.n}% each)` : ` (${top.n}%)`}. ${tie.length === 1 ? esc(POS[top.k].claim) : ""}</p>
       <div class="bs-cols">
-        <section>${bars(rows, k => POS[k].name, "How your answers divide")}${g.length ? bars(g, k => KIND[k], "What your reasons rest on") : ""}</section>
+        <section>${bars(shown, k => k === "other" ? "Others, under 3% each" : POS[k].name, "How your answers divide")}${g.length ? bars(g, k => KIND[k], "What your reasons rest on") : ""}</section>
         <section><h4>How this was worked out</h4><ol>${led.map(x => `<li>${esc(x)}</li>`).join("")}</ol></section>
       </div>
       ${why.length ? `<h4>Why you believe it</h4>${P(why.join(" "))}` : ""}
+      ${how.length ? `<h4>How you approach God and ethics</h4>${P(`You ${esc(list(how))}.`)}` : ""}
       ${when.length ? `<h4>When it matters, and what could change it</h4>${P(when.join(" "))}` : ""}
       ${t.length ? `<h4>Where your answers pull against each other</h4><ul>${t.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <h4>${c.lean ? "The other side, at its best" : "Something to weigh from each side"}</h4>
       ${P(`${c.lean ? `Against ${esc(name(top.k))}: ${esc(c.objection)} ` : ""}${c.ids.map(id => `<b>${esc(ARG[id].title)}.</b> ${esc(ARG[id].premises.split(" | ").join(" "))}`).join(" ")}`)}
       ${words.trim() ? `<h4>In your own words</h4>${P(esc(words.trim()))}` : ""}
-      <footer>The percentages show how closely your answers match the positions described on this page, using scoring rules chosen by its author. They do not measure how likely any position is to be true, and other rules would give other numbers.</footer>
+      <footer>The author's scoring rules measure how closely your answers match each position, not how likely it is to be true.</footer>
     </article>
     <div class="bs-btns"><button type="button" class="bs-btn" data-a="print">Print or save as PDF</button><button type="button" class="bs-btn ghost" data-a="copy">Copy as text</button><button type="button" class="bs-btn ghost" data-a="edit">Change answers</button><button type="button" class="bs-btn ghost" data-a="clear">Clear and start again</button><span role="status" class="bs-status"></span></div>`;
   }
@@ -169,7 +175,7 @@
       ${qs.map(q => `<fieldset data-q="${q.id}"><legend>${esc(q.prompt)}${q.many ? ` <small>${q.max >= q.options.length ? "Choose any that apply." : `Choose up to ${q.max}.`}</small>` : REQUIRED.includes(q.id) ? "" : " <small>Optional</small>"}</legend>
         <p class="bs-err" id="bs-e-${q.id}" aria-live="polite"></p>
         ${q.options.map(o => `<label><input type="${q.many ? "checkbox" : "radio"}" name="bs-${q.id}" value="${o.id}" aria-describedby="bs-e-${q.id}" ${(q.many ? has(q.id, o.id) : A[q.id] === o.id) ? "checked" : ""}> <span>${esc(o.label)}</span></label>`).join("")}</fieldset>`).join("")}
-      ${last ? `<div class="bs-words"><label for="bs-words">In a sentence or two, what do you believe and why? <small>Optional; printed on your report</small></label><textarea id="bs-words" rows="3" maxlength="280">${esc(words)}</textarea></div>` : ""}
+      ${last ? `<div class="bs-words"><label for="bs-words">In a sentence or two, what do you believe and why? <small>Optional; printed on your report</small></label><textarea id="bs-words" rows="3" maxlength="200">${esc(words)}</textarea></div>` : ""}
       <div class="bs-btns">${step ? `<button type="button" class="bs-btn ghost" data-a="back">Back</button>` : ""}<button type="submit" class="bs-btn">${last ? "Write my report" : "Continue"}</button></div></form>`;
     const f = root.querySelector("form");
     f.addEventListener("change", e => {

@@ -3,17 +3,38 @@ title: "About"
 toc: false
 ---
 
-## Why I made this
+## Why I make these
+
+I like to learn, and I especially like to understand how the same question looks from different perspectives. When I disagree with someone, I want to know what they see that I don't, what evidence they are relying on, and which of our differences come from the facts and which from what each of us values.
 
 Friends and family often bring me questions, or at least raise them around me, because I can be a safe place to ask: vaccines, politics, faith, energy, money, really anything. It's not because I'm an expert in all of those; far from it. As a scientist, engineer and problem solver, I know the paths to reliable sources and have a good sense of how strong a study, or a body of studies, really is. I try to leave room for tension and disagreement, in the form of honest uncertainty in the answer, and to stay alert to my own bias. I don't always manage that, but I try.
 
-Two other things keep me at it. First, if a topic exists, I probably find it interesting and worth researching. Second, I enjoy taking complex or non-mainstream topics and making them appealing to learn, through visuals and interaction.
+I also enjoy taking complex or non-mainstream topics and making them appealing to learn, through visuals and interaction.
+
+## Why these topics
+
+The topics are simply my own interests. Some began as a question from someone I know, and others are things I wanted to understand better, which is how jazz trumpet ended up beside energy policy and the ancient Near East. The list isn't a ranking of what matters most, and leaving a subject out says nothing about its importance.
+
+## What I hope comes of it
+
+I want these pages to start good conversations, both with me and among other people. A page has done its job if two people who disagree can look at it together, find the exact point where they part ways, and talk about that point with more curiosity than they had before. Changing someone's mind isn't the goal, although I'm glad to have my own changed.
+
+I also hope the pages won't stay mine alone. One person can only read so much and will always have blind spots, so I'd like others to help make the methods, the data and the visuals stronger.
+
+## How you can contribute
+
+- **Make a suggestion.** Point out an error, a missing source, a perspective I've treated unfairly or a topic you'd like to see. You can [open an issue](https://github.com/nathanbarber213/weighing-the-evidence/issues/new) on GitHub or use the "Report an issue" link on any page. If you know me, just tell me.
+- **Improve a page directly.** All of the code and data are [public on GitHub](https://github.com/nathanbarber213/weighing-the-evidence), and pull requests are welcome for better data, sounder methods or clearer charts. The [README](https://github.com/nathanbarber213/weighing-the-evidence#readme) explains how each page is put together.
+- **Write a blog post.** If you have a perspective or some expertise to add, especially one that differs from mine, I'd like to publish it here under your name. Open an issue with your idea, or send me a draft.
+- **Use a page to start a discussion.** Share one with someone who sees the question differently, and let me know where the conversation went.
+
+## Living papers
 
 Around the time I started this site I read about the idea of a "living paper" in the age of AI (the project that got me thinking was [Paper2Agent](https://arxiv.org/abs/2509.06917), which turns research papers into interactive AI agents): a piece of research that isn't frozen on the day it's published, but keeps updating as new data and new arguments come in. That matched how these questions, and their answers, actually work. The answer to "does the flu shot work?" depends on this year's season, and on a lot of follow-up questions.
 
 So when someone asks me something, or a question catches my interest enough to research it, I try to turn the answer into a living paper here, in the form of a dashboard. Each one is built to stay current and to be explored rather than just read:
 
-- **Interactive dashboards** that refresh on their own schedule as new data is published.
+- **Interactive dashboards** that refresh on their own schedule as new data is published, or when new sources and arguments come in.
 - **Short questionnaires** that let you test your instincts before you explore, with each answer linked to the chart that shows it.
 - **Blog posts** for the background and the parts that don't fit in a chart.
 

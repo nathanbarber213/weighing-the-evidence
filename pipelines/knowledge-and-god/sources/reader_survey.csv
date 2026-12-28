@@ -57,6 +57,22 @@ shaped,Why you believe it,What has shaped your view the most?,many,3,study,Readi
 shaped,Why you believe it,What has shaped your view the most?,many,3,practice,"Prayer, meditation or worship","prayer, meditation or worship"
 shaped,Why you believe it,What has shaped your view the most?,many,3,events,Events in my life,events in your life
 shaped,Why you believe it,What has shaped your view the most?,many,3,reflection,Thinking it through on my own,thinking it through on your own
+speech,How you approach God and ethics,Which comes closest to your view of describing God?,one,1,kataphatic,"True things can be said about God, such as that God is good","think that true things can be said about God (a kataphatic approach)"
+speech,How you approach God and ethics,Which comes closest to your view of describing God?,one,1,apophatic,"God is beyond description, so it is truer to say what God is not","think it truer to say what God is not (an apophatic approach)"
+speech,How you approach God and ethics,Which comes closest to your view of describing God?,one,1,both_ways,"Both: what we say about God is true, but never in the ordinary sense","join affirming and denying in speaking of God (kataphatic and apophatic together)"
+speech,How you approach God and ethics,Which comes closest to your view of describing God?,one,1,nothing,There is nothing to describe,think that there is nothing to describe
+speech,How you approach God and ethics,Which comes closest to your view of describing God?,one,1,unsure,I'm not sure,
+mystical,How you approach God and ethics,"Some people report a direct awareness of God or ultimate reality, often called mystical experience. What do you make of it?",one,1,own,I have had such an experience,have had what you would call a mystical experience
+mystical,How you approach God and ethics,"Some people report a direct awareness of God or ultimate reality, often called mystical experience. What do you make of it?",one,1,trust,"I haven't, but I give weight to people who have",give weight to other people's mystical experience
+mystical,How you approach God and ethics,"Some people report a direct awareness of God or ultimate reality, often called mystical experience. What do you make of it?",one,1,natural,"The experiences happen, but have ordinary explanations",think that mystical experiences happen but have ordinary explanations
+mystical,How you approach God and ethics,"Some people report a direct awareness of God or ultimate reality, often called mystical experience. What do you make of it?",one,1,doubt,I doubt that they tell us anything,doubt that mystical experiences tell us anything
+mystical,How you approach God and ethics,"Some people report a direct awareness of God or ultimate reality, often called mystical experience. What do you make of it?",one,1,unsure,I'm not sure,
+ethics,How you approach God and ethics,What mainly makes an action right?,one,1,consequentialism,It has the best results for everyone affected,judge actions mainly by results (consequentialism)
+ethics,How you approach God and ethics,What mainly makes an action right?,one,1,deontology,"It respects duties and rights, whatever the results",judge actions mainly by duties and rights (deontology)
+ethics,How you approach God and ethics,What mainly makes an action right?,one,1,virtue,It is what a person of good character would do,judge actions mainly by character (virtue ethics)
+ethics,How you approach God and ethics,What mainly makes an action right?,one,1,divine_command,God wills or commands it,hold that God's will makes actions right (divine command theory)
+ethics,How you approach God and ethics,What mainly makes an action right?,one,1,mixed,A mixture of these,draw on several accounts of what makes an action right
+ethics,How you approach God and ethics,What mainly makes an action right?,one,1,unsure,I'm not sure,
 when,When it holds and what could change it,When does your view matter most to you?,many,3,moral,When deciding what is right,when deciding what is right
 when,When it holds and what could change it,When does your view matter most to you?,many,3,hard,In difficult times,in difficult times
 when,When it holds and what could change it,When does your view matter most to you?,many,3,joy,In moments of gratitude or wonder,in moments of gratitude or wonder

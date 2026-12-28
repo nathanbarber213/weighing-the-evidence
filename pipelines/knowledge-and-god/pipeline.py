@@ -6,6 +6,8 @@ Sources (pipelines/knowledge-and-god/sources/, hand-curated with a source link o
   arguments.csv     well-known arguments for and against, eight each, tagged by the kind of support they need
   standards.csv     theories of what justifies belief; for each kind of support, 2 = admitted, 1 = with caution, 0 = not
   surveys.csv       PhilPapers 2020 and Pew 2023-24 figures, as published
+  approaches.csv    ways of speaking of God, views of mysticism and theories of right action; the survey's share of
+                    philosophers and correlation with theism where it reported them
   reader_survey.csv the questions readers answer to get their own report, one row per answer option
   survey_rules.json how those answers place 100 points across the positions
   correlations.csv  correlations with theism among philosophers, as published by PhilPapers
@@ -54,6 +56,10 @@ def main():
     assert set(k for s in arg.support for k in s.split("|")) <= set(KINDS)
     assert cor.r.between(-1, 1).all() and sur.value.between(0, 100).all()
 
+    app = read("approaches.csv")
+    assert app.id.is_unique and set(app.topic) == {"speech", "mysticism", "ethics"} and app.source.str.startswith("https://").all()
+    assert (app.drop(columns=["share", "r"]) != "").all().all(), "blank cell in approaches.csv"
+
     # reader survey: every option is usable and every rule shares out exactly 100 points among known positions
     rs = read("reader_survey.csv")
     rules = json.loads((source_dir(NAME) / "survey_rules.json").read_text())
@@ -75,7 +81,7 @@ def main():
                  support=a.support_label, weight=weight(a.support.split("|"), s))
             for a in arg.itertuples() for s in std.rename(columns={"name": "name_"}).itertuples()]
     for df, f in ((qs, "questions.csv"), (pos, "positions.csv"), (arg, "arguments.csv"), (std, "standards.csv"),
-                  (pd.DataFrame(rows), "weights.csv"), (sur, "surveys.csv"), (cor, "correlations.csv"), (rs, "reader_survey.csv")):
+                  (pd.DataFrame(rows), "weights.csv"), (sur, "surveys.csv"), (cor, "correlations.csv"), (rs, "reader_survey.csv"), (app, "approaches.csv")):
         write_csv(df, NAME, f)
     (data_dir(NAME) / "survey_rules.json").write_text(json.dumps(rules, indent=1) + "\n")
     record_refresh(NAME, ["Hand-curated positions, arguments and standards with a source link on every row (sources/*.csv)",
