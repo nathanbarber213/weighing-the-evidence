@@ -112,7 +112,8 @@ CONF = {
 
 
 def headline(finding: str, *, range_: str | None = None, confidence: str = "moderate",
-             why: str | None = None, question: str | None = None, mode: str = "Informs") -> str:
+             why: str | None = None, question: str | None = None, mode: str = "Informs",
+             why_label: str = "Why it matters") -> str:
     """Layer 1: the finding as a full sentence, its range and how sure we are, readable in five seconds.
 
     `confidence` is one of high, moderate, low, interpretive. `mode` states whether the page informs or
@@ -127,7 +128,7 @@ def headline(finding: str, *, range_: str | None = None, confidence: str = "mode
     parts.append(f'<div><dt>How sure</dt><dd><span class="wte-conf wte-conf-{confidence}">{label}</span> '
                  f'<span class="wte-gloss">{gloss}</span></dd></div>')
     if why:
-        parts.append(f'<div><dt>Why it matters</dt><dd>{why}</dd></div>')
+        parts.append(f'<div><dt>{why_label}</dt><dd>{why}</dd></div>')
     parts.append(f'<div><dt>Purpose</dt><dd>{mode}: this page sets out evidence; it does not argue for a choice.</dd></div>'
                  if mode == "Informs" else f'<div><dt>Purpose</dt><dd>{mode}</dd></div>')
     parts.append('</dl></section>')

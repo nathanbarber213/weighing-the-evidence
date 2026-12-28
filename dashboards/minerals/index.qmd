@@ -42,6 +42,7 @@ print(headline(
     range_=f"Production indexes for the five technology groups run from {_x(_tech.value.min())} ({_low.lower()}) to {_x(_tech.value.max())} ({_top.lower()}) "
            f"their 2000–04 level, through {int(_P.year.max())}.",
     confidence="moderate",
+    why_label="Impacts and Consequences",
     why="Mineral supply is one of the earliest physical signs of whether an energy technology is scaling, and where supply is concentrated it is also a risk to that growth."))
 print(provenance("USGS Data Series 140 and Mineral Commodity Summaries, World Bank Pink Sheet, BLS CPI-U, IEA and other sources for the technology map",
                  "geometric-mean group indexes, 2000–04 = 100, v2 (22 Dec 2026: grid split from solar and wind)", cadence_days=30))
