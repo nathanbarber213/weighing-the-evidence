@@ -22,21 +22,27 @@ SERIES = {  # id: (label, family, transform)
     "PURANUSDM": ("Uranium price (IMF)", "price", "chg3"),
 }
 
+def _get_json(url, label, tries=4, timeout=90):
+    """Fetch JSON with retries and growing waits (5, 15, 45 s), since the FRED and EIA APIs
+    occasionally stall. The error names only the label, never the URL, which carries the API key."""
+    for i in range(tries):
+        try:
+            return json.load(urllib.request.urlopen(url, timeout=timeout))
+        except Exception as e:
+            if i == tries - 1:
+                raise RuntimeError(f"{label}: failed after {tries} attempts ({type(e).__name__})") from None
+            time.sleep(5 * 3 ** i)
+
 def fred(path, **p):
     p.update(api_key=K, file_type="json")
-    for i in range(3):
-        try:
-            return json.load(urllib.request.urlopen("https://api.stlouisfed.org/fred/" + path + "?" + urllib.parse.urlencode(p), timeout=60))
-        except Exception:
-            time.sleep(2)
-    raise RuntimeError(path)
+    return _get_json("https://api.stlouisfed.org/fred/" + path + "?" + urllib.parse.urlencode(p), f"FRED {path}")
 
 EK = _key("EIA_API_KEY", "eia")
 def eia(sector):
     """EIA has no vintage history: assume each month is known ~2 months after it ends (conservative)."""
     p = [("api_key", EK), ("frequency", "monthly"), ("data[0]", "sales"), ("facets[stateid][]", "US"),
          ("facets[sectorid][]", sector), ("start", "2005-01"), ("length", "5000")]
-    d = json.load(urllib.request.urlopen("https://api.eia.gov/v2/electricity/retail-sales/data/?" + urllib.parse.urlencode(p), timeout=60))["response"]["data"]
+    d = _get_json("https://api.eia.gov/v2/electricity/retail-sales/data/?" + urllib.parse.urlencode(p), f"EIA retail sales {sector}")["response"]["data"]
     df = pd.DataFrame(d); df["date"] = pd.to_datetime(df["period"]); df["value"] = pd.to_numeric(df["sales"])
     df["avail"] = df["date"] + pd.offsets.MonthEnd(3)
     return df[["date", "value", "avail"]].sort_values("date").set_index("date")
