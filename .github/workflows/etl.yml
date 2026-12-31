@@ -39,6 +39,11 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 40   # a stalled download fails the run instead of hanging for hours
+    # one run per dashboard at a time: a second run (e.g. a push and a manual run together) waits
+    # for the first instead of racing it and colliding on the same data files
+    concurrency:
+      group: etl-${{ inputs.dashboard }}
+      cancel-in-progress: false
     permissions:
       contents: write
     outputs:
@@ -76,9 +81,13 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
             git commit -m "Refresh ${{ inputs.dashboard }} data"
-            # other pipelines may have pushed meanwhile: rebase onto them and retry
+            # other pipelines may have pushed meanwhile: rebase onto them and retry. If this
+            # dashboard's own files were changed upstream too, this run's fresh data wins
+            # (-X theirs keeps the commit being replayed), and a failed rebase is aborted so
+            # the next attempt starts clean.
             for i in 1 2 3 4 5; do
-              git pull --rebase origin main && git push origin HEAD:main && break
+              git pull --rebase -X theirs origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
               echo "Push attempt $i failed; retrying"; sleep $((i * 5))
               [ "$i" = 5 ] && exit 1
             done
